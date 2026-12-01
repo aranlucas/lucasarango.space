@@ -159,15 +159,13 @@ let webgl: boolean | undefined;
 
 /** Whether this browser can draw the scene at all (assumed yes while server rendering). */
 export function useWebGL() {
-  return useSyncExternalStore(
-    noSubscription,
-    () => {
-      webgl ??= hasWebGL();
+  return useSyncExternalStore(noSubscription, webGLSnapshot, () => true);
+}
 
-      return webgl;
-    },
-    () => true,
-  );
+function webGLSnapshot() {
+  webgl ??= hasWebGL();
+
+  return webgl;
 }
 
 function hasWebGL() {

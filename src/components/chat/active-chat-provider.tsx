@@ -2,7 +2,7 @@
 
 import { Chat } from "@ai-sdk/react";
 import { DefaultChatTransport, type ChatTransport } from "ai";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useAsk } from "@/hooks/use-ask";
 import { ActiveChatContext, isAnswering, isFull } from "@/hooks/use-active-chat";
@@ -17,26 +17,22 @@ function createChat(transport: ChatTransport<ChatMessage>) {
   return new Chat<ChatMessage>({ transport });
 }
 
-/** Sends questions queued from elsewhere on the site, such as "Ask about this role". */
-function useQueuedQuestions(send: (text: string) => boolean, setInput: (input: string) => void) {
-  const { questions, consume } = useAsk();
-  const handled = useRef(-1);
+function useQueuedQuestions(send: (text: string) => boolean, setInput: (text: string) => void) {
+  const { subscribe } = useAsk();
 
-  useEffect(() => {
-    const question = questions.at(0);
-
-    if (!question || question.id <= handled.current) {
-      return;
+  const receiveQuestion = useEffectEvent((text: string) => {
+    if (!send(text)) {
+      setInput(text);
     }
-    // Mark before sending so effect replay cannot submit the same queued question twice.
+  });
 
-    handled.current = question.id;
-    consume(question.id);
-
-    if (!send(question.text)) {
-      setInput(question.text);
-    }
-  }, [questions, consume, send, setInput]);
+  useEffect(
+    () =>
+      subscribe((text) => {
+        receiveQuestion(text);
+      }),
+    [subscribe],
+  );
 }
 
 type ProviderProps = {
@@ -48,6 +44,7 @@ type ProviderProps = {
 /** Mounted once on the client and retained by the root layout across navigation. */
 export function ActiveChatProvider({ children, transport = askTransport() }: ProviderProps) {
   const [chat, setChat] = useState(() => createChat(transport));
+  const sending = useRef<Chat<ChatMessage> | null>(null);
   const [input, setInput] = useState("");
 
   const clearChat = () => {
@@ -58,11 +55,25 @@ export function ActiveChatProvider({ children, transport = askTransport() }: Pro
   const send = (text: string) => {
     const question = text.trim();
 
-    if (question === "" || isAnswering(chat.status) || isFull(chat.messages)) {
+    if (
+      question === "" ||
+      sending.current === chat ||
+      isAnswering(chat.status) ||
+      isFull(chat.messages)
+    ) {
       return false;
     }
 
-    chat.sendMessage({ text: question }).catch(() => null);
+    // The SDK sets its status asynchronously. Reserve this chat before a second queued send.
+    sending.current = chat;
+    chat
+      .sendMessage({ text: question })
+      .catch(() => null)
+      .finally(() => {
+        if (sending.current === chat) {
+          sending.current = null;
+        }
+      });
     setInput("");
 
     return true;

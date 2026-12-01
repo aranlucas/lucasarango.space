@@ -2,15 +2,12 @@
 
 import { createContext, use } from "react";
 
-export type PendingQuestion = { id: number; text: string };
-
 /** Whether Ask is open, and questions waiting for the chat to mount. Kept across navigation. */
 export type AskState = {
   open: boolean;
   activated: boolean;
   /** False until the deferred chat reports its status. */
   isLoading: boolean;
-  questions: PendingQuestion[];
   launcherRef: React.RefObject<HTMLButtonElement | null>;
   inputRef: React.RefObject<HTMLTextAreaElement | null>;
   /** Opens Ask and queues a question until the chat mounts. */
@@ -20,7 +17,8 @@ export type AskState = {
   /** Collapses without moving focus as a linked page loads. */
   hide: () => void;
   preload: () => void;
-  consume: (id: number) => void;
+  /** Deliver pending questions on mount, then forward new ones directly. */
+  subscribe: (receive: (text: string) => void) => () => void;
   setLoading: (loading: boolean) => void;
 };
 

@@ -3,7 +3,8 @@ import fs from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getPostBySlug, parsePost } from "@/lib/api";
-import markdownToHtml from "@/lib/markdown-to-html";
+import { renderToStaticMarkup } from "react-dom/server";
+import { renderMarkdown } from "@/lib/render-markdown";
 import { formatDate } from "@/lib/utils";
 
 const post = (frontmatter: string, body = "Hello world.") => `---\n${frontmatter}\n---\n${body}`;
@@ -166,9 +167,9 @@ describe("getPostBySlug", () => {
   });
 });
 
-describe("markdownToHtml", () => {
+describe("renderMarkdown", () => {
   it("adds heading ids and highlights code", async () => {
-    const html = await markdownToHtml("## Why\n\n```ts\nconst a = 1;\n```");
+    const html = renderToStaticMarkup(await renderMarkdown("## Why\n\n```ts\nconst a = 1;\n```"));
     expect(html).toContain('<h2 id="why">');
     expect(html).toContain("data-rehype-pretty-code-figure");
   });
