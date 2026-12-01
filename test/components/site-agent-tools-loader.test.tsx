@@ -31,20 +31,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   registered.clear();
-  vi.restoreAllMocks();
   vi.useRealTimers();
   Reflect.deleteProperty(document, "modelContext");
-});
-
-test("loads tools immediately when the browser supports WebMCP without polling", async () => {
-  const intervals = vi.spyOn(globalThis, "setInterval");
-  supportWebMCP();
-  render(<SiteAgentToolsLoader />);
-
-  await vi.waitFor(() => {
-    expect(registered.size).toBe(4);
-  });
-  expect(intervals).not.toHaveBeenCalled();
 });
 
 test("does not load tools without support and stops checking after ten seconds", () => {

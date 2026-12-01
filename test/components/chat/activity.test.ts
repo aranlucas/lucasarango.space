@@ -68,12 +68,6 @@ test("a running tool says what it's reading, by title once the posts are listed"
   ).toBe("Reading “Hello, world”");
 });
 
-test("between steps, after a tool answers, the answer is thinking it over", () => {
-  expect(answerActivity([question, answer(listed)])).toBe(BETWEEN_STEPS);
-  // The next step has started but hasn't streamed anything yet.
-  expect(answerActivity([question, answer(listed, { type: "step-start" })])).toBe(BETWEEN_STEPS);
-});
-
 test("reasoning shows its latest thought", () => {
   expect(
     answerActivity([

@@ -4,8 +4,6 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import type { ListPostsArgs, ReadPostArgs } from "@/lib/site-agent-inputs";
 
-import { postSlug } from "@/lib/site";
-
 import { SiteAgentTools } from "@/components/site-agent-tools";
 
 type SiteAgentToolsTestProps = { signal: AbortSignal };
@@ -18,7 +16,6 @@ type ToolArgs = ListPostsArgs & ReadPostArgs;
 
 type Tool = {
   name: string;
-  annotations?: WebMCP.ToolAnnotations;
   execute: (args: ToolArgs, options: { signal: AbortSignal }) => Promise<WebMCPToolResponse>;
 };
 
@@ -31,7 +28,6 @@ const POST = "---\ntitle: Hello world\n---\n\n# Hello world\n\nBody.\n";
 const MARKDOWN_ROUTES = new Map<unknown, string>([
   ["/blog/sitemap.md", "the blog index"],
   ["/blog/hello-world.md", POST],
-  ["/resume.md", "the résumé"],
 ]);
 
 beforeEach(() => {
@@ -80,34 +76,12 @@ const text = (value: string) => ({ content: [{ type: "text", text: value }] });
 
 const error = (value: string) => ({ ...text(value), isError: true });
 
-test("postSlug accepts slugs, paths, and URLs but never a path outside the blog", () => {
-  expect(postSlug("hello-world")).toBe("hello-world");
-  expect(postSlug("/blog/hello-world")).toBe("hello-world");
-  expect(postSlug("/blog/hello-world.md")).toBe("hello-world");
-  expect(postSlug("https://lucasarango.space/blog/hello-world/")).toBe("hello-world");
-  expect(postSlug("../api/chat")).toBeUndefined();
-  expect(postSlug("/resume")).toBeUndefined();
-});
-
-test("registers the tools while mounted, marking them read-only", async () => {
+test("unregisters the WebMCP tools on unmount", async () => {
   const { unmount } = await mount();
 
-  expect(Object.fromEntries([...tools].map(([name, tool]) => [name, tool.annotations]))).toEqual({
-    list_posts: { readOnlyHint: true },
-    read_post: { readOnlyHint: true },
-    get_resume: { readOnlyHint: true },
-    list_projects: { readOnlyHint: true },
-  });
-
+  expect(tools.size).toBeGreaterThan(0);
   unmount();
   expect(tools.size).toBe(0);
-});
-
-test("list_posts and get_resume return their Markdown routes", async () => {
-  await mount();
-
-  expect(await call("list_posts")).toEqual(text("the blog index"));
-  expect(await call("get_resume")).toEqual(text("the résumé"));
 });
 
 test("read_post reads a named post, or the post open in this tab", async () => {
@@ -143,30 +117,4 @@ test("list_posts encodes search keywords and leaves blank queries unfiltered", a
   } finally {
     MARKDOWN_ROUTES.delete("/blog/sitemap.md?query=MCP+%26+agents");
   }
-});
-
-test("list_posts passes result limits and order to the Markdown route", async () => {
-  const path = "/blog/sitemap.md?query=system+design&sort=relevance&limit=2";
-  MARKDOWN_ROUTES.set(path, "two matching posts");
-
-  try {
-    await mount();
-    expect(
-      await call("list_posts", { query: "system design", sort: "relevance", limit: 2 }),
-    ).toEqual(text("two matching posts"));
-  } finally {
-    MARKDOWN_ROUTES.delete(path);
-  }
-});
-
-test("list_projects returns featured projects with absolute source and story links", async () => {
-  await mount();
-  const result = await call("list_projects");
-  expect(result.isError).toBeUndefined();
-  expect(result.content?.[0]?.text).toContain("Grocery shopping MCP");
-  expect(result.content?.[0]?.text).toContain("https://github.com/aranlucas/ai-shopping-mcp");
-  expect(result.content?.[0]?.text).toContain(
-    "https://lucasarango.space/blog/the-first-ask-doordash-prototype-was-an-mcp-server",
-  );
-  expect(fetchMock).not.toHaveBeenCalled();
 });

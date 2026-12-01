@@ -17,6 +17,7 @@ test("reads canonical, Markdown, and query/hash post URLs", async () => {
   await Promise.all(
     [
       `https://lucasarango.space/blog/${post.slug}`,
+      `/blog/${post.slug}/`,
       `/blog/${post.slug}.md`,
       `/blog/${post.slug}?from=agent#section`,
       post.slug,
