@@ -898,6 +898,10 @@ hr.rule-double {
   border: 1px solid var(--foreground);
   background: transparent;
 }
+.writing-search input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
 .writing-search input::-webkit-search-cancel-button {
   display: none;
 }
@@ -1002,6 +1006,11 @@ hr.rule-double {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.resume-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 .receipt-button.receipt-button {
   height: 44px;
   padding-inline: 1rem;
@@ -1053,8 +1062,11 @@ hr.rule-double {
   font-size: 0.9375rem;
   line-height: 1.8;
 }
+.reading-article .prose :where(p, li) {
+  text-wrap: pretty;
+}
 .reading-article .prose h2 {
-  font-size: 1.375rem;
+  font-size: 1.3125rem;
   line-height: 1.3;
 }
 

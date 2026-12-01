@@ -32,48 +32,48 @@ colors:
   lamp-foreground: "#1d1408"
 typography:
   display:
-    fontFamily: "Pixelify Sans, Martian Mono, monospace"
+    fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
     fontSize: "clamp(2.5rem, 12vw, 3.5rem)"
     fontWeight: 700
     lineHeight: 1
   article-title:
-    fontFamily: "Pixelify Sans, Martian Mono, monospace"
+    fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
     fontSize: "clamp(2rem, 8vw, 2.75rem)"
     fontWeight: 700
     lineHeight: 1.05
   headline:
-    fontFamily: "Pixelify Sans, Martian Mono, monospace"
+    fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
     fontSize: "1.3125rem"
     fontWeight: 600
     lineHeight: 1.3
   nav:
-    fontFamily: "Pixelify Sans, Martian Mono, monospace"
+    fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1
   body:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontFamily: "Martian Mono, Martian Mono Fallback, ui-monospace, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.75
   article-body:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontFamily: "Martian Mono, Martian Mono Fallback, ui-monospace, monospace"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.8
   note:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontFamily: "Martian Mono, Martian Mono Fallback, ui-monospace, monospace"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.7
   meta:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontFamily: "Martian Mono, Martian Mono Fallback, ui-monospace, monospace"
     fontSize: "0.6875rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "0.1em"
   footer-link:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontFamily: "Martian Mono, Martian Mono Fallback, ui-monospace, monospace"
     fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.75
@@ -135,6 +135,8 @@ components:
 The site is a thermal till receipt from a Seattle engineer: one narrow column of itemized work and writing. The receipt supplies dashed and double rules, dotted leaders, and uppercase metadata. HyperCard supplies dithered artwork, bitmap headings, and pressed states that invert to solid ink. The owner rejected earlier systems-atlas and cream-and-serif notebook directions as busy and over-designed; retain the single column and personal voice.
 
 Use ink and paper on reading surfaces. Express emphasis through inversion, weight, case, and rules. Dark mode exchanges paper and ink; the 404 forest keeps its separate night and lamp palette. Uppercase belongs to metadata, while headings and prose use sentence case. Pixelify Sans supplies bitmap headings; condensed Martian Mono supplies the receipt’s printing. Token values and component metrics above support design tooling; runtime styles live in [theme.css](src/app/theme.css) and [globals.css](src/app/globals.css).
+
+Martian Mono Fallback uses metric-adjusted local Arial while the receipt font loads, minimizing layout shifts.
 
 ## Composition and interaction
 

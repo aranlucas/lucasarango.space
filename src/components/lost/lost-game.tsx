@@ -49,12 +49,16 @@ export function LostGame({ children }: LostGameProps) {
     <div
       ref={panel}
       className={cn(
-        "relative breakout aspect-4/5 max-h-game overflow-hidden rounded-xl bg-night text-base text-night-foreground sm:aspect-video",
+        "relative breakout grid grid-cols-1 overflow-hidden rounded-xl bg-night text-base text-night-foreground",
         playing && "cursor-crosshair touch-none select-none",
       )}
       onPointerMove={aimAt}
       onPointerDown={aimAt}
     >
+      <div
+        aria-hidden="true"
+        className="col-start-1 row-start-1 aspect-4/5 max-h-game sm:aspect-video"
+      />
       {canPlay && (
         <div aria-hidden="true" className="absolute inset-0">
           <LostScene {...round} aim={aim} controls={controls} phase={hud.phase} active={active} />
