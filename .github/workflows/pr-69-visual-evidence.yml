@@ -1,0 +1,50 @@
+name: PR 69 visual evidence
+
+on:
+  push:
+    branches: [evidence/pr-69]
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: before
+            ref: e65955a84a7cfae2684a5d0b457a2e1ff7203bd9
+          - version: after
+            ref: 55777dace68c926f3a8ac3ed447a3b55f586bcc0
+    env:
+      RESUME_API_URL: http://127.0.0.1:3016
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4
+        with:
+          cache: true
+          require-lockfile: true
+      - name: Start local résumé fixtures and build
+        run: |
+          python3 -m http.server 3016 --bind 127.0.0.1 --directory test/fixtures/resume > "$RUNNER_TEMP/resume-fixture.log" 2>&1 &
+          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3016/resume.json > /dev/null
+          pnpm build
+      - name: Capture the tablet writing layout
+        run: |
+          pnpm start --hostname 127.0.0.1 --port 3014 > "$RUNNER_TEMP/site.log" 2>&1 &
+          curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3014/blog > /dev/null
+          mkdir -p "$RUNNER_TEMP/screenshots"
+          pnpm exec playwright screenshot --channel chrome --color-scheme light --viewport-size '768,850' --wait-for-selector '.ask-launcher' --wait-for-timeout 600 --timeout 15000 http://127.0.0.1:3014/blog "$RUNNER_TEMP/screenshots/writing.png"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: audit-${{ matrix.version }}
+          path: ${{ runner.temp }}/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
