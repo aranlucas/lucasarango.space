@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { PostList } from "@/components/post-list";
 import { SectionHeading } from "@/components/section-heading";
@@ -12,11 +12,13 @@ type SearchResultsProps = ArchiveProps & { query: string; clear: () => void };
 
 export function WritingArchive({ posts }: ArchiveProps) {
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const search = query.trim();
   const matches = search === "" ? posts : searchPostIndex(posts, { query: search }).posts;
 
   const clear = () => {
     setQuery("");
+    inputRef.current?.focus();
   };
 
   return (
@@ -25,6 +27,7 @@ export function WritingArchive({ posts }: ArchiveProps) {
         <label htmlFor="writing-query">Search writing</label>
         <div className="writing-search-controls">
           <input
+            ref={inputRef}
             id="writing-query"
             type="search"
             value={query}
@@ -41,6 +44,11 @@ export function WritingArchive({ posts }: ArchiveProps) {
           )}
         </div>
       </div>
+      <p role="status" className="sr-only">
+        {search === ""
+          ? ""
+          : `${matches.length} matching ${matches.length === 1 ? "post" : "posts"}`}
+      </p>
       {search === "" ? (
         <YearArchive posts={posts} />
       ) : (
@@ -69,7 +77,7 @@ function YearArchive({ posts }: ArchiveProps) {
 
 function SearchResults({ posts, query, clear }: SearchResultsProps) {
   return (
-    <section aria-labelledby="search-results" aria-live="polite">
+    <section aria-labelledby="search-results">
       <SectionHeading id="search-results" aside={<span className="tally">Qty {posts.length}</span>}>
         Search results
       </SectionHeading>

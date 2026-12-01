@@ -605,6 +605,7 @@ hr.rule-double {
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 40;
   width: 16rem;
+  transition-property: background-color, color;
   max-width: calc(100vw - 2rem);
   height: 48px;
   justify-content: space-between;
@@ -623,11 +624,11 @@ hr.rule-double {
   background: var(--foreground);
   color: var(--background);
 }
-/* On phones the bar shrinks to "Ask" so it covers less of the column. */
+/* Use the short label until the outer margin can hold a full paper strip. */
 .ask-label-short {
   display: none;
 }
-@media (max-width: 40rem) {
+@media (width < 68rem) {
   .ask-launcher.ask-launcher {
     width: auto;
   }
@@ -636,6 +637,18 @@ hr.rule-double {
   }
   .ask-launcher .ask-label-short {
     display: inline;
+  }
+}
+/* At the narrowest tablet width the margin fits just the action word. */
+@media (40rem <= width < 53rem) {
+  .ask-launcher.ask-launcher {
+    inset-inline-end: 0.125rem;
+    width: 2.75rem;
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .ask-launcher svg {
+    display: none;
   }
 }
 .ask-panel {
@@ -949,6 +962,9 @@ hr.rule-double {
   grid-column: 2;
   align-items: flex-end;
   text-align: end;
+}
+.post-nav-link:only-child {
+  grid-column: 1 / -1;
 }
 .post-nav-direction {
   display: inline-flex;
