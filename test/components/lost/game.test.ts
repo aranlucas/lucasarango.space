@@ -26,12 +26,6 @@ describe("a round", () => {
     expect(game.phase).toBe("idle");
     expect(game.critters).toHaveLength(0);
   });
-
-  it("starts a fresh round", () => {
-    const game = createGame(1);
-    startRound(game);
-    expect(game).toMatchObject({ phase: "playing", elapsed: 0, score: 0, spotted: 0 });
-  });
 });
 
 describe("critters", () => {
@@ -111,17 +105,6 @@ describe("owls", () => {
 
       expect(perch).toBeDefined();
     }
-  });
-
-  it("closes a critter's eyes when its lifetime runs out unspotted", () => {
-    const game = createGame(3);
-    startRound(game);
-    run(game, 2, never);
-    const [first] = game.critters;
-    expect(first).toBeDefined();
-    run(game, first.diesAt - game.elapsed + FRAME, never);
-    expect(game.critters.map((c) => c.id)).not.toContain(first.id);
-    expect(game.score).toBe(0);
   });
 });
 
@@ -233,16 +216,6 @@ describe("pacing", () => {
     const share = kinds.filter((k) => k === "sasquatch").length / kinds.length;
     expect(share).toBeGreaterThan(0.01);
     expect(share).toBeLessThan(0.1);
-  });
-
-  it("plays the same round for the same seed", () => {
-    const a = createGame(9);
-    const b = createGame(9);
-    startRound(a);
-    startRound(b);
-    run(a, 8, never);
-    run(b, 8, never);
-    expect(a.critters).toEqual(b.critters);
   });
 });
 

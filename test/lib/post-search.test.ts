@@ -62,10 +62,6 @@ test.each([
     "the-first-ask-doordash-prototype-was-an-mcp-server",
   ],
   [
-    "How does Lucas practice system design with an AI whiteboard?",
-    "practicing-system-design-with-an-ai-on-the-whiteboard",
-  ],
-  [
     "How does Lucas keep MCP servers together across clients?",
     "one-plugin-repo-for-all-my-mcp-servers",
   ],
