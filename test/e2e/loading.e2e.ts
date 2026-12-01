@@ -65,6 +65,19 @@ test("unknown articles still return a useful 404", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Nothing at this address" })).toBeVisible();
 });
 
+test("the forest's start screen fits its instructions at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/forest");
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page.getByRole("heading", { name: "Nothing at this address" })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(page.getByRole("button", { name: /Switch on your headlamp/u })).toBeInViewport({
+    ratio: 1,
+  });
+});
+
 test("lazy chat styles include the theme values needed to render an answer", async ({ page }) => {
   const chunks = [
     { type: "start", messageId: "style-check" },

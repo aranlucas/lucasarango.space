@@ -34,7 +34,7 @@ const scoring = [...Map.groupBy(CRITTER_NAMES, ([kind]) => CRITTERS[kind].points
 
 export function StartCard({ canPlay, touch, onPlay, children }: StartCardProps) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-radial from-night/70 to-transparent px-6 text-center">
+    <div className="relative col-start-1 row-start-1 flex flex-col items-center justify-center gap-5 bg-night/90 p-6 text-center">
       {children}
       {canPlay && (
         <div className="flex max-w-md flex-col items-center gap-3 text-sm text-night-muted">
@@ -69,7 +69,7 @@ export function Scoreboard({ hud }: ScoreboardProps) {
 
 export function RoundOver({ score, best, onPlay }: RoundOverProps) {
   return (
-    <div className="absolute inset-x-0 inset-be-0 flex flex-wrap items-center justify-between gap-3 bg-linear-to-t from-night to-transparent px-4 pbs-8 pbe-3 text-sm">
+    <div className="relative col-start-1 row-start-1 flex flex-wrap items-center justify-between gap-3 self-end bg-night/90 px-4 py-3 text-sm">
       <p>
         You scored <strong className="font-semibold">{score}</strong>
         <span className="text-night-muted"> · best {best}</span>. Follow the sign to the{" "}

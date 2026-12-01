@@ -36,6 +36,7 @@ export function AskPopup({ postSources }: AskPopupProps) {
       <section
         id={panelId}
         role="dialog"
+        aria-label="Ask about my work"
         aria-labelledby={titleId}
         hidden={!open}
         style={open ? { viewTransitionName: "ask-surface" } : undefined}

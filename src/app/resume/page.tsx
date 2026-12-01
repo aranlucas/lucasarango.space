@@ -163,7 +163,7 @@ function Skills({ skills }: SkillsProps) {
         {skills.map((skill) => (
           <div key={skill.category}>
             <dt className="font-semibold">{skill.category}</dt>
-            <dd>{skill.items.join(", ")}</dd>
+            <dd className="text-pretty">{skill.items.join(", ")}</dd>
           </div>
         ))}
       </dl>

@@ -35,7 +35,9 @@ export function Bullets({ items }: BulletsProps) {
   return (
     <ul className="flex list-disc flex-col gap-1.5 ps-5 text-sm/relaxed marker:text-muted-foreground print:text-base">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item} className="text-pretty">
+          {item}
+        </li>
       ))}
     </ul>
   );
