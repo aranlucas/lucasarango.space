@@ -38,7 +38,9 @@ test("searches post bodies and can restore the full archive after no results", (
   fireEvent.change(screen.getByRole("searchbox", { name: "Search writing" }), {
     target: { value: "nothingmatches" },
   });
+  expect(screen.getByRole("status").textContent).toBe("0 matching posts");
   expect(screen.getByText(/No posts matched/u)).toBeDefined();
   fireEvent.click(screen.getByRole("button", { name: "browse all writing" }));
+  expect(document.activeElement).toBe(screen.getByRole("searchbox"));
   expect(screen.getByRole("link", { name: /Whiteboard/u })).toBeDefined();
 });
