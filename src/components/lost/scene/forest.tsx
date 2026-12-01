@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ConeGeometry, CylinderGeometry, type InstancedMesh, Object3D } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -44,10 +44,7 @@ export function Night() {
 }
 
 export function Forest({ trees }: ForestProps) {
-  "use no memo";
-  // The memoized geometries have an explicit lifetime and are disposed on unmount.
-
-  const { trunk, needles } = useMemo(() => firGeometry(), []);
+  const [{ trunk, needles }] = useState(firGeometry);
   const needleRef = useRef<InstancedMesh>(null);
   const trunkRef = useRef<InstancedMesh>(null);
 
@@ -62,7 +59,8 @@ export function Forest({ trees }: ForestProps) {
   useLayoutEffect(() => {
     const dummy = new Object3D();
 
-    for (const [i, { x, z, scale }] of trees.entries()) {
+    for (const entry of trees.entries()) {
+      const [i, { x, z, scale }] = entry;
       dummy.position.set(x, 0, z);
       dummy.scale.setScalar(scale);
       dummy.rotation.y = i * 1.7;

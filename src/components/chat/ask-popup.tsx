@@ -33,9 +33,9 @@ export function AskPopup({ postSources }: AskPopupProps) {
   return (
     <div className="print:hidden">
       {/* The panel and launcher share a view-transition name while changing visibility. */}
-      <section
+      <dialog
         id={panelId}
-        role="dialog"
+        open={open}
         aria-label="Ask about my work"
         aria-labelledby={titleId}
         hidden={!open}
@@ -45,7 +45,7 @@ export function AskPopup({ postSources }: AskPopupProps) {
         {activated && (
           <ChatShell titleId={titleId} inputId={`${panelId}-question`} postSources={postSources} />
         )}
-      </section>
+      </dialog>
       <Launcher panelId={panelId} />
     </div>
   );

@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 
-import markdownToHtml from "@/lib/markdown-to-html";
+import { render } from "@testing-library/react";
+import { renderMarkdown } from "@/lib/render-markdown";
 
 test.each([
   ["system-design-entry", 720],
@@ -8,9 +9,11 @@ test.each([
 ] as const)(
   "sizes and defers the local %s screenshot while preserving Markdown text",
   async (name, height) => {
-    const html = await markdownToHtml(
-      `![A screenshot](/case-studies/${name}.webp "Screenshot caption")`,
+    const { container } = render(
+      await renderMarkdown(`![A screenshot](/case-studies/${name}.webp "Screenshot caption")`),
     );
+
+    const html = container.innerHTML;
 
     expect(html).toContain(`src="/case-studies/${name}.webp"`);
     expect(html).toContain('alt="A screenshot"');
@@ -28,8 +31,14 @@ test.each([
 test.each(["/another-image.webp", "https://example.com/image.webp"])(
   "preserves the default Markdown behavior for %s",
   async (url) => {
-    const html = await markdownToHtml(`![Another image](${url} "Caption")`);
+    const { container } = render(await renderMarkdown(`![Another image](${url} "Caption")`));
 
-    expect(html).toBe(`<p><img src="${url}" alt="Another image" title="Caption"></p>`);
+    const expected = new DOMParser().parseFromString(
+      `<p><img src="${url}" alt="Another image" title="Caption"></p>`,
+      "text/html",
+    );
+
+    expect(container.childNodes).toHaveLength(1);
+    expect(expected.body.firstChild?.isEqualNode(container.firstChild)).toBe(true);
   },
 );

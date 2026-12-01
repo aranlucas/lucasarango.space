@@ -2,7 +2,7 @@
 
 import { startTransition, useEffect, useRef, useState, type RefObject } from "react";
 
-import { AskContext, type AskState, type PendingQuestion } from "@/hooks/use-ask";
+import { AskContext, type AskState } from "@/hooks/use-ask";
 
 type AskProviderProps = { children: React.ReactNode };
 
@@ -39,20 +39,30 @@ function useEscape(open: boolean, close: () => void) {
 }
 
 function useQuestionQueue() {
-  const [questions, setQuestions] = useState<PendingQuestion[]>([]);
-  const nextQuestion = useRef(0);
+  const pending = useRef<string[]>([]);
+  const receiver = useRef<((text: string) => void) | null>(null);
 
-  const queue = (text: string) => {
-    const id = nextQuestion.current++;
+  function queue(text: string) {
+    if (receiver.current) {
+      receiver.current(text);
+    } else {
+      pending.current.push(text);
+    }
+  }
 
-    setQuestions((pending) => [...pending, { id, text }]);
-  };
+  function subscribe(receive: (text: string) => void) {
+    receiver.current = receive;
 
-  const consume = (id: number) => {
-    setQuestions((pending) => pending.filter((question) => question.id !== id));
-  };
+    for (const text of pending.current.splice(0)) {
+      receive(text);
+    }
 
-  return { questions, queue, consume };
+    return () => {
+      receiver.current = null;
+    };
+  }
+
+  return { queue, subscribe };
 }
 
 function usePanel() {
@@ -86,7 +96,7 @@ export function AskProvider({ children }: AskProviderProps) {
   const [activated, setActivated] = useState(false);
   const [isLoading, setLoading] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const { questions, queue, consume } = useQuestionQueue();
+  const { queue, subscribe } = useQuestionQueue();
 
   const preload = () => {
     setActivated(true);
@@ -106,7 +116,6 @@ export function AskProvider({ children }: AskProviderProps) {
     open,
     activated,
     isLoading,
-    questions,
     launcherRef,
     inputRef,
     ask,
@@ -114,7 +123,7 @@ export function AskProvider({ children }: AskProviderProps) {
     close,
     hide,
     preload,
-    consume,
+    subscribe,
     setLoading,
   };
 

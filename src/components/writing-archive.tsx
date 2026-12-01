@@ -23,7 +23,7 @@ export function WritingArchive({ posts }: ArchiveProps) {
 
   return (
     <>
-      <div className="writing-search" role="search">
+      <search className="writing-search">
         <label htmlFor="writing-query">Search writing</label>
         <div className="writing-search-controls">
           <input
@@ -43,7 +43,7 @@ export function WritingArchive({ posts }: ArchiveProps) {
             </button>
           )}
         </div>
-      </div>
+      </search>
       <p role="status" className="sr-only">
         {search === ""
           ? ""

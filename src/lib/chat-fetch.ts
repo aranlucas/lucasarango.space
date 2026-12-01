@@ -7,14 +7,14 @@ import { ChatbotError, errorResponseSchema } from "@/lib/errors";
 export async function fetchWithErrorHandlers(input: RequestInfo | URL, init?: RequestInit) {
   const response = await fetch(input, init);
 
-  if (response.ok) {
-    return response;
+  if (!response.ok) {
+    const body = errorResponseSchema.safeParse(await response.json().catch(() => null));
+
+    // A platform timeout or another unrecognized error reads as offline.
+    throw body.success
+      ? new ChatbotError(body.data.code, body.data.message)
+      : new ChatbotError("offline:chat");
   }
 
-  const body = errorResponseSchema.safeParse(await response.json().catch(() => null));
-
-  // Anything other than the route's own error, such as a platform timeout, reads as offline.
-  throw body.success
-    ? new ChatbotError(body.data.code, body.data.message)
-    : new ChatbotError("offline:chat");
+  return response;
 }

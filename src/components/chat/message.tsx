@@ -67,17 +67,9 @@ export function PreviewMessage({ message, isLoading, onRetry, postSources }: Mes
     return null;
   }
 
-  const parts = message.parts.map((part, index) => (
-    <PreviewPart
-      // Parts only ever append, so their index is stable.
-      // oxlint-disable-next-line react/no-array-index-key
-      key={index}
-      part={part}
-      role={message.role}
-      onNavigate={onNavigate}
-      postSources={postSources}
-    />
-  ));
+  const parts = (
+    <MessageParts message={message} onNavigate={onNavigate} postSources={postSources} />
+  );
 
   if (message.role === "user") {
     return (
@@ -126,15 +118,22 @@ function answerText(message: ChatMessage): string {
 
 const COPIED_MS = 2000;
 
+async function copyAnswer(text: string, postSources: string[]) {
+  const { safeCitationMarkdown } = await import("@/lib/citation-markdown");
+  await navigator.clipboard.writeText(safeCitationMarkdown(text, postSources));
+}
+
 function CopyAction({ text, postSources }: CopyActionProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const id = copied
-      ? setTimeout(() => {
-          setCopied(false);
-        }, COPIED_MS)
-      : undefined;
+    if (!copied) {
+      return;
+    }
+
+    const id = setTimeout(() => {
+      setCopied(false);
+    }, COPIED_MS);
 
     return () => {
       clearTimeout(id);
@@ -145,10 +144,7 @@ function CopyAction({ text, postSources }: CopyActionProps) {
     <Button
       variant="ghost"
       onClick={() => {
-        import("@/lib/citation-markdown")
-          .then(({ safeCitationMarkdown }) =>
-            navigator.clipboard.writeText(safeCitationMarkdown(text, postSources)),
-          )
+        copyAnswer(text, postSources)
           .then(() => {
             setCopied(true);
 
@@ -167,44 +163,38 @@ function CopyAction({ text, postSources }: CopyActionProps) {
   );
 }
 
-type PreviewPartProps = {
-  part: MessagePart;
-  role: ChatMessage["role"];
-  onNavigate: () => void;
-  postSources: string[];
-};
+type MessagePartsProps = Pick<MessageProps, "message" | "postSources"> & { onNavigate: () => void };
 
-/** One part, narrowed by its type: text streams with a caret, a finished tool leaves a step. */
-function PreviewPart({ part, role, onNavigate, postSources }: PreviewPartProps) {
-  switch (part.type) {
-    case "text":
-      return role === "user" ? (
-        <h3 className="text-lg/snug font-semibold text-pretty text-primary">{part.text}</h3>
-      ) : (
-        <MessageResponse
-          onNavigate={onNavigate}
-          postSources={postSources}
-          className={cn(part.state === "streaming" && "caret")}
-        >
-          {part.text}
-        </MessageResponse>
-      );
-    case "tool-listPosts":
-    case "tool-readPost":
-      return <ToolStep label={finishedToolLabel(part)} />;
-    // Parts this agent doesn't produce, or that the popup doesn't show.
-    case "reasoning":
-    case "custom":
-    case "dynamic-tool":
-    case "file":
-    case "reasoning-file":
-    case "source-document":
-    case "source-url":
-    case "step-start":
-      break;
-  }
+function MessageParts({ message, onNavigate, postSources }: MessagePartsProps) {
+  // The SDK appends text segments in order. Tool calls have independent IDs.
+  let textSegment = 0;
 
-  return null;
+  return message.parts.map((part) => {
+    if (part.type === "tool-listPosts" || part.type === "tool-readPost") {
+      return <ToolStep key={`tool-${part.toolCallId}`} label={finishedToolLabel(part)} />;
+    }
+
+    if (part.type !== "text") {
+      return null;
+    }
+
+    const key = `text-${textSegment++}`;
+
+    return message.role === "user" ? (
+      <h3 key={key} className="text-lg/snug font-semibold text-pretty text-primary">
+        {part.text}
+      </h3>
+    ) : (
+      <MessageResponse
+        key={key}
+        onNavigate={onNavigate}
+        postSources={postSources}
+        className={cn(part.state === "streaming" && "caret")}
+      >
+        {part.text}
+      </MessageResponse>
+    );
+  });
 }
 
 /** A finished tool, printed like a receipt line above the answer; running tools show in the status row. */
@@ -255,17 +245,20 @@ function useHeldLabel(label: string) {
   const shownAt = useRef<number | null>(null);
 
   useEffect(() => {
-    shownAt.current ??= Date.now();
+    const now = Date.now();
+    const started = shownAt.current ?? now;
+    shownAt.current = started;
 
-    const wait = Math.max(0, shownAt.current + HOLD_MS - Date.now());
+    if (label === shown) {
+      return;
+    }
 
-    const id =
-      label === shown
-        ? undefined
-        : setTimeout(() => {
-            shownAt.current = Date.now();
-            setShown(label);
-          }, wait);
+    const wait = Math.max(0, started + HOLD_MS - now);
+
+    const id = setTimeout(() => {
+      shownAt.current = Date.now();
+      setShown(label);
+    }, wait);
 
     return () => {
       clearTimeout(id);

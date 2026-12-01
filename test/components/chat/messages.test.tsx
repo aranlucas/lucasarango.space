@@ -1,5 +1,7 @@
 import { createChat } from "@shadcn/helpers/ai-sdk";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { StrictMode } from "react";
+import { useAsk } from "@/hooks/use-ask";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 import { AskProvider } from "@/components/chat/ask-provider";
@@ -49,6 +51,47 @@ const label = (text: string) => screen.findByText(text, {}, { timeout: 3000 });
 
 const finished = () =>
   waitFor(() => screen.getByRole("button", { name: "Ask" }), { timeout: 4000 });
+
+test("questions queued before the chat mounts are delivered once and keep the busy draft", async () => {
+  const script = createChat<ChatMessage>().user("First question").assistant("First answer.");
+  const transport = script.transport({ delayMs: 0 });
+
+  function DeferredChat() {
+    const { ask: askFromPage, activated } = useAsk();
+
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => {
+            askFromPage("First question");
+            askFromPage("Second question");
+          }}
+        >
+          Ask from page
+        </button>
+        {activated && (
+          <ActiveChatProvider transport={transport}>
+            <Messages postSources={[]} />
+            <MultimodalInput id="question" />
+          </ActiveChatProvider>
+        )}
+      </>
+    );
+  }
+
+  render(
+    <StrictMode>
+      <AskProvider>
+        <DeferredChat />
+      </AskProvider>
+    </StrictMode>,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Ask from page" }));
+  await screen.findByText("First answer.");
+  expect(screen.getAllByRole("heading", { name: "First question" })).toHaveLength(1);
+  expect(screen.getByDisplayValue("Second question")).toBeDefined();
+});
 
 test("a finished answer offers Copy and Retry, and Copy copies its Markdown", async () => {
   const script = createChat<ChatMessage>()

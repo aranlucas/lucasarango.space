@@ -25,10 +25,12 @@ const CRITTER_NAMES = new Map<CritterKind, string>([
   ["sasquatch", "Sasquatch"],
 ]);
 
+const names = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
+
 const scoring = [...Map.groupBy(CRITTER_NAMES, ([kind]) => CRITTERS[kind].points)]
   .map(
     ([points, kinds], index) =>
-      `${new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(kinds.map(([, name]) => name))}${index === 0 ? " are worth" : ""} ${points}`,
+      `${names.format(kinds.map(([, name]) => name))}${index === 0 ? " are worth" : ""} ${points}`,
   )
   .join(", ");
 
