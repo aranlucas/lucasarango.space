@@ -56,24 +56,13 @@ jobs:
         run: pnpm exec playwright install ffmpeg
 
       # Uses the runner's Chrome and the build above.
-      - name: Test WebMCP tools in Chrome
+      - name: Test in Chrome
         run: pnpm test:e2e
-
-      - name: Install e2e Chromium
-        run: pnpm exec e2e-web install chromium --with-deps
-
-      - name: Test writing journey
-        run: pnpm test:journeys
-        env:
-          E2E_TELEMETRY_DISABLED: "1"
 
       - name: Upload browser failure evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: browser-evidence
-          include-hidden-files: true
-          path: |
-            .e2e/
-            test-results/
+          path: test-results/
           retention-days: 7

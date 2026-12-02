@@ -16,7 +16,7 @@ pnpm dev
 
 Development runs through [Portless](https://github.com/vercel-labs/portless); open the URL printed by the command. Draft posts are visible only in development.
 
-`pnpm check` runs type checking, lint, formatting, and unit/component tests. CI runs the same checks, then `pnpm build`, `pnpm test:e2e` and `pnpm test:journeys` against the production build. CI serves the résumé from [`test/fixtures/resume`](test/fixtures/resume) instead of the live résumé API. `pnpm test:e2e` needs installed Chrome; see [`playwright.config.ts`](playwright.config.ts).
+`pnpm check` runs type checking, lint, formatting, and unit/component tests. CI runs the same checks, then `pnpm build` and `pnpm test:e2e` against the production build. CI serves the résumé from [`test/fixtures/resume`](test/fixtures/resume) instead of the live résumé API. `pnpm test:e2e` needs installed Chrome; see [`playwright.config.ts`](playwright.config.ts).
 
 ## Ask and résumé configuration
 
@@ -36,8 +36,6 @@ Professional facts are maintained in the separate `aranlucas/resume` repository.
 ## Browser-agent access
 
 WebMCP exposes four read-only tools: `list_posts`, `read_post`, `get_resume`, and `list_projects`. Unsupported browsers retain normal navigation. Search accepts questions or keywords and matches words rather than synonyms; for example, `/blog/sitemap.md?query=grocery%20MCP&sort=relevance&limit=3`. See [`src/lib/site-agent-inputs.ts`](src/lib/site-agent-inputs.ts) for input contracts.
-
-`pnpm test:journeys` uses the pinned tester-army/e2e web runner against the production build to exercise writing search, reading, and empty-search recovery without model calls or credentials. CI installs its Chromium and uploads failure recordings and traces.
 
 For manual local testing, enable `chrome://flags/#enable-webmcp-testing`. `pnpm build` followed by `pnpm test:e2e` exercises Chrome's native API with that feature enabled by the test configuration.
 
