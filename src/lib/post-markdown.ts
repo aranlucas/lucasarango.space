@@ -2,6 +2,7 @@ import type { Post } from "@/interfaces/post";
 import { searchPosts } from "@/lib/post-search";
 import type { ListPostsArgs } from "@/lib/site-agent-inputs";
 import { markdownPath, SITE } from "@/lib/site";
+import { TOPIC_LABELS, topicsIn } from "@/lib/topics";
 
 export const MARKDOWN_HEADERS = {
   "Content-Type": "text/markdown; charset=utf-8",
@@ -21,6 +22,7 @@ export function postToMarkdown(post: Post) {
     `url: ${path}`,
     `canonical_url: ${SITE.url}${path}`,
     `summary: ${JSON.stringify(post.summary)}`,
+    ...(post.topics.length > 0 ? [`topics: ${JSON.stringify(post.topics)}`] : []),
   ].join("\n");
 
   return `---\n${frontmatter}\n---\n\n# ${post.title}\n\n${post.content.trim()}\n`;
@@ -37,6 +39,8 @@ export function blogIndexMarkdown(
 ) {
   const { posts: matches, total, sort, terms } = searchPosts(posts, { query, ...options });
   const searching = query.trim().length > 0;
+  const filed = options.topic === undefined ? "" : ` filed under ${TOPIC_LABELS[options.topic]}`;
+  const topics = topicsIn(posts);
 
   const items = matches
     .map(
@@ -46,15 +50,21 @@ export function blogIndexMarkdown(
     .join("\n");
 
   const introduction = searching
-    ? `Search results for ${JSON.stringify(query.trim())}. Matches relevant words in titles, summaries, or post bodies; ${sort === "relevance" ? "most relevant first" : `${sort} first`}.\n\n${matches.length > 0 ? "Read the linked post for full context." : "No matching posts. Try a topic or call list_posts without a query."}`
+    ? `Search results for ${JSON.stringify(query.trim())}${filed === "" ? "" : ` in posts${filed}`}. Matches relevant words in titles, summaries, or post bodies; ${sort === "relevance" ? "most relevant first" : `${sort} first`}.\n\n${matches.length > 0 ? "Read the linked post for full context." : "No matching posts. Try a topic or call list_posts without a query."}`
     : "Notes on building agents, AI products, and the tools I make along the way.";
 
-  const count = `Showing ${matches.length} of ${total} ${searching ? "matching " : ""}posts.`;
+  // Agents learn the valid topics from the index itself, including after a rejected one.
+  const topicGuide =
+    topics.length > 0
+      ? `\n\nTopics: ${topics.join(", ")}. Pass one as \`topic\` to list only its posts.`
+      : "";
+
+  const count = `Showing ${matches.length} of ${total} ${searching ? "matching " : ""}posts${filed}.`;
 
   const continuation =
     matches.length < total ? " Increase limit or omit it to read all matches." : "";
 
-  return `# Writing by ${SITE.name}\n\n${introduction}\n\n${count}${continuation}\n\n${items}\n`;
+  return `# Writing by ${SITE.name}\n\n${introduction}${topicGuide}\n\n${count}${continuation}\n\n${items}\n`;
 }
 
 function postExcerpt(content: string, terms: string[]) {

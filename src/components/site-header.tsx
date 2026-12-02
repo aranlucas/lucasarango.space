@@ -1,9 +1,10 @@
 import { cn } from "cn";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 import { ForestLink } from "@/components/forest-link";
 import { AskPopup } from "@/components/chat/ask-popup";
-import { Barcode } from "@/components/receipt-art";
+import { ScanCode } from "@/components/receipt-art";
 import { SiteAgentToolsLoader } from "@/components/site-agent-tools-loader";
 import { SiteNav } from "@/components/site-nav";
 import { postUrl, SITE } from "@/lib/site";
@@ -30,6 +31,13 @@ export function SiteFooter() {
       <p className="footer-title">Thank you for stopping by.</p>
       <ul className="footer-links">
         <li>
+          {/* Like the forest, the receipt is a detour: no prefetch from every page. */}
+          <Link href="/receipt" prefetch={false} className="text-link">
+            Receipt
+            <ArrowRight aria-hidden="true" size={14} />
+          </Link>
+        </li>
+        <li>
           <TextLink href={SITE.github}>
             GitHub
             <ArrowUpRight aria-hidden="true" size={14} />
@@ -48,7 +56,8 @@ export function SiteFooter() {
           </TextLink>
         </li>
       </ul>
-      <Barcode />
+      <ScanCode />
+      <p className="scan-note tally">Scan to open this site on your phone</p>
       <ForestLink />
       {/* Every page has a footer, so in-browser agents can read the blog from any page. */}
       <SiteAgentToolsLoader />

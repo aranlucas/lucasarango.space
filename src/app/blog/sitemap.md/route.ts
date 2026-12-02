@@ -7,6 +7,7 @@ export function GET(request: Request) {
 
   const input = ListPostsInput.safeParse({
     query: params.get("query") ?? undefined,
+    topic: params.get("topic") ?? undefined,
     sort: params.get("sort") ?? undefined,
     limit: params.has("limit") ? Number(params.get("limit")) : undefined,
   });
@@ -23,9 +24,9 @@ export function GET(request: Request) {
     );
   }
 
-  const { query, sort, limit } = input.data;
+  const { query, topic, sort, limit } = input.data;
 
-  return new Response(blogIndexMarkdown(getAllPosts(), query, { sort, limit }), {
+  return new Response(blogIndexMarkdown(getAllPosts(), query, { topic, sort, limit }), {
     headers: MARKDOWN_HEADERS,
   });
 }

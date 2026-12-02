@@ -2,6 +2,7 @@
 title: Giving an agent my phone number
 date: 2026-12-01
 summary: A text can't be unsent and a call rings a real phone. Building agent tools around my own phone line meant refusing to retry unclear results, deciding which caller is allowed to dial, and placing 28 test calls to learn how a voice agent should say hello.
+topics: [agents, mcp]
 draft: true
 ---
 

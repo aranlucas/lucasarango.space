@@ -2,6 +2,7 @@
 title: One standard for a lot of small repositories
 date: 2026-12-01
 summary: Written guidance drifted across my personal projects, so the parts I care about most became things a repository can install or be checked against. A lint policy, a set of agent skills, a practices checker, and a review bot each cover one part, and each says what it can't prove.
+topics: [agents]
 draft: true
 ---
 

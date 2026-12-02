@@ -21,7 +21,7 @@ import {
 // Module scope: the hook compares schemas by their JSON, which is key-order sensitive.
 const LIST_POSTS = {
   name: "list_posts",
-  description: `Finds posts on ${SITE.name}'s blog from a question or keywords, ranked by relevance with excerpts. Without a query, lists posts newest first. Returns titles, dates, summaries, absolute page and Markdown links, and total match counts. Optionally choose sort order and limit results. Use to find posts before reading or linking one.`,
+  description: `Finds posts on ${SITE.name}'s blog from a question or keywords, ranked by relevance with excerpts. Without a query, lists posts newest first. An optional topic narrows either to the posts filed under it. Returns titles, dates, summaries, absolute page and Markdown links, and total match counts. Optionally choose sort order and limit results. Use to find posts before reading or linking one.`,
   inputSchema: z.toJSONSchema(ListPostsInput, { io: "input" }),
   annotations: { readOnlyHint: true },
 } as const;

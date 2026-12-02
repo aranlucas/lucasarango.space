@@ -10,6 +10,7 @@ const post = (slug: string, title: string, date: string, content = ""): Post => 
   title,
   date,
   summary: "",
+  topics: [],
   content,
   draft: false,
   readingMinutes: 1,
@@ -54,6 +55,20 @@ test("sorts deterministically and limits results without losing total counts", (
     "new",
   ]);
   expect(searchPosts(posts, { sort: "newest" }).posts.map((p) => p.slug)).toEqual(["new", "old"]);
+});
+
+test("a topic narrows the list and the search to the posts filed under it", () => {
+  const posts = [
+    { ...post("cart", "A grocery cart", "2026-10-01"), topics: ["groceries" as const] },
+    { ...post("trip", "A grocery stop on the road", "2026-09-01"), topics: ["travel" as const] },
+    post("unfiled", "Grocery notes", "2026-08-01"),
+  ];
+
+  expect(searchPosts(posts, { topic: "travel" })).toMatchObject({ total: 1, posts: [posts[1]] });
+  expect(searchPosts(posts, { query: "grocery", topic: "groceries" }).posts).toEqual([posts[0]]);
+  expect(
+    searchPostIndex(indexPosts(posts), { topic: "groceries" }).posts.map((entry) => entry.slug),
+  ).toEqual(["cart"]);
 });
 
 test.each([

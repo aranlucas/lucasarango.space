@@ -565,7 +565,7 @@
       "Ink and paper only: no hue anywhere on the reading surfaces.",
       "Bitmap headings over a condensed monospace that sets every other word.",
       "Line items with dotted leaders; whatever is active reverse-prints.",
-      "A dithered peak at the top and a barcode and owl at the bottom."
+      "A dithered peak at the top and a scannable code and owl at the bottom."
     ],
     "rules": [
       {

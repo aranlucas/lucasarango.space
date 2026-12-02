@@ -31,6 +31,7 @@ const listed: ChatMessage["parts"][number] = {
       title: "Hello, world",
       date: "2026-01-01",
       summary: "The first post.",
+      topics: [],
       url: "https://example.com/blog/hello",
       link: "[Hello, world](https://example.com/blog/hello)",
     },

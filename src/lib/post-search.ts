@@ -53,6 +53,7 @@ export function indexPosts(posts: Post[]): IndexedPost[] {
     title: post.title,
     date: post.date,
     summary: post.summary,
+    topics: post.topics,
     readingMinutes: post.readingMinutes,
     scores: postScores(post),
   }));
@@ -69,14 +70,16 @@ export function searchPostIndex(posts: IndexedPost[], options: ListPostsArgs = {
 
 function rankPosts<T extends PostSummary>(
   posts: T[],
-  { query = "", sort, limit }: ListPostsArgs,
+  { query = "", topic, sort, limit }: ListPostsArgs,
   getScores: (post: T) => Record<string, number>,
 ) {
   const terms = searchTerms(query);
   const searching = query.trim().length > 0;
   const order = sort ?? (searching ? "relevance" : "newest");
 
-  const ranked = posts.map((post) => {
+  const filed = topic === undefined ? posts : posts.filter((post) => post.topics.includes(topic));
+
+  const ranked = filed.map((post) => {
     if (terms.length === 0) {
       return { post, score: 0 };
     }

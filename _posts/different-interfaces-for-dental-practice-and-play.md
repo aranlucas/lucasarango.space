@@ -5,6 +5,7 @@ summary: My girlfriend is preparing for pediatric dental oral boards. I've been
   building her custom apps for studying, interview practice, and the trip around
   the exam, plus a dental game and a local model experiment whose first
   evaluation gave me a useful negative result.
+topics: [interview-practice, travel]
 draft: false
 ---
 

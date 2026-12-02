@@ -2,12 +2,12 @@ import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 import { PageTransition } from "@/components/page-transition";
+import { PrintButton } from "@/components/print-button";
 import { SectionHeading } from "@/components/section-heading";
 import { TextLink } from "@/components/site-header";
 import { formatMonth, getResume, LOOKING_FOR, type Resume, type ResumeProject } from "@/lib/resume";
 import { markdownAlternate, SITE_OPEN_GRAPH } from "@/lib/site";
 
-import { PrintButton } from "./print-button";
 import { Bullets, EarlierRoles, Role } from "./role";
 
 type ProjectProps = { project: ResumeProject };

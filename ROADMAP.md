@@ -5,7 +5,6 @@ Each item says what a visitor (a recruiter, an engineer, or a browser agent) can
 ## Now
 
 - Ask finds the right post for a question: its `listPosts` tool takes the same `query` as WebMCP `list_posts`, instead of reading the whole catalog every time.
-- Readers filter the writing page by topic (agents, MCP, groceries, travel, interview practice), and `list_posts` and `/blog/sitemap.md` accept the same topic.
 
 ## Next
 

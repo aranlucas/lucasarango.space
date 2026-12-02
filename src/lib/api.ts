@@ -7,6 +7,7 @@ import { matter } from "vfile-matter";
 import { z } from "zod";
 
 import type { Post } from "@/interfaces/post";
+import { TOPICS } from "@/lib/topics";
 
 const postsDirectory = join(process.cwd(), "_posts");
 
@@ -49,6 +50,7 @@ const PostMetadata = z.object({
   title: z.string().trim().min(1, "must not be blank"),
   date: z.iso.date({ error: "must be a valid calendar date in YYYY-MM-DD format" }),
   summary: z.string().trim().min(1, "must not be blank"),
+  topics: z.array(z.enum(TOPICS)).default([]),
   draft: z.boolean().default(false),
 });
 

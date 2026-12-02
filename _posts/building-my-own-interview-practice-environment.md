@@ -5,6 +5,7 @@ summary: My interview projects range from solution archives to shared
   whiteboards. The common question is how to make assistance improve the
   practice itself, while keeping problem statements, saved solutions, and
   feedback separate.
+topics: [interview-practice]
 draft: false
 ---
 
