@@ -9,15 +9,12 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project node --project browser",
-    "test:chrome": "pnpm test:e2e",
     "lint": "oxlint --deny-warnings .",
     "lint:fix": "oxlint --fix --fix-suggestions .",
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt --check .",
     "check": "pnpm typecheck && pnpm lint && pnpm fmt:check && pnpm test",
     "prepare": "husky",
-    "format": "oxfmt --write",
-    "format:check": "oxfmt --check",
     "test:e2e": "playwright test"
   },
   "dependencies": {
