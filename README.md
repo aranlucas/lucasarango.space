@@ -16,7 +16,7 @@ pnpm dev
 
 Development runs through [Portless](https://github.com/vercel-labs/portless); open the URL printed by the command. Draft posts are visible only in development.
 
-`pnpm check` runs type checking, lint, formatting, and unit/component tests. CI runs the same checks, then `pnpm build`, `pnpm test:e2e` and `pnpm test:journeys` against the production build. CI serves the résumé from [`test/fixtures/resume`](test/fixtures/resume) instead of the live résumé API. A second CI job restores an old version of the forest's key handling and checks that its regression test still fails. `pnpm test:e2e` needs installed Chrome; see [`playwright.config.ts`](playwright.config.ts).
+`pnpm check` runs type checking, lint, formatting, and unit/component tests. CI runs the same checks, then `pnpm build`, `pnpm test:e2e` and `pnpm test:journeys` against the production build. CI serves the résumé from [`test/fixtures/resume`](test/fixtures/resume) instead of the live résumé API. `pnpm test:e2e` needs installed Chrome; see [`playwright.config.ts`](playwright.config.ts).
 
 ## Ask and résumé configuration
 
