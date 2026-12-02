@@ -5,11 +5,10 @@ Each item says what a visitor (a recruiter, an engineer, or a browser agent) can
 ## Now
 
 - Ask finds the right post for a question: its `listPosts` tool takes the same `query` as WebMCP `list_posts`, instead of reading the whole catalog every time.
-- Every project on the home page says what works today (hosted app, source only, prototype) and gives one next step: try it, read the story, or view the source.
+- Readers filter the writing page by topic (agents, MCP, groceries, travel, interview practice), and `list_posts` and `/blog/sitemap.md` accept the same topic.
 
 ## Next
 
-- Readers filter the writing page by topic (agents, MCP, groceries, travel, interview practice), and `list_posts` and `/blog/sitemap.md` accept the same topic.
 - A post corrected after publishing shows an "Updated" date, and the feed carries it.
 - Each post ends with two related posts, so a reader who came for one project finds the next one.
 

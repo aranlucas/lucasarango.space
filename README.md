@@ -56,6 +56,6 @@ draft: true
 ---
 ```
 
-Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. [Pages CMS](.pages.yml) edits posts and the unwritten repository drafts in `docs/editorial/repository-drafts/`, which the site never reads.
+Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. [Pages CMS](.pages.yml) edits posts and the repository drafts in `docs/editorial/repository-drafts/`, which the site never reads.
 
 See [PRODUCT.md](PRODUCT.md) for editorial boundaries, [DESIGN.md](DESIGN.md) for visual rationale, and [ROADMAP.md](ROADMAP.md) for proposed visitor-facing work. [Font provenance](src/app/fonts/README.md) includes the license and reproduction commands; [docs/performance.md](docs/performance.md) lists the loading decisions to keep and how to measure.
