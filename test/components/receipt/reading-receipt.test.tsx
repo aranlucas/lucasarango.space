@@ -3,7 +3,7 @@ import { afterEach, expect, test } from "vitest";
 
 import { ReadingReceipt } from "@/components/receipt/reading-receipt";
 import type { PostSummary } from "@/interfaces/post";
-import { RECEIPT_STORAGE_KEY, serializeReceipt } from "@/lib/reading-receipt";
+import { RECEIPT_STORAGE_KEY } from "@/lib/reading-receipt";
 
 const post = (slug: string, title: string, readingMinutes: number): PostSummary => ({
   slug,
@@ -23,7 +23,7 @@ afterEach(() => {
 test("prints the posts this browser finished with their total, and clears on request", () => {
   localStorage.setItem(
     RECEIPT_STORAGE_KEY,
-    serializeReceipt([{ slug: "trip", readAt: "2026-12-02T10:00:00.000Z" }]),
+    JSON.stringify([{ slug: "trip", readAt: "2026-12-02T10:00:00.000Z" }]),
   );
   render(<ReadingReceipt posts={posts} />);
 

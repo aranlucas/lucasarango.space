@@ -2,13 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import {
-  parseReceipt,
-  RECEIPT_STORAGE_KEY,
-  ringUp,
-  serializeReceipt,
-  type ReceiptLine,
-} from "@/lib/reading-receipt";
+import { parseReceipt, RECEIPT_STORAGE_KEY, ringUp, type ReceiptLine } from "@/lib/reading-receipt";
 
 // `storage` only fires in other tabs, so writes in this one announce themselves.
 const CHANGED = "reading-receipt-change";
@@ -37,7 +31,7 @@ function store(lines: ReceiptLine[]) {
     if (lines.length === 0) {
       localStorage.removeItem(RECEIPT_STORAGE_KEY);
     } else {
-      localStorage.setItem(RECEIPT_STORAGE_KEY, serializeReceipt(lines));
+      localStorage.setItem(RECEIPT_STORAGE_KEY, JSON.stringify(lines));
     }
   } catch {
     return;

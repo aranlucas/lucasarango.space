@@ -1,30 +1,29 @@
+import * as z from "zod/mini";
+
 import type { PostSummary } from "@/interfaces/post";
 
 // A visitor's reading receipt: the posts they read to the end, kept in their
 // own browser. Nothing here leaves the device.
+//
+// Zod Mini, not Zod: it is 23 KB compressed here against 37 KB. That is still
+// too much for an article's first script, so import this file only from code
+// that loads on demand (the receipt page and the stamp's lazy line).
 
 export const RECEIPT_STORAGE_KEY = "reading-receipt";
 
-export type ReceiptLine = { slug: string; readAt: string };
+const ReceiptLines = z.array(
+  z.object({ slug: z.string().check(z.regex(/^[\w-]+$/u)), readAt: z.iso.datetime() }),
+);
 
-// Stored as text, one "slug time" line per post, and read back with a pattern.
-// Zod would be the usual parser, but every article loads this file and Zod
-// (Mini included) added 23 KB of compressed script there.
-const LINE = /^([\w-]+) (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)$/u;
+export type ReceiptLine = z.infer<typeof ReceiptLines>[number];
 
-/** The stored receipt as lines. A line that cannot be read is left off instead of failing. */
+/** The stored receipt as lines. Anything unreadable prints an empty receipt instead of failing. */
 export function parseReceipt(stored: string): ReceiptLine[] {
-  return stored.split("\n").flatMap((line) => {
-    const [, slug, readAt] = LINE.exec(line) ?? [];
-
-    return slug === undefined || readAt === undefined || Number.isNaN(Date.parse(readAt))
-      ? []
-      : [{ slug, readAt }];
-  });
-}
-
-export function serializeReceipt(lines: ReceiptLine[]) {
-  return lines.map(({ slug, readAt }) => `${slug} ${readAt}`).join("\n");
+  try {
+    return ReceiptLines.parse(JSON.parse(stored));
+  } catch {
+    return [];
+  }
 }
 
 /** Rings a post up the first time it is finished; reading it again keeps the original line. */

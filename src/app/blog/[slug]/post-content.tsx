@@ -16,7 +16,8 @@ export async function PostContent({ params }: Props) {
     <>
       <PostHeader post={post} />
       <PostBody markdown={post.content} />
-      <ReceiptStamp slug={post.slug} />
+      {/* Keyed so the next article starts unread instead of inheriting this one's foot. */}
+      <ReceiptStamp key={post.slug} slug={post.slug} />
       <PostNav post={post} posts={getAllPosts()} />
     </>
   );

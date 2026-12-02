@@ -1,21 +1,23 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useRef } from "react";
-
-import { addToReceipt, useReadingReceipt } from "@/hooks/use-reading-receipt";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 
 type ReceiptStampProps = { slug: string };
+
+// The receipt's code and its Zod Mini schema load once a reader reaches the foot,
+// so an article's first script stays the size it was.
+const StampLine = dynamic(() => import("./stamp-line").then((module) => module.StampLine), {
+  ssr: false,
+});
 
 /**
  * The foot of an article. Reaching it rings the post up on the reader's
  * receipt; the line it prints is the way to that receipt.
  */
 export function ReceiptStamp({ slug }: ReceiptStampProps) {
-  const receipt = useReadingReceipt();
   const foot = useRef<HTMLParagraphElement>(null);
-  const rungUp = receipt?.some((line) => line.slug === slug) ?? false;
+  const [reached, setReached] = useState(false);
 
   useEffect(() => {
     const node = foot.current;
@@ -26,7 +28,7 @@ export function ReceiptStamp({ slug }: ReceiptStampProps) {
 
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        addToReceipt(slug);
+        setReached(true);
         observer.disconnect();
       }
     });
@@ -36,20 +38,12 @@ export function ReceiptStamp({ slug }: ReceiptStampProps) {
     return () => {
       observer.disconnect();
     };
-  }, [slug]);
+  }, []);
 
   // The line keeps its height before it prints, so nothing below it moves.
   return (
     <p ref={foot} role="status" className="receipt-stamp">
-      {rungUp && (
-        <>
-          <span>Read to the end</span>
-          <Link href="/receipt" className="text-link">
-            On your receipt
-            <ArrowRight aria-hidden="true" size={12} />
-          </Link>
-        </>
-      )}
+      {reached && <StampLine slug={slug} />}
     </p>
   );
 }
