@@ -1,8 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Retain a short CI recording of the focus/release interaction for PR review.
-test.use({ video: "on" });
-
 test("a player can release movement and type in Ask", async ({ page }) => {
   await page.goto("/audit-missing-page");
   await page.getByRole("button", { name: /Switch on your headlamp/u }).click();
