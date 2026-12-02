@@ -1,5 +1,3 @@
-# Archived repository drafts
+# Repository drafts
 
-These 45 drafts were superseded by the [themed series](../repository-writing-inventory.md). They retain source links and earlier writing for reference, but are outside `_posts/` and are not loaded as blog articles.
-
-Use the [repository research archive](../repository-research.md) for evidence, unresolved questions, and the original editorial dates. The original three published articles remain in `_posts/` at their existing URLs.
+Early per-repository write-ups whose substance no post in `_posts/` carries yet. They are not part of the blog: nothing in the site reads this folder. Delete a draft once a post covers its project.

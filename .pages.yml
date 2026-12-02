@@ -23,7 +23,7 @@ content:
       - { name: draft, label: Draft, type: boolean, description: "Hidden outside pnpm dev" }
       - { name: body, label: Body, type: rich-text, options: { format: markdown } }
   - name: repository-drafts
-    label: Archived repository drafts
+    label: Repository drafts
     type: collection
     path: docs/editorial/repository-drafts
     format: yaml-frontmatter

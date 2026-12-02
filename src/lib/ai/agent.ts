@@ -17,8 +17,8 @@ const MAX_STEPS = 5;
  * One answer's time budget. Vercel stops the route at its maxDuration (60 s)
  * mid-stream, which leaves the reader a cut-off answer, so the turn ends first
  * and the reader gets an error to retry. totalMs bounds every step, retry and
- * backoff; chunkMs ends a stream that stalls after it starts. Rationale in
- * docs/research/freellmapi-ai-sdk-retries-2026-10-12.md.
+ * backoff; chunkMs ends a stream that stalls after it starts. Without it, five
+ * steps of SDK retries on top of FreeLLMAPI's own failover can outlive the route.
  */
 export const ASK_TURN_TIMEOUT = { totalMs: 50_000, chunkMs: 20_000 } as const;
 
