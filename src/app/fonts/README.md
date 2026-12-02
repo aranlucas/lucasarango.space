@@ -4,17 +4,15 @@
 pinned to the site's existing `wdth: 87` and its weight axis limited to 400–700.
 The site uses normal, medium, semibold, and bold. Pixelify Sans remains unchanged.
 
-The file is **29,720 bytes**, compared with **38,392 bytes** for the previous
-Latin-only, two-axis Google Fonts download. It retains all 511 Unicode codepoints
-in the full upstream font, including every codepoint across the previous Google
-Fonts subsets. No character subsetting, overlap removal, or hinting removal was
+The file is **29,720 bytes** and keeps all 511 Unicode codepoints of the
+upstream font. No character subsetting, overlap removal, or hinting removal was
 performed.
 
 FontTools instancing preserves the horizontal advances and vertical metrics at
 the weights used by the site. Instancing rounds outline coordinates by less than
 two units out of 1,000 units per em. The explicit `Martian Mono Fallback` face in
-`globals.css` preserves the previous Google loader's Arial fallback descriptors:
-63.69% ascent, 12.74% descent, zero line gap, and 157.02% size adjustment.
+`globals.css` is metric-adjusted local Arial: 63.69% ascent, 12.74% descent,
+zero line gap, and 157.02% size adjustment.
 
 ## Source and license
 

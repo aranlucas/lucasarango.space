@@ -16,7 +16,7 @@ pnpm dev
 
 Development runs through [Portless](https://github.com/vercel-labs/portless); open the URL printed by the command. Draft posts are visible only in development.
 
-`pnpm check` runs type checking, lint, formatting, and unit/component tests. CI also runs `pnpm build` and `pnpm test:e2e`; the latter requires the production build and installed Chrome. See [`playwright.config.ts`](playwright.config.ts) for its server and browser configuration.
+`pnpm check` runs type checking, lint, formatting, and unit/component tests. CI runs the same checks, then `pnpm build`, `pnpm test:e2e` and `pnpm test:journeys` against the production build. CI serves the résumé from [`test/fixtures/resume`](test/fixtures/resume) instead of the live résumé API. A second CI job restores an old version of the forest's key handling and checks that its regression test still fails. `pnpm test:e2e` needs installed Chrome; see [`playwright.config.ts`](playwright.config.ts).
 
 ## Ask and résumé configuration
 
@@ -41,7 +41,7 @@ WebMCP exposes four read-only tools: `list_posts`, `read_post`, `get_resume`, an
 
 For manual local testing, enable `chrome://flags/#enable-webmcp-testing`. `pnpm build` followed by `pnpm test:e2e` exercises Chrome's native API with that feature enabled by the test configuration.
 
-The public [origin-trial registration](https://developer.chrome.com/origintrials/#/registration/442038858738040833) is for `https://lucasarango.space` and expires **March 29, 2027**. Renew before expiry, replace the default token in [`next.config.ts`](next.config.ts) or set `WEBMCP_ORIGIN_TRIAL_TOKEN` in the hosting build environment, then redeploy. An empty value omits the header. The token is public and enables only its registered origin, so localhost and preview deployments need their own testing setup.
+The public [origin-trial registration](https://developer.chrome.com/origintrials/#/registration/442038858738040833) is for `https://lucasarango.space` and expires **March 29, 2027** (2027-03-30 00:00 UTC). Renew before expiry, replace the default token in [`next.config.ts`](next.config.ts) or set `WEBMCP_ORIGIN_TRIAL_TOKEN` in the hosting build environment, then redeploy. An empty value omits the header. The token is public and enables only its registered origin, so localhost and preview deployments need their own testing setup.
 
 ## Writing
 
@@ -56,6 +56,6 @@ draft: true
 ---
 ```
 
-Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. [Pages CMS](.pages.yml) edits posts and the separate editorial-draft collection; drafts in `docs/editorial/repository-drafts/` are outside the blog's content directory.
+Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. [Pages CMS](.pages.yml) edits posts and the unwritten repository drafts in `docs/editorial/repository-drafts/`, which the site never reads.
 
-See [PRODUCT.md](PRODUCT.md) for editorial boundaries, [DESIGN.md](DESIGN.md) for visual rationale, and [ROADMAP.md](ROADMAP.md) for proposed visitor-facing work. [Font provenance](src/app/fonts/README.md) includes the license and reproduction commands; [performance measurements](docs/performance.md) record the local loading baseline and its limits.
+See [PRODUCT.md](PRODUCT.md) for editorial boundaries, [DESIGN.md](DESIGN.md) for visual rationale, and [ROADMAP.md](ROADMAP.md) for proposed visitor-facing work. [Font provenance](src/app/fonts/README.md) includes the license and reproduction commands; [docs/performance.md](docs/performance.md) lists the loading decisions to keep and how to measure.

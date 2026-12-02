@@ -1,34 +1,26 @@
-# Portfolio feature roadmap
+# Roadmap
 
-Updated 2026-10-26. Proposed visitor-facing work; Digits/MCP features remain the
-portfolio priority, and the 404 game is deferred.
+Each item says what a visitor (a recruiter, an engineer, or a browser agent) can do once it ships.
 
-## Ordered releases
+## Now
 
-1. **Find the project relevant to a visitor's task.** Curate project entries by
-   problem solved, intended user and current usable experience, beginning with
-   Digits/MCP. Acceptance: each entry has a clear next step and evidence link;
-   prototype, available demo and maintained release are not interchangeable
-   labels; unmeasured business outcomes are not invented.
-2. **Inspect the evidence behind an Ask answer.** Connect claims to the relevant
-   published post, project or resume section.
-   Acceptance: citations resolve to available public sources, unsupported
-   questions are acknowledged, and model-supplied links cannot bypass the
-   allowed content boundary. Share source identifiers with the existing tools
-   instead of duplicating content in another retrieval store.
-3. **Turn a useful visit into an intentional next step.** Offer task-specific
-   links to try a product, read a technical case study or use a published
-   contact path. Acceptance: the visitor chooses the action; no message is
-   sent automatically; a click is not reported as a qualified lead.
-4. **Keep human and agent discovery consistent.** Expose the same curated
-   project status and source freshness through page content and existing
-   WebMCP tools. Acceptance: draft/private material stays excluded, unsupported
-   browsers retain normal navigation, and stale data is labeled rather than
-   silently described as current.
+- Ask finds the right post for a question: its `listPosts` tool takes the same `query` as WebMCP `list_posts`, instead of reading the whole catalog every time.
+- Every project on the home page says what works today (hosted app, source only, prototype) and gives one next step: try it, read the story, or view the source.
 
-## First slice and evidence
+## Next
 
-Start with five Digits/MCP project entries and observe five visitors trying to
-find a useful product. Measure whether they understand what works today, reach
-the intended next step and return. Use aggregate voluntary observations rather
-than collecting chat contents. Establish a baseline before conversion targets.
+- Readers filter the writing page by topic (agents, MCP, groceries, travel, interview practice), and `list_posts` and `/blog/sitemap.md` accept the same topic.
+- A post corrected after publishing shows an "Updated" date, and the feed carries it.
+- Each post ends with two related posts, so a reader who came for one project finds the next one.
+
+## Later
+
+- Each featured project gets its own page with status, screenshots and its posts, also served as Markdown at `/projects/<slug>.md`.
+- A short `/now` page says what Lucas is building and which roles he wants, also listed in `llms.txt`.
+
+## Known bugs
+
+- `/api/chat` accepts assistant messages of any size, so one request can push megabytes of text into the model prompt.
+- `/api/chat` has no per-client rate limit, so one client can use up the shared FreeLLMAPI quota.
+- `src/lib/projects.ts` links two repositories by old names (`ai-shopping-mcp`, `ikea-interior-design`); GitHub redirects them for now.
+- Published posts have claims that are out of date: the grocery MCP tool count and setup, the plugin repo's missing contract check, the whiteboard's GitHub sign-in, Shipshape, the oral-boards web-to-device handoff, Agents Mobile's Health Connect sync, and the count of `rippling-tech-screen` problems.
