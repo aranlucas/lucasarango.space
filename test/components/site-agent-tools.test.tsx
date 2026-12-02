@@ -118,3 +118,16 @@ test("list_posts encodes search keywords and leaves blank queries unfiltered", a
     MARKDOWN_ROUTES.delete("/blog/sitemap.md?query=MCP+%26+agents");
   }
 });
+
+test("list_posts asks the index for one topic", async () => {
+  MARKDOWN_ROUTES.set("/blog/sitemap.md?topic=interview-practice", "practice posts");
+
+  try {
+    await mount();
+    expect(await call("list_posts", { topic: "interview-practice" })).toEqual(
+      text("practice posts"),
+    );
+  } finally {
+    MARKDOWN_ROUTES.delete("/blog/sitemap.md?topic=interview-practice");
+  }
+});

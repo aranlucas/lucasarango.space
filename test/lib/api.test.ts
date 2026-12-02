@@ -112,6 +112,24 @@ describe("post dates", () => {
   });
 });
 
+describe("post topics", () => {
+  it("files a post under its listed topics, and under none when the field is absent", () => {
+    const frontmatter = "title: Hello\ndate: 2026-09-25\nsummary: s";
+
+    expect(parsePost("filed", post(`${frontmatter}\ntopics: [mcp, travel]`)).topics).toEqual([
+      "mcp",
+      "travel",
+    ]);
+    expect(parsePost("unfiled", post(frontmatter)).topics).toEqual([]);
+  });
+
+  it("rejects a topic the writing page has no filter for", () => {
+    expect(() =>
+      parsePost("typo", post("title: Hello\ndate: 2026-09-25\nsummary: s\ntopics: [agent]")),
+    ).toThrow(/typo: topics\.0/u);
+  });
+});
+
 describe("post draft flags", () => {
   it.each(['"true"', '"false"', "yes", "1", "null"])(
     "rejects draft: %s instead of treating it as published",

@@ -50,12 +50,16 @@ export function listPosts(input: ListPostsArgs, signal: AbortSignal) {
     );
   }
 
-  const { query, sort, limit } = parsed.data;
+  const { query, topic, sort, limit } = parsed.data;
   const search = query?.trim() ?? "";
   const params = new URLSearchParams();
 
   if (search.length > 0) {
     params.set("query", search);
+  }
+
+  if (topic !== undefined) {
+    params.set("topic", topic);
   }
 
   if (sort !== undefined) {

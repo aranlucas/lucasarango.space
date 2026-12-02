@@ -4,6 +4,7 @@ date: 2026-09-08
 summary: Recipes, product matching, shared lists, and pantry inventory are
   different parts of the same grocery problem. Reviewable drafts and durable
   records make each handoff easier to check and recover.
+topics: [groceries]
 draft: false
 ---
 

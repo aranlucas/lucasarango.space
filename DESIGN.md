@@ -146,6 +146,9 @@ Martian Mono Fallback uses metric-adjusted local Arial while the receipt font lo
 - Keep surfaces flat and square, with a small radius for inverted tabs and active rows. The Ask panel is a bordered sheet; avoid shadows, gradients, pill badges, and project cards.
 - Print one-bit artwork with crisp dither patterns. The peak’s stepped entrance must respect reduced motion.
 - Keep the footer’s owl detour into the forest discoverable without prefetching the game.
+- Print writing topics as a row of tabs under the search: the current one inverts like the nav’s, and the row wraps on narrow paper. Topic chips and badges stay out.
+- The footer’s code is a real QR for the site. It always prints dark modules on a light patch with its quiet margin, the form a reader expects; in dark mode the patch inverts, not the modules.
+- A post read to the end prints one line at its foot and a line on the reader’s receipt at `/receipt`. The receipt stays in the reader’s browser, out of the navigation and out of search indexes.
 - Keep Ask outside the primary navigation and compact on narrow screens so it covers less of the reading column. Closing its sheet retains the conversation and draft and returns focus to the launcher; the transcript runtime stays lazy.
 
 [PRODUCT.md](PRODUCT.md) defines content and accessibility constraints. [ROADMAP.md](ROADMAP.md) defines proposed product work.

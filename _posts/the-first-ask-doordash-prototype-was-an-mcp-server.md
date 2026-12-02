@@ -4,6 +4,7 @@ date: 2026-09-25
 summary: A Kroger MCP server for my own groceries became the prototype behind my
   Ask DoorDash pitch. Its current design separates product search, selection,
   and cart writes, with explicit recovery when a purchase action is uncertain.
+topics: [agents, mcp, groceries]
 draft: false
 ---
 

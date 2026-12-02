@@ -4,6 +4,7 @@ date: 2026-09-25
 summary: Five hosted MCP connections share portable plugin definitions and
   generated client manifests. Keeping the instructions aligned with the live
   tools is the next maintenance problem.
+topics: [mcp]
 draft: false
 ---
 

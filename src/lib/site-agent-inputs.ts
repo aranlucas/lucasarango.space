@@ -1,10 +1,18 @@
 import { z } from "zod";
 
+import { TOPICS } from "@/lib/topics";
+
 export const ListPostsInput = z.object({
   query: z
     .string()
     .describe(
       "Optional question or keywords. Matches relevant words in titles, summaries, and bodies; question wording is ignored. Omit or leave blank to list posts newest first.",
+    )
+    .optional(),
+  topic: z
+    .enum(TOPICS)
+    .describe(
+      "Optional topic. Lists only posts filed under it; combine with a query to search within it.",
     )
     .optional(),
   sort: z

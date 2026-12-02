@@ -4,6 +4,7 @@ date: 2026-09-25
 summary: A shared Excalidraw canvas gives my agent the design I am practicing.
   Semantic edits, saved versions, and feedback on the actual board keep the
   discussion grounded in my attempt.
+topics: [mcp, interview-practice]
 draft: false
 ---
 

@@ -2,6 +2,7 @@
 title: Training tools that say what they don't know
 date: 2026-12-01
 summary: A Garmin connector, a planner for two people, an offline lifting log, and an attempt to merge them into one product. The common problem was keeping missing data from looking like a measurement, and keeping a merged repository from looking like a shipped one.
+topics: [mcp]
 draft: true
 ---
 

@@ -2,6 +2,7 @@
 title: From a grocery MCP server to Ask DoorDash
 date: 2026-10-12
 summary: I prototyped and led engineering for Ask DoorDash's grocery agent, launched June 2026. How a personal experiment became a pitch, what the production agent does, and the platform and reliability work underneath it.
+topics: [agents, groceries]
 draft: true
 ---
 

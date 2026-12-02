@@ -4,6 +4,7 @@ date: 2026-09-01
 summary: Travel planning has become one of my most useful agentic workflows. I
   build a website for each adventure, with one trip model behind its maps,
   timeline, packing list, and read-only assistant tools.
+topics: [travel]
 draft: false
 ---
 

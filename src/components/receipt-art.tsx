@@ -1,12 +1,12 @@
 import { cn } from "cn";
+import { encodeQR } from "qr";
 
 import { FIR_PATHS, FOREGROUND_PATH, PEAK_PATH, SNOW_PATH } from "@/lib/receipt-geometry";
+import { SITE } from "@/lib/site";
 
 type ReceiptArtProps = { className?: string };
 
-type BarcodeRun = { x: number; width: number };
-
-type BarcodeProps = { className?: string };
+type ScanCodeProps = { className?: string };
 
 // One-bit fills, the way a thermal printer shades a logo: ordered dither
 // patterns in ink on the paper, no greys.
@@ -78,34 +78,36 @@ export function ReceiptArt({ className }: ReceiptArtProps) {
   );
 }
 
-// Bar widths spell nothing; they only need to read as a barcode.
-const BARS = [
-  3, 1, 2, 1, 1, 2, 3, 1, 1, 3, 2, 1, 1, 1, 3, 2, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3,
-];
+// A real code, where the decorative barcode used to be. A QR reader expects
+// dark modules on a light ground inside a quiet margin, so the margin is part
+// of the artwork.
+const QUIET_MODULES = 4;
 
-const BAR_RUNS = BARS.reduce<BarcodeRun[]>((runs, width) => {
-  const last = runs.at(-1);
-  runs.push({ x: last ? last.x + last.width : 0, width });
+const MODULES = encodeQR(SITE.url, "raw", { ecc: "medium", border: QUIET_MODULES });
 
-  return runs;
-}, []);
+// One subpath per horizontal run of dark modules keeps the footer's markup small.
+const MODULE_PATH = MODULES.map((row, y) =>
+  row
+    .map((dark) => (dark ? "1" : "0"))
+    .join("")
+    .matchAll(/1+/gu)
+    .map(({ index, 0: run }) => `M${index} ${y}h${run.length}v1h-${run.length}z`)
+    .toArray()
+    .join(""),
+).join("");
 
-const BARCODE_WIDTH = BARS.reduce((sum, width) => sum + width, 0);
-
-/** The footer's barcode: decorative, like the end of every receipt. */
-export function Barcode({ className }: BarcodeProps) {
+/** The footer's code: scanning it opens the site, so a reader at a desk can carry it off. */
+export function ScanCode({ className }: ScanCodeProps) {
   return (
     <svg
-      className={cn("barcode", className)}
-      viewBox={`0 0 ${BARCODE_WIDTH} 24`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      focusable="false"
+      className={cn("scan-code", className)}
+      viewBox={`0 0 ${MODULES.length} ${MODULES.length}`}
+      role="img"
+      aria-label={`QR code for ${SITE.url}`}
       shapeRendering="crispEdges"
     >
-      {BAR_RUNS.map(({ x, width }, i) =>
-        i % 2 === 0 ? <rect key={x} x={x} width={width} height="24" fill="currentColor" /> : null,
-      )}
+      <rect width={MODULES.length} height={MODULES.length} fill="var(--scan-paper)" />
+      <path d={MODULE_PATH} fill="var(--scan-ink)" />
     </svg>
   );
 }

@@ -50,10 +50,11 @@ Add Markdown to `_posts/`; the filename becomes the URL slug. Keep published fil
 title: Post title
 date: 2026-09-25
 summary: One sentence used in lists, the RSS feed, and link previews.
+topics: [agents, mcp]
 draft: true
 ---
 ```
 
-Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. [Pages CMS](.pages.yml) edits posts and the repository drafts in `docs/editorial/repository-drafts/`, which the site never reads.
+Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. `topics` is optional and files the post under the writing page's filters; each must be one of the names in [`src/lib/topics.ts`](src/lib/topics.ts). [Pages CMS](.pages.yml) edits posts and the repository drafts in `docs/editorial/repository-drafts/`, which the site never reads.
 
 See [PRODUCT.md](PRODUCT.md) for editorial boundaries, [DESIGN.md](DESIGN.md) for visual rationale, and [ROADMAP.md](ROADMAP.md) for proposed visitor-facing work. [Font provenance](src/app/fonts/README.md) includes the license and reproduction commands; [docs/performance.md](docs/performance.md) lists the loading decisions to keep and how to measure.

@@ -4,6 +4,7 @@ date: 2026-09-16
 summary: Tools, persistent state, clients, shared workspaces, and status
   displays give an agent's work a life beyond a single chat connection. The
   design question is which part owns each durable record.
+topics: [agents]
 draft: false
 ---
 

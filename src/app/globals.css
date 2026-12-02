@@ -933,6 +933,101 @@ hr.rule-double {
   color: var(--foreground);
 }
 
+/* Topics print as a row of tabs under the search; the current one inverts like
+   the nav's, and the row wraps instead of scrolling on narrow paper. */
+.writing-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: -1rem 2rem;
+}
+.writing-topics .tally {
+  margin-inline-end: 0.75rem;
+}
+.writing-topics button {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  padding-inline: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1;
+}
+.writing-topics button::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem 0;
+  z-index: -1;
+  border-radius: 0.375rem;
+}
+.writing-topics button[aria-pressed="true"] {
+  color: var(--background);
+}
+.writing-topics button[aria-pressed="true"]::before {
+  background: var(--foreground);
+}
+/* Touch screens keep hover on the last tab tapped, which would leave a topic
+   looking chosen after it was cleared. */
+@media (hover: hover) {
+  .writing-topics button:hover {
+    color: var(--background);
+  }
+  .writing-topics button:hover::before {
+    background: var(--foreground);
+  }
+}
+
+/* The foot of an article prints a line once the post is on the reader's receipt.
+   Its height is reserved so the rule below never moves. */
+.receipt-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.75rem;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.receipt-stamp .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--foreground);
+}
+
+/* The reader's receipt. The lines come from the browser, so the paper holds
+   their place until they print. */
+.receipt-feed {
+  min-height: 14rem;
+}
+.receipt-feed section + section,
+.receipt-feed [data-slot="empty"] + section {
+  margin-top: 2.5rem;
+}
+.receipt-feed hr {
+  margin-block: 0.75rem;
+}
+.receipt-total {
+  min-height: 0;
+  font-weight: 600;
+}
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.receipt-note {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
 /* Product screenshots keep their original details while fitting the receipt's ink palette. */
 .prose img[src^="/case-studies/"] {
   border: 1px solid var(--border);
@@ -1120,12 +1215,25 @@ hr.rule-double {
   align-items: center;
   min-height: 44px;
 }
-.barcode {
+/* The code always prints ink on paper: dark mode inverts the patch, not the
+   modules, because scanners expect dark on light. */
+.scan-code {
+  --scan-paper: var(--background);
+  --scan-ink: var(--foreground);
   display: block;
-  width: min(80%, 18rem);
-  height: 2.75rem;
-  margin: 1rem auto 0.5rem;
-  color: var(--foreground);
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0.25rem auto 0;
+}
+@media (prefers-color-scheme: dark) {
+  .scan-code {
+    --scan-paper: var(--foreground);
+    --scan-ink: var(--background);
+    margin-block: 1rem 0.75rem;
+  }
+}
+.scan-note {
+  margin-bottom: 0.5rem;
 }
 .forest-link {
   display: inline-flex;
@@ -1195,7 +1303,9 @@ hr.rule-double {
     font-size: 13px;
   }
   .site-header,
-  .site-footer {
+  .site-footer,
+  .receipt-stamp,
+  .receipt-actions {
     display: none;
   }
   .resume-article {

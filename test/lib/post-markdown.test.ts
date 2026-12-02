@@ -9,6 +9,7 @@ const post: Post = {
   title: 'Hello: a "first" post',
   date: "2026-09-25",
   summary: "Where it starts.",
+  topics: [],
   draft: false,
   readingMinutes: 1,
   content: "\nSome **markdown**.\n\n",
@@ -29,6 +30,12 @@ summary: "Where it starts."
 
 Some **markdown**.
 `);
+  });
+
+  it("names a filed post's topics in the frontmatter", () => {
+    expect(postToMarkdown({ ...post, topics: ["mcp", "groceries"] })).toContain(
+      'summary: "Where it starts."\ntopics: ["mcp","groceries"]\n---',
+    );
   });
 });
 
@@ -53,5 +60,21 @@ describe("post search", () => {
     const excerpt = result.split("Excerpt: ")[1]?.trim();
     expect(excerpt).toContain("needle");
     expect(excerpt?.length).toBeLessThanOrEqual(242);
+  });
+
+  it("lists one topic's posts, counts only those, and names the topics an agent can ask for", () => {
+    const index = blogIndexMarkdown(
+      [
+        { ...post, slug: "cart", title: "Cart", topics: ["groceries", "mcp"] },
+        { ...post, slug: "trip", title: "Trip", topics: ["travel"] },
+        post,
+      ],
+      "",
+      { topic: "travel" },
+    );
+
+    expect(index.match(/^- \[.+$/gmu)).toEqual([expect.stringContaining("/blog/trip)")]);
+    expect(index).toContain("Showing 1 of 1 posts filed under Travel.");
+    expect(index).toContain("Topics: mcp, groceries, travel.");
   });
 });

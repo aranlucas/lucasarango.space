@@ -183,6 +183,41 @@ it("accepts a follow-up after a tool call was stopped before its result", async 
   ]);
 });
 
+it("accepts a follow-up after the agent listed one topic's posts", async () => {
+  const response = await POST(
+    request([
+      question("What has Lucas written about MCP?"),
+      {
+        id: "listed",
+        role: "assistant",
+        parts: [
+          {
+            type: "tool-listPosts",
+            toolCallId: "call",
+            state: "output-available",
+            input: { topic: "mcp" },
+            output: [
+              {
+                title: "Plugins",
+                date: "2026-09-25",
+                summary: "One repo.",
+                topics: ["mcp"],
+                url: "https://lucasarango.space/blog/plugins",
+                link: "[Plugins](https://lucasarango.space/blog/plugins)",
+              },
+            ],
+          },
+          { type: "text", text: "One post." },
+        ],
+      },
+      { ...question("And about travel?"), id: "follow-up" },
+    ]),
+  );
+
+  await response.text();
+  expect(response.status).toBe(200);
+});
+
 it("hides provider failures that happen before the first chunk", async () => {
   serve(() => Promise.reject(new Error("private provider failure")));
 
