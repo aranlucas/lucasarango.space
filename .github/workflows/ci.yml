@@ -56,12 +56,13 @@ jobs:
           - name: Build
             run: pnpm build
 
-      - name: Test
-        run: pnpm test
+      - parallel:
+          - name: Test
+            run: pnpm test
 
-      # Uses the runner's Chrome and the build above.
-      - name: Test in Chrome
-        run: pnpm test:e2e
+          # Uses the runner's Chrome and the build above.
+          - name: Test in Chrome
+            run: pnpm test:e2e
 
       - name: Upload browser failure evidence
         if: ${{ !cancelled() }}
