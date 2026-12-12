@@ -59,8 +59,8 @@ function Guide() {
         Space to dig.
       </p>
       <p>
-        Empty holes give directions to the nearest find. Follow them one square at a time, or use
-        Hint whenever you like.
+        Tap Hint or press H to show or hide directions. Follow the gold arrow to the nearest find.
+        Empty holes turn hints on, and each discovery points you to the next one.
       </p>
       <p>Open the journal to read your finds again. Take your time!</p>
     </>

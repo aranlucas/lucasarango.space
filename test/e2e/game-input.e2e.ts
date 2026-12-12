@@ -11,6 +11,7 @@ test("a discovery survives reopening the journal and only counts once", async ({
   // Follow the directions shown to players, independent of the résumé's length.
   const status = page.getByRole("status");
   const directions = await status.innerText();
+  const remaining = Number(/(\d+) to find/u.exec(directions)?.[1]);
 
   for (const [, count, direction] of directions.matchAll(/(\d+) (left|right|up|down)/gu)) {
     for (let i = 0; i < Number(count); i++) {
@@ -26,7 +27,12 @@ test("a discovery survives reopening the journal and only counts once", async ({
   const entry = dialog.getByRole("heading");
   await expect(entry).toBeVisible();
   const name = await entry.innerText();
+  await page.keyboard.press("h");
   await page.keyboard.press("Escape");
+  await expect(status).toContainText(`${remaining - 1} to find`);
+  await expect(status).not.toContainText("Dig here!");
+  await page.keyboard.press("h");
+  await expect(page.getByRole("button", { name: "Hint" })).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: /^Dig/u }).click();
   await expect(entry).toHaveText(name);
   await dialog.getByRole("button", { name: "Journal" }).click();
@@ -46,4 +52,28 @@ test("leaving the island restores navigation and releases game keys to Ask", asy
   await expect(question).toHaveValue("What does Lucas build?");
   await page.getByRole("button", { name: "Hide conversation", exact: true }).click();
   await expect(question).toBeHidden();
+});
+
+test.describe("short touch screens", () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 568 } });
+
+  test("players can step across the island and toggle the same hint by touch or keyboard", async ({
+    page,
+  }) => {
+    await page.goto("/game");
+    await expect(page.locator("canvas")).toBeVisible();
+    await expect(page.getByText("Preparing the island…")).toHaveCount(0);
+    const status = page.getByRole("status");
+    const hint = page.getByRole("button", { name: "Hint" });
+    await hint.tap();
+    await expect(status).toBeInViewport({ ratio: 1 });
+    await expect(status).toContainText("to find");
+    await page.getByRole("button", { name: "Move left" }).tap();
+    await expect(status).toContainText("Square C3");
+    await page.keyboard.press("ArrowUp");
+    await expect(status).toContainText("Square C2");
+    await page.keyboard.press("h");
+    await expect(hint).toHaveAttribute("aria-pressed", "false");
+    await expect(status).not.toContainText("to find");
+  });
 });

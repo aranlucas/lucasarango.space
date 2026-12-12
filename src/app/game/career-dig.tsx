@@ -94,7 +94,9 @@ const moves = [
   { Icon: ArrowRight, name: "right", dx: 1, dy: 0 },
 ];
 
-function Movement({ hunt }: ControlsProps) {
+type MovementProps = ControlsProps & { next: string | null };
+
+function Movement({ hunt, next }: MovementProps) {
   return (
     <div className={styles.moves}>
       {moves.map(({ Icon, name, dx, dy }) => (
@@ -103,6 +105,7 @@ function Movement({ hunt }: ControlsProps) {
           type="button"
           className={styles.button}
           aria-label={`Move ${name}`}
+          data-next={name === next}
           onClick={() => {
             hunt.move(dx, dy);
           }}
@@ -115,20 +118,21 @@ function Movement({ hunt }: ControlsProps) {
   );
 }
 
-function Hint({ hunt }: ControlsProps) {
-  const tip = clue(hunt.tile, hunt.hidden);
+type HintProps = ControlsProps & { text: string };
 
+function Hint({ hunt, text }: HintProps) {
   return (
     <div role="status" className={styles.message}>
       <span className="sr-only">
         Square {label(hunt.tile)}. {hunt.dug.includes(hunt.tile) ? "Already dug." : ""}
       </span>
       {hunt.complete ? (
-        <strong>All finds collected!</strong>
+        <strong>{text}</strong>
       ) : hunt.hint ? (
         <>
           <Lightbulb />
-          {tip}
+          <strong>{hunt.hidden.length} to find</strong>
+          {text}
         </>
       ) : null}
     </div>
@@ -136,10 +140,12 @@ function Hint({ hunt }: ControlsProps) {
 }
 
 function Controls({ hunt }: ControlsProps) {
+  const tip = clue(hunt.tile, hunt.hidden);
+
   return (
     <div className={styles.controls}>
-      <Hint hunt={hunt} />
-      <Movement hunt={hunt} />
+      <Hint hunt={hunt} text={tip.text} />
+      <Movement hunt={hunt} next={hunt.hint ? tip.next : null} />
       <button
         type="button"
         className={styles.dig}
@@ -155,11 +161,12 @@ function Controls({ hunt }: ControlsProps) {
         className={styles.button}
         disabled={hunt.digging}
         aria-pressed={hunt.complete ? undefined : hunt.hint}
+        aria-keyshortcuts={hunt.complete ? undefined : "H"}
         onClick={() => {
           if (hunt.complete) {
             hunt.setPanel("journal");
           } else {
-            hunt.setHint(!hunt.hint);
+            hunt.toggleHint();
           }
         }}
       >
@@ -171,7 +178,7 @@ function Controls({ hunt }: ControlsProps) {
         ) : (
           <>
             <Lightbulb />
-            Hint
+            Hint <kbd aria-hidden="true">H</kbd>
           </>
         )}
       </button>
