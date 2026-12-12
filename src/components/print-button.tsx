@@ -9,13 +9,13 @@ export function PrintButton() {
     <Button
       variant="outline"
       size="lg"
-      className="receipt-button"
+      className="receipt-button receipt-primary"
       onClick={() => {
         window.print();
       }}
     >
       <Printer data-icon="inline-start" />
-      Print or save as PDF
+      Print / PDF
     </Button>
   );
 }

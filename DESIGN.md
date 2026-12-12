@@ -31,6 +31,11 @@ typography:
     fontSize: "clamp(2.5rem, 12vw, 3.5rem)"
     fontWeight: 700
     lineHeight: 1
+  greeting:
+    fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
+    fontSize: "clamp(2.5rem, 7.5vw, 3.125rem)"
+    fontWeight: 700
+    lineHeight: 1
   article-title:
     fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
     fontSize: "clamp(2rem, 8vw, 2.75rem)"
@@ -39,6 +44,11 @@ typography:
   headline:
     fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
     fontSize: "1.3125rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  portfolio-section:
+    fontFamily: "Pixelify Sans, Martian Mono, Martian Mono Fallback, monospace"
+    fontSize: "1.625rem"
     fontWeight: 600
     lineHeight: 1.3
   nav:
@@ -125,25 +135,17 @@ components:
 
 # Design System: Lucas Arango’s portfolio
 
-## One-bit receipt
+<!-- impeccable:design-map -->
 
-The site is a thermal till receipt from a Seattle engineer: one narrow column of itemized work and writing. The receipt supplies dashed and double rules, dotted leaders, and uppercase metadata. HyperCard supplies dithered artwork, bitmap headings, and pressed states that invert to solid ink. The owner rejected earlier systems-atlas and cream-and-serif notebook directions as busy and over-designed; retain the single column and personal voice.
-
-Use ink and paper on reading surfaces. Express emphasis through inversion, weight, case, and rules. Dark mode exchanges paper and ink. Career Dig keeps its daylight palette. Uppercase belongs to metadata, while headings and prose use sentence case. Pixelify Sans supplies bitmap headings; condensed Martian Mono supplies the receipt’s printing. Token values and component metrics above support design tooling; runtime styles live in [theme.css](src/app/theme.css) and [globals.css](src/app/globals.css).
-
-Martian Mono Fallback uses metric-adjusted local Arial while the receipt font loads, minimizing layout shifts.
-
-## Composition and interaction
-
-- Keep reading routes in one centred column. Dotted leaders and flush-right quantities provide horizontal structure; article Older/Newer navigation can share a row.
-- Keep availability and a résumé link in the first viewport so hiring visitors can reach professional details without scrolling. Résumé section breaks should read larger than the space between roles; compact internships and selective Ask prompts keep experience readable.
-- Use linked line items for work and writing, with reverse-print hover and visible keyboard focus. Source links remain available beneath project descriptions.
-- Keep surfaces flat and square, with a small radius for inverted tabs and active rows. The Ask panel is a bordered sheet; avoid shadows, gradients, pill badges, and project cards.
-- Print one-bit artwork with crisp dither patterns. The peak’s stepped entrance must respect reduced motion.
-- Link to Career Dig from the résumé and footer without prefetching the game. The island fills the viewport at `/game`. It carries the receipt’s pixel lettering into a blue sky, with gold for the dig action and sparkles over buried finds.
-- Print writing topics as a row of tabs under the search: the current one inverts like the nav’s, and the row wraps on narrow paper. Topic chips and badges stay out.
-- The footer’s code is a real QR for the site. It always prints dark modules on a light patch with its quiet margin, the form a reader expects; in dark mode the patch inverts, not the modules.
-- A post read to the end prints one line at its foot and a line on the reader’s receipt at `/receipt`. The receipt stays in the reader’s browser, out of the navigation and out of search indexes.
-- Keep Ask outside the primary navigation and compact on narrow screens so it covers less of the reading column. Closing its sheet retains the conversation and draft and returns focus to the launcher; the transcript runtime stays lazy.
-
-[PRODUCT.md](PRODUCT.md) defines content and accessibility constraints. [ROADMAP.md](ROADMAP.md) defines proposed product work.
+Name: Lucas Arango’s portfolio
+Colors: primary: primary #111111; neutral: background #f7f7f3; error: destructive #b3261e; primary: primary-foreground #f7f7f3; primary: primary-dark #ecece6; primary: primary-foreground-dark #121211 (+17 more in the sidecar)
+Fonts: Pixelify Sans (display, greeting, article-title, headline, portfolio-section, nav); Martian Mono (body, article-body, note, meta, footer-link)
+Type sizes: display clamp(2.5rem, 12vw, 3.5rem), greeting clamp(2.5rem, 7.5vw, 3.125rem), article-title clamp(2rem, 8vw, 2.75rem), headline 1.3125rem, portfolio-section 1.625rem, nav 1rem, body 0.875rem, article-body 0.9375rem (+3 more in the frontmatter)
+Spacing: 1 0.25rem, 2 0.5rem, 3 0.75rem, 4 1rem, 6 1.5rem, 8 2rem, 10 2.5rem, 12 3rem
+Radius: none 0, line 0.25rem, tab 0.375rem
+Components (7): Navigation tabs, Writing line item, Project line item, Text link, Section heading, Receipt rules, Question field
+Map: src/app/theme.css
+Map: src/app/globals.css
+Map: PRODUCT.md
+Map: ROADMAP.md
+Full: .impeccable/design-full.md (read a section when you need its detail)

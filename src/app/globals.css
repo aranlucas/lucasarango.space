@@ -117,6 +117,12 @@
   @page {
     margin: 0.6in;
   }
+  @page resume {
+    margin: 0.5in;
+  }
+  [data-resume] {
+    page: resume;
+  }
   :root {
     --background: #fff;
     --foreground: #111;
@@ -141,21 +147,31 @@
     orphans: 3;
     widows: 3;
   }
+  [data-resume] section {
+    margin-top: 1rem;
+  }
+  [data-resume] .section-heading {
+    margin-bottom: 0.4rem;
+    break-after: avoid;
+  }
+  [data-resume] .rule-double {
+    margin-block: 1rem;
+  }
   [data-resume] h2 {
-    margin-top: 1.1rem;
-    margin-bottom: 0.6rem;
+    line-height: 1.1;
   }
   [data-resume] h1 {
     font-size: 2.5rem;
   }
   [data-resume] p {
     font-size: 1rem;
-    line-height: 1.45;
+    line-height: 1.35;
   }
   [data-resume] ol {
     gap: 1rem;
   }
-  [data-resume] ol > li {
+  [data-resume] ol > li,
+  [data-resume] dl > div {
     break-inside: avoid;
   }
   [data-resume] dl {
@@ -165,7 +181,7 @@
   }
   [data-resume] ul {
     gap: 0.35rem;
-    line-height: 1.45;
+    line-height: 1.35;
   }
   [data-resume] li > div:first-child {
     break-after: avoid;
@@ -618,6 +634,17 @@ hr.rule-double {
 .ask-label-short {
   display: none;
 }
+@media (68rem <= width < 73rem) {
+  body:has(.receipt-head, .resume-article) .ask-launcher {
+    width: auto;
+    .ask-label {
+      display: none;
+    }
+    .ask-label-short {
+      display: inline;
+    }
+  }
+}
 @media (width < 68rem) {
   .ask-launcher.ask-launcher {
     width: auto;
@@ -629,7 +656,17 @@ hr.rule-double {
     display: inline;
   }
 }
-/* At the narrowest tablet width the margin fits just the action word. */
+/* Keep the launcher clear of as much text as possible on narrow screens. */
+@media (width < 40rem) or (53rem <= width < 56rem) {
+  body:has(.receipt-head, .resume-article) .ask-launcher {
+    width: 3rem;
+    padding-inline: 0;
+    justify-content: center;
+    svg {
+      display: none;
+    }
+  }
+}
 @media (40rem <= width < 53rem) {
   .ask-launcher.ask-launcher {
     inset-inline-end: 0.125rem;
@@ -702,7 +739,7 @@ hr.rule-double {
 .receipt-art {
   display: block;
   width: 100%;
-  max-width: 26rem;
+  max-width: 24rem;
   height: auto;
   margin: 0 auto 1.25rem;
   color: var(--foreground);
@@ -732,11 +769,31 @@ hr.rule-double {
 .receipt-sub {
   color: var(--muted-foreground);
 }
-.receipt-sub-next {
-  margin-top: 0.35rem;
+.intro-actions,
+.resume-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
-.receipt-sub-next .text-link {
-  color: var(--foreground);
+.intro-actions {
+  margin-block: 1.5rem;
+  padding-block: 0.75rem;
+  border-block: 1px dashed var(--foreground);
+  font-size: 0.8125rem;
+}
+.intro-actions .line-leader,
+.resume-tools .line-leader {
+  translate: none;
+}
+.intro-actions span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.6rem;
+  background: currentColor;
 }
 .receipt-message {
   text-align: start;
@@ -825,6 +882,16 @@ hr.rule-double {
   font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--muted-foreground);
+}
+.project-lines .line-item > svg {
+  shape-rendering: crispEdges;
+}
+.project-lines .line-note {
+  padding-inline-start: calc(1.25rem + 0.6rem);
+}
+.project-lines > li + li {
+  border-block-start: 1px dotted var(--border);
+  padding-block-start: 0.5rem;
 }
 .line-note .text-link {
   color: var(--foreground);
@@ -1120,15 +1187,20 @@ hr.rule-double {
   padding-inline: 1rem;
   border: 2px solid var(--foreground);
   border-radius: 0;
-  background: transparent;
-  color: var(--foreground);
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 400;
+  background: transparent;
+  color: var(--foreground);
 }
-.receipt-button.receipt-button:hover {
+.receipt-button.receipt-button:hover,
+.receipt-button.receipt-primary {
   background: var(--foreground);
   color: var(--background);
+}
+.receipt-button.receipt-primary:hover {
+  background: var(--background);
+  color: var(--foreground);
 }
 .post-meta {
   display: flex;
@@ -1153,6 +1225,36 @@ hr.rule-double {
 /* On screen the résumé divides its sections with dashed rules, as the home page
    does, so a section break always reads larger than the space between roles. */
 @media screen {
+  .site-shell:has(.resume-article, .receipt-head) {
+    width: min(100% - 2.5rem, clamp(34rem, 100% - 6rem, 38rem));
+  }
+  .resume-article .page-title {
+    margin-bottom: 0.6rem;
+  }
+  .resume-tools {
+    margin-top: 1.25rem;
+  }
+  .resume-contact {
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+    text-transform: none;
+    margin-top: 0;
+  }
+  .resume-contact a {
+    min-height: 44px;
+  }
+  .resume-article .section-heading h2,
+  .site-shell:has(.receipt-head) .section-heading h2 {
+    font-size: 1.625rem;
+  }
+  .resume-article .role-line h3 {
+    font-size: 1rem;
+  }
+  .resume-article ul.list-disc {
+    gap: 0.625rem;
+    list-style-type: square;
+    line-height: 1.75;
+  }
   .resume-article section {
     margin-top: 0;
   }
@@ -1249,6 +1351,54 @@ hr.rule-double {
   background: var(--foreground);
 }
 
+@media screen and (width >= 36rem) {
+  .intro-masthead {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+  }
+  .intro-masthead .receipt-art {
+    width: 41%;
+    margin: 0;
+  }
+  .intro-masthead h1 {
+    font-size: clamp(2.5rem, 7.5vw, 3.125rem);
+  }
+}
+@media screen and (width < 38rem) {
+  .resume-tools {
+    flex-direction: column;
+    margin-top: 0.25rem;
+  }
+  .resume-tools .line-leader {
+    display: none;
+  }
+}
+@media screen and (width < 30rem) {
+  .intro-actions .line-leader {
+    display: none;
+  }
+  .receipt-button.receipt-primary {
+    padding-inline: 0.5rem;
+  }
+  .intro-actions {
+    flex-direction: column;
+  }
+}
+@media screen and (width < 23rem) {
+  .resume-article .role-line:has(h3) {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+  .resume-article .role-line h3 {
+    flex-basis: 100%;
+  }
+  .resume-article .role-line:has(h3) .line-leader {
+    display: none;
+  }
+}
 @media (max-width: 40rem) {
   .site-header {
     padding-block: 0.75rem 1.25rem;
