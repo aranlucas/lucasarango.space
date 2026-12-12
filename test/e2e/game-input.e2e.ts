@@ -57,6 +57,32 @@ test("leaving the island restores navigation and releases game keys to Ask", asy
 test.describe("short touch screens", () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } });
 
+  test("a find survives rotation and reopening", async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/game");
+    await expect(page.locator("canvas")).toBeVisible();
+    await expect(page.getByText("Preparing the island…")).toHaveCount(0);
+    await page.getByRole("button", { name: "Move left" }).tap();
+    await page.getByRole("button", { name: "Move left" }).tap();
+    await page.getByRole("button", { name: "Move up" }).tap();
+    await expect(page.getByRole("status")).toContainText("Square B2");
+    await page.screenshot({ path: testInfo.outputPath("before-dig.png") });
+    await page.getByRole("button", { name: /^Dig/u }).tap();
+    const journal = page.getByRole("dialog");
+    const heading = journal.getByRole("heading");
+    await expect(heading).toBeVisible();
+    const discovery = await heading.innerText();
+    await page.setViewportSize({ width: 568, height: 320 });
+    await journal.getByRole("button", { name: "Journal" }).tap();
+    await journal.getByRole("button", { name: discovery }).tap();
+    await expect(heading).toHaveText(discovery);
+    await expect(heading).toBeInViewport();
+    await page.screenshot({ path: testInfo.outputPath("after-reopen.png") });
+    await journal.getByRole("button", { name: "Close" }).tap();
+    await expect(journal).toBeHidden();
+    await expect(page.getByRole("status")).toContainText("Square B2");
+  });
+
   test("players can step across the island and toggle the same hint by touch or keyboard", async ({
     page,
   }) => {

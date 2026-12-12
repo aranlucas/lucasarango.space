@@ -131,7 +131,7 @@ function Hint({ hunt, text }: HintProps) {
       ) : hunt.hint ? (
         <>
           <Lightbulb />
-          <strong>{hunt.hidden.length} to find</strong>
+          <strong>{hunt.buried.length - hunt.found.length} to find</strong>
           {text}
         </>
       ) : null}
@@ -189,6 +189,10 @@ function Controls({ hunt }: ControlsProps) {
 type GameProps = { name: string; finds: Discovery[] };
 
 export function CareerDig({ name, finds }: GameProps) {
+  return <Expedition key={JSON.stringify(finds)} name={name} finds={finds} />;
+}
+
+function Expedition({ name, finds }: GameProps) {
   const hunt = useHunt(finds.length);
 
   return (
