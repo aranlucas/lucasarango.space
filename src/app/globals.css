@@ -61,16 +61,6 @@
   }
 }
 
-/* The 404 game breaks out of the text column: up to 72rem wide, centred, with a gutter. */
-@utility breakout {
-  width: min(72rem, calc(100vw - 2rem));
-  margin-inline: calc(50% - min(36rem, 50vw - 1rem));
-}
-
-@utility max-h-game {
-  max-height: 80dvh;
-}
-
 /* Thermal receipt: cool paper and carbon ink, one bit, no hue. */
 :root {
   --background: #f7f7f3;
@@ -1235,7 +1225,7 @@ hr.rule-double {
 .scan-note {
   margin-bottom: 0.5rem;
 }
-.forest-link {
+.game-link {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -1246,35 +1236,10 @@ hr.rule-double {
   color: inherit;
   text-decoration: none;
 }
-.forest-link svg:first-child {
-  width: 1.125rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-}
-.forest-link:hover,
-.forest-link:focus-visible {
+.game-link:hover,
+.game-link:focus-visible {
   background: var(--foreground);
   color: var(--background);
-}
-.forest-link:hover .owl-eyes,
-.forest-link:focus-visible .owl-eyes {
-  fill: var(--foreground);
-}
-.owl-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .forest-link:hover .owl-eyes,
-  .forest-link:focus-visible .owl-eyes {
-    animation: owl-blink 800ms steps(2, jump-none);
-  }
-}
-@keyframes owl-blink {
-  35%,
-  65% {
-    transform: scaleY(0);
-  }
 }
 
 /* The reading progress is a ruled line feeding across the top of the page. */

@@ -16,7 +16,7 @@ Present Lucas’s factual biography and make his projects, source code, writing,
 
 ## Capabilities and Constraints
 
-Preserve published URLs and frontmatter, factual content, SEO, keyboard access, mobile behavior, reduced motion, the forest game’s scoring, and lazy loading of the game and Ask transcript. No new infrastructure, paid services, external AI calls during testing, or production messages.
+Preserve published URLs and frontmatter, factual content, SEO, keyboard access, mobile behavior, reduced motion, and lazy loading of the game and Ask transcript. No new infrastructure, paid services, external AI calls during testing, or production messages.
 
 ## Brand Commitments
 

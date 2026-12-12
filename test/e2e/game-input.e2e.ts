@@ -1,15 +1,48 @@
 import { expect, test } from "@playwright/test";
 
-test("a player can release movement and type in Ask", async ({ page }) => {
-  await page.goto("/audit-missing-page");
-  await page.getByRole("button", { name: /Switch on your headlamp/u }).click();
-  await page.keyboard.down("w");
+test("a discovery survives reopening the journal and only counts once", async ({ page }) => {
+  await page.goto("/resume");
+  await page.getByRole("main").getByRole("link", { name: "Play Career Dig" }).click();
+  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.getByText("Preparing the island…")).toHaveCount(0);
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("status")).toContainText("Already dug.");
+
+  // Follow the directions shown to players, independent of the résumé's length.
+  const status = page.getByRole("status");
+  const directions = await status.innerText();
+
+  for (const [, count, direction] of directions.matchAll(/(\d+) (left|right|up|down)/gu)) {
+    for (let i = 0; i < Number(count); i++) {
+      // Each move must land before the next one starts.
+      // oxlint-disable-next-line no-await-in-loop
+      await page.getByRole("button", { name: `Move ${direction}` }).click();
+    }
+  }
+
+  await expect(status).toContainText("Dig here!");
+  await page.getByRole("button", { name: /^Dig/u }).click();
+  const dialog = page.getByRole("dialog");
+  const entry = dialog.getByRole("heading");
+  await expect(entry).toBeVisible();
+  const name = await entry.innerText();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /^Dig/u }).click();
+  await expect(entry).toHaveText(name);
+  await dialog.getByRole("button", { name: "Journal" }).click();
+  await expect(dialog).toContainText("1 of ");
+  await expect(dialog).toContainText(name);
+});
+
+test("leaving the island restores navigation and releases game keys to Ask", async ({ page }) => {
+  await page.goto("/game");
+  await page.getByRole("link", { name: "Resume", exact: true }).click();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   await page.getByRole("button", { name: "Ask about my work", exact: true }).click();
   const question = page.getByLabel("Your question");
 
   await expect(question).toBeFocused();
-  await page.keyboard.up("w");
-  await question.fill("What does Lucas build?");
+  await page.keyboard.type("What does Lucas build?");
   await expect(question).toHaveValue("What does Lucas build?");
   await page.getByRole("button", { name: "Hide conversation", exact: true }).click();
   await expect(question).toBeHidden();

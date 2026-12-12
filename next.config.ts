@@ -42,6 +42,9 @@ const nextConfig: NextConfig = {
       ? []
       : [{ source: "/:path*", headers: [{ key: "Origin-Trial", value: token }] }];
   },
+  redirects() {
+    return [{ source: "/forest", destination: "/game", permanent: true }];
+  },
   // Serve agents Markdown from the same URLs people read, and from `.md` URLs
   // they can share. Slug patterns exclude dots so `/blog/sitemap.md` isn't
   // mistaken for a post.

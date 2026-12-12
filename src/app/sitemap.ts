@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE.url },
     { url: `${SITE.url}/blog` },
     { url: `${SITE.url}/resume` },
+    { url: `${SITE.url}/game` },
     ...posts.map((post) => ({ url: postUrl(post.slug), lastModified: post.date })),
   ];
 }

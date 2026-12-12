@@ -83,11 +83,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "src/components/chat/icons.tsx",
-        "src/components/forest-link.tsx",
-        "src/components/receipt-art.tsx"
-      ],
+      "files": ["src/components/chat/icons.tsx", "src/components/receipt-art.tsx"],
       "rules": {
         "anti-slop/no-shape-in-symbol-names": "off"
       }

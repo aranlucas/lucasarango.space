@@ -1,8 +1,7 @@
 import { cn } from "cn";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pickaxe } from "lucide-react";
 import Link from "next/link";
 
-import { ForestLink } from "@/components/forest-link";
 import { AskPopup } from "@/components/chat/ask-popup";
 import { ScanCode } from "@/components/receipt-art";
 import { SiteAgentToolsLoader } from "@/components/site-agent-tools-loader";
@@ -31,7 +30,7 @@ export function SiteFooter() {
       <p className="footer-title">Thank you for stopping by.</p>
       <ul className="footer-links">
         <li>
-          {/* Like the forest, the receipt is a detour: no prefetch from every page. */}
+          {/* Keep the receipt out of the prefetch budget. */}
           <Link href="/receipt" prefetch={false} className="text-link">
             Receipt
             <ArrowRight aria-hidden="true" size={14} />
@@ -58,7 +57,11 @@ export function SiteFooter() {
       </ul>
       <ScanCode />
       <p className="scan-note tally">Scan to open this site on your phone</p>
-      <ForestLink />
+      <Link href="/game" prefetch={false} className="game-link">
+        <Pickaxe size={18} aria-hidden="true" />
+        Play Career Dig
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
       {/* Every page has a footer, so in-browser agents can read the blog from any page. */}
       <SiteAgentToolsLoader />
     </footer>

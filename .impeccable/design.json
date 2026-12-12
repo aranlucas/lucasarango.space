@@ -348,81 +348,6 @@
           "#e4e4d9",
           "#f6f6eb"
         ]
-      },
-      "night": {
-        "role": "neutral",
-        "displayName": "Night",
-        "canonical": "#0b1418",
-        "tonalRamp": [
-          "#172a32",
-          "#264653",
-          "#366175",
-          "#457d96",
-          "#5ca7c8",
-          "#73d1fa",
-          "#87f5ff",
-          "#91ffff"
-        ]
-      },
-      "night-foreground": {
-        "role": "neutral",
-        "displayName": "Night Foreground",
-        "canonical": "#dce5e7",
-        "tonalRamp": [
-          "#252727",
-          "#3e4041",
-          "#575a5b",
-          "#6f7475",
-          "#949b9c",
-          "#bac1c3",
-          "#dae3e5",
-          "#ebf5f7"
-        ]
-      },
-      "night-muted": {
-        "role": "neutral",
-        "displayName": "Night Muted",
-        "canonical": "#8d9da4",
-        "tonalRamp": [
-          "#232729",
-          "#3a4144",
-          "#525b5f",
-          "#69757a",
-          "#8c9ca3",
-          "#afc3cc",
-          "#cde5ef",
-          "#def7ff"
-        ]
-      },
-      "lamp": {
-        "role": "tertiary",
-        "displayName": "Lamp",
-        "canonical": "#f3d9a4",
-        "tonalRamp": [
-          "#2d281e",
-          "#4a4332",
-          "#685d46",
-          "#86785a",
-          "#b3a079",
-          "#dfc897",
-          "#ffeab1",
-          "#fffdbf"
-        ]
-      },
-      "lamp-foreground": {
-        "role": "tertiary",
-        "displayName": "Lamp Foreground",
-        "canonical": "#1d1408",
-        "tonalRamp": [
-          "#3a2810",
-          "#61431b",
-          "#885e26",
-          "#af7930",
-          "#eaa140",
-          "#ffc951",
-          "#ffec5e",
-          "#ffff66"
-        ]
       }
     },
     "typographyMeta": {
@@ -440,7 +365,7 @@
       },
       "nav": {
         "displayName": "Nav",
-        "purpose": "Tabs, the footer sign-off and the owl link."
+        "purpose": "Tabs, the footer sign-off and the game link."
       },
       "body": {
         "displayName": "Body",
@@ -467,7 +392,7 @@
       {
         "name": "skip-link",
         "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
-        "purpose": "Tailwind shadow-md on the keyboard skip link; the only shadow outside the 404 game."
+        "purpose": "Tailwind shadow-md on the keyboard skip link; the only shadow outside Career Dig."
       }
     ],
     "motion": [
@@ -480,11 +405,6 @@
         "name": "glyph-printing",
         "value": "1.2s steps(6, jump-none) infinite",
         "purpose": "The Ask peak glyph prints row by row while an answer loads."
-      },
-      {
-        "name": "owl-blink",
-        "value": "800ms steps(2, jump-none)",
-        "purpose": "The footer owl blinks once on hover or focus."
       },
       {
         "name": "nav-indicator",
@@ -565,7 +485,7 @@
       "Ink and paper only: no hue anywhere on the reading surfaces.",
       "Bitmap headings over a condensed monospace that sets every other word.",
       "Line items with dotted leaders; whatever is active reverse-prints.",
-      "A dithered peak at the top and a scannable code and owl at the bottom."
+      "A dithered peak at the top and a scannable code and a game link at the bottom."
     ],
     "rules": [
       {
@@ -588,7 +508,7 @@
       "**Do** keep every route in the one centred column.",
       "**Do** express state by reverse-printing: ink block, paper text.",
       "**Do** keep artwork one-bit and dithered, with crisp edges.",
-      "**Do** keep the forest and Ask transcript lazy, and honor reduced motion and visible focus.",
+      "**Do** keep Career Dig and the Ask transcript lazy, and honor reduced motion and visible focus.",
       "**Do** keep factual biography, published writing, project links and game behavior intact."
     ],
     "donts": [

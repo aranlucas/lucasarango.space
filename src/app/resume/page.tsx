@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Pickaxe } from "lucide-react";
 import Link from "next/link";
 
 import { PageTransition } from "@/components/page-transition";
@@ -125,8 +125,16 @@ function ResumeHeader({ resume }: ResumeHeaderProps) {
           </TextLink>
         ))}
       </p>
-      <div className="mbs-6 flex justify-center print:hidden">
+      <div className="mbs-6 flex flex-wrap justify-center gap-3 print:hidden">
         <PrintButton />
+        <Link
+          href="/game"
+          prefetch={false}
+          className="receipt-button inline-flex items-center gap-2"
+        >
+          <Pickaxe size={16} aria-hidden="true" />
+          Play Career Dig
+        </Link>
       </div>
       <hr className="rule-double" />
     </header>

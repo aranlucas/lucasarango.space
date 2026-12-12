@@ -48,6 +48,16 @@ The base URL must expose FreeLLMAPI's OpenAI-compatible Chat Completions API. Ke
 
 Professional facts are maintained in the separate `aranlucas/resume` repository. This site fetches its public JSON and Markdown from `https://resume-api.aranlucas.workers.dev`, including during builds. Set `RESUME_API_URL` to another base URL for a local or alternate résumé service. The résumé repository calls `POST /api/revalidate` after deployment to mark the cached résumé stale; this endpoint intentionally needs no authentication because it only refreshes public data.
 
+## Career Dig
+
+The game at `/game` shares the résumé feed. Its seven-by-five field holds up to 35 roles, schools and projects. Click or tap soil to dig, or use the arrow keys or WASD and press Space. The journal keeps discoveries for the current round.
+
+[The Blender source](assets/island.blend) contains the island, miner and tile meshes. The game places them by name. For a new export, clear object locations on a copy of the scene, retain vertex colors and export a binary glTF. Compress it with Meshopt while preserving each named mesh.
+
+```sh
+npx @gltf-transform/cli optimize /tmp/island.glb public/game/island.glb --compress meshopt --no-join --no-flatten --no-instance --no-simplify
+```
+
 ## Browser-agent access
 
 WebMCP exposes four read-only tools: `list_posts`, `read_post`, `get_resume`, and `list_projects`. Unsupported browsers retain normal navigation. Search accepts questions or keywords and matches words rather than synonyms; for example, `/blog/sitemap.md?query=grocery%20MCP&sort=relevance&limit=3`. See [`src/lib/site-agent-inputs.ts`](src/lib/site-agent-inputs.ts) for input contracts.

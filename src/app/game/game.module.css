@@ -1,0 +1,577 @@
+/* Next keeps inactive pages mounted with display:none. Only a visible game owns the viewport. */
+:global(body):has(.game:not([style*="display: none"]))
+  :is(:global(.site-header), :global(.site-footer), :global(.ask-launcher), :global(.ask-panel)) {
+  display: none;
+}
+:global(body):has(.game:not([style*="display: none"])) :global(#main-content) {
+  padding: 0;
+}
+.game {
+  --ink: #203855;
+  --paper: #fffbea;
+  --gold: #ffcb42;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#69c5f6 0%, #aee9ff 54%, #e7faff 100%);
+  color: var(--ink);
+  color-scheme: light;
+  font:
+    600 1.18rem/1.25 var(--font-pixel),
+    monospace;
+  user-select: none;
+}
+.game :focus-visible {
+  outline: 3px solid #124f82;
+  outline-offset: 5px;
+}
+.scene,
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.scene {
+  touch-action: none;
+}
+.sky {
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+.sky i {
+  position: absolute;
+  width: 16em;
+  height: 5.5em;
+  font-size: min(0.97vw, 1.64vh);
+  color: #f7fdff;
+  background: currentColor;
+  clip-path: polygon(
+    0 75%,
+    10% 75%,
+    10% 52%,
+    20% 52%,
+    20% 34%,
+    32% 34%,
+    32% 14%,
+    40% 14%,
+    40% 0,
+    57% 0,
+    57% 17%,
+    65% 17%,
+    65% 38%,
+    80% 38%,
+    80% 55%,
+    91% 55%,
+    91% 76%,
+    100% 76%,
+    100% 100%,
+    0 100%
+  );
+  box-shadow:
+    inset 0 -0.65em #dcf5ff,
+    inset 0 -1.05em #eaf9ff;
+}
+.sky i:nth-child(1) {
+  top: 18%;
+  left: -3%;
+  scale: 1.43;
+}
+.sky i:nth-child(2) {
+  top: 12%;
+  left: 20%;
+  scale: 0.46;
+  opacity: 0.68;
+}
+.sky i:nth-child(3) {
+  top: 5%;
+  right: -4%;
+  scale: 1.04;
+  opacity: 0.5;
+}
+.sky i:nth-child(4) {
+  top: 28%;
+  right: 11%;
+  scale: 0.84;
+}
+.sky i:nth-child(5) {
+  top: 46%;
+  left: 16%;
+  scale: 0.55;
+  opacity: 0.67;
+}
+.sky i:nth-child(6) {
+  bottom: 15%;
+  left: -6%;
+  scale: 2.55;
+}
+.sky i:nth-child(7) {
+  bottom: 28%;
+  right: -6%;
+  scale: 2.32;
+}
+.sky i:nth-child(8) {
+  bottom: 6%;
+  right: 16%;
+  scale: 1.04;
+  opacity: 0.8;
+}
+.sky i:nth-child(9) {
+  bottom: 40%;
+  right: 18%;
+  scale: 0.43;
+  opacity: 0.69;
+}
+.title {
+  position: absolute;
+  inset-block-start: 4.4%;
+  inset-inline: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.title h1 {
+  color: #fff9da;
+  font-size: min(7vw, 9.4dvh, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.087em #2a3546;
+  text-shadow:
+    0 0.058em #b48052,
+    0 0.115em #27354e,
+    0 0.13em #27354e;
+}
+.title h1 span {
+  color: #ffcf37;
+  text-shadow:
+    0 0.058em #e57726,
+    0 0.115em #27354e,
+    0 0.13em #27354e;
+}
+.title p {
+  margin-top: 1.1em;
+  font-size: clamp(1rem, 2.35dvh, 1.45rem);
+  font-weight: 500;
+}
+.tools,
+.controls,
+.actions,
+.moves {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.tools {
+  position: absolute;
+  inset: clamp(1rem, 3.3vw, 2.1rem) clamp(1rem, 3.3vw, 2.5rem) auto;
+  pointer-events: none;
+}
+.tools > * {
+  pointer-events: auto;
+}
+.tools a {
+  margin-inline-end: auto;
+}
+.button,
+.dig,
+.close,
+.simple button {
+  display: inline-flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    inset 0 -4px #ded8bb,
+    0 3px 0 var(--ink),
+    0 6px 0 #31568829;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 0 0.92rem 3px;
+  height: 46px;
+  white-space: nowrap;
+  text-decoration: none;
+  font: inherit;
+}
+.tools button:nth-last-child(-n + 2),
+.close {
+  width: 46px;
+  padding-inline: 0;
+}
+.game svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 2.5;
+  flex-shrink: 0;
+}
+.button:active,
+.dig:active,
+.close:active,
+.simple button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 -2px #0002;
+}
+@media (hover: hover) {
+  .game button:not(:disabled):hover,
+  .game a:hover {
+    filter: brightness(1.045);
+    background-color: #fff3b9;
+  }
+  .game .dig:hover {
+    background-color: #ffdc58;
+  }
+}
+.controls {
+  position: absolute;
+  bottom: 5.1%;
+  left: 50%;
+  translate: -50% 0;
+  gap: 1.45rem;
+}
+.moves {
+  gap: 0.28rem;
+}
+.moves .button {
+  padding-inline: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+}
+.moves span {
+  margin-inline-start: 0.35rem;
+}
+.dig {
+  background: var(--gold);
+  height: 52px;
+  font-size: 1.42rem;
+  font-weight: 700;
+  padding-inline: 1.25rem;
+  box-shadow:
+    inset 0 -5px #e79225,
+    0 3px 0 var(--ink),
+    0 6px 0 #31568826;
+}
+.dig kbd {
+  font: 600 1rem/1 var(--font-pixel);
+  border: 2px solid #815116;
+  border-radius: 5px;
+  margin-inline-start: 0.4rem;
+  padding: 3px 6px;
+  background: #ffdf78;
+  color: #5a3a16;
+}
+.message,
+.loading {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.message {
+  bottom: calc(100% + 1.15rem);
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+.message:has(svg),
+.message:has(strong) {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.42rem 0.95rem;
+  border-radius: 8px;
+}
+.message svg {
+  color: var(--gold);
+}
+.loading {
+  top: 50%;
+}
+.journal {
+  position: fixed;
+  margin: auto;
+  width: min(29rem, 100vw - 2rem);
+  max-height: min(80dvh, 42rem);
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid;
+  border-radius: 14px;
+  padding: 2rem 1.65rem 1.6rem;
+  box-shadow:
+    0 5px 0 var(--ink),
+    0 14px 32px #1238594a;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ink) var(--paper);
+  user-select: text;
+}
+.journal::backdrop {
+  background: #182e4f75;
+}
+.close {
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+  width: 38px;
+  height: 38px;
+}
+.journal h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 1.9rem 1rem 0;
+}
+.journal p,
+.journal strong {
+  display: block;
+  font:
+    400 0.8125rem/1.7 var(--font-receipt),
+    monospace;
+  margin-bottom: 1rem;
+}
+.journal strong {
+  font-weight: 700;
+}
+.journal .category {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font: 600 1rem var(--font-pixel);
+  margin-inline-end: 2rem;
+}
+.journal li {
+  border-block-start: 1px dashed #20385569;
+}
+.journal li button {
+  width: 100%;
+  min-height: 46px;
+  text-align: start;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.5rem;
+}
+.journal li button:disabled {
+  cursor: default;
+  color: #65707a;
+}
+.journal small {
+  display: block;
+  font-size: 0.92rem;
+}
+.actions {
+  margin-top: 1.4rem;
+  justify-content: end;
+  flex-wrap: wrap;
+}
+.actions button {
+  font-size: 1.1rem;
+  padding-inline: 0.72rem;
+  height: 44px;
+}
+.simple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  width: min(92%, 65vh, 35rem);
+}
+.simple button {
+  font-size: 1rem;
+  padding: 0;
+  height: auto;
+  aspect-ratio: 1;
+}
+.simple [data-sparkle="true"] {
+  background: var(--gold);
+}
+.simple [aria-current="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .title {
+    top: 5%;
+  }
+  .title h1 {
+    font-size: min(6.4vw, 8dvh);
+  }
+  .tools {
+    top: 16px;
+    gap: 0.45rem;
+  }
+  .tools button span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .tools {
+    inset: 1rem 0.85rem auto;
+    gap: 0.44rem;
+  }
+  .tools .button {
+    height: 44px;
+    padding-inline: 0.58rem;
+    font-size: 1rem;
+  }
+  .tools button:nth-last-child(-n + 2) {
+    width: 44px;
+  }
+  .tools button span {
+    display: none;
+  }
+  .title {
+    top: max(5rem, 13dvh);
+  }
+  .title h1 {
+    font-size: min(12vw, 8.5dvh);
+  }
+  .title p {
+    margin-top: 0.9em;
+    font-size: clamp(1rem, 4.6vw, 1.26rem);
+  }
+  .controls {
+    gap: 0.75rem;
+    bottom: max(1.6rem, 6dvh);
+    width: 100%;
+    justify-content: center;
+  }
+  .moves .button {
+    width: 44px;
+    height: 44px;
+  }
+  .moves span,
+  .dig kbd {
+    display: none;
+  }
+  .controls .button,
+  .controls .dig {
+    padding-inline: 0.55rem;
+    font-size: 1rem;
+    gap: 0.35rem;
+  }
+  .sky i {
+    font-size: 1.55vw;
+  }
+  .journal {
+    padding: 1.6rem 1rem 1.4rem;
+  }
+  .actions {
+    gap: 0.6rem;
+  }
+}
+@media (max-width: 460px) and (min-height: 610px) {
+  .controls {
+    flex-wrap: wrap;
+    max-width: 300px;
+    row-gap: 1.05rem;
+  }
+  .moves {
+    width: 100%;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .controls .dig,
+  .controls > .button {
+    min-width: 6.65rem;
+    height: 47px;
+    font-size: 1.22rem;
+  }
+  .controls {
+    bottom: 4%;
+  }
+  .scene {
+    bottom: 3%;
+  }
+  .title {
+    top: 14%;
+  }
+}
+@media (max-height: 610px) {
+  .title {
+    top: 3%;
+  }
+  .title h1 {
+    font-size: 8dvh;
+  }
+  .title p {
+    font-size: 0.95rem;
+  }
+  .tools {
+    top: 0.5rem;
+  }
+  .tools .button {
+    font-size: 1rem;
+    height: 39px;
+    padding-inline: 0.55rem;
+  }
+  .tools button span,
+  .moves span,
+  .dig kbd {
+    display: none;
+  }
+  .controls {
+    bottom: 3%;
+  }
+  .controls .button,
+  .controls .dig {
+    height: 38px;
+    font-size: 1rem;
+  }
+  .message {
+    bottom: calc(100% + 0.55rem);
+    font-size: 1rem;
+  }
+}
+@media (max-height: 610px) and (max-width: 640px) {
+  .title {
+    top: 4rem;
+  }
+  .title p,
+  .moves {
+    display: none;
+  }
+  .scene {
+    top: 2rem;
+  }
+}
+.journal summary {
+  cursor: pointer;
+  margin-bottom: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.scene canvas {
+  cursor: crosshair;
+}
+.controls [aria-pressed="true"] {
+  background: #ffed9c;
+}
+@media (max-width: 760px) and (min-width: 461px) and (min-height: 611px) {
+  .title {
+    top: 4.6rem;
+  }
+  .title h1 {
+    font-size: min(10vw, 7dvh);
+  }
+  .title p {
+    margin-top: 0.5em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .title p {
+    display: none;
+  }
+  .title {
+    top: 4%;
+  }
+  .scene {
+    top: -2%;
+    bottom: 4%;
+  }
+}
