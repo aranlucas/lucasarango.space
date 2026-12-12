@@ -7,42 +7,44 @@ summary: A résumé, a CV, a website, and a chat interface need different
 draft: false
 ---
 
-My work shows up in several forms: a résumé document, a page on this site, project descriptions, and answers to questions about my experience. Each has a different job, but the facts behind them should agree.
+When did I start at Amazon?
 
-Keeping résumés up to date for other people has a similar kind of repetition. Their content has to stay separate, but the same formatting and generation problems keep coming back. A fix to the renderer can be shared even when no personal information should move between documents.
+In May 2014, I joined as an intern and integrated Kindle Unlimited books into Goodreads. In July 2015, I came back full time to build software for people investigating money laundering and identity theft.
 
-The projects around my résumé try out both kinds of reuse: one person's information feeding several presentations, and several documents sharing the same rendering code.
+Both dates are in my résumé. Depending on where you read it, you might only see one of them.
 
-## Separate the facts from the layout
+## What fits on one page
 
-[Resume Template](https://github.com/aranlucas/resume-template) takes JSON Resume data and renders it with LaTeX. It has a compact résumé template and a longer CV template, sections that disappear when they're empty, and titles you can rename.
+My application PDF gives the full-time job its own entry. At the bottom of the experience section, my Amazon and BlackBerry internships share a line under “Earlier Experience.” The dates on that line are 2013–2014. You can tell what I did at each company. You can't tell when I started at Amazon.
 
-The repository also has a CLI and a reusable GitHub Actions workflow. Another repository can keep its own information and use the shared tooling to generate TeX and PDF output that someone can review.
+On [the résumé page](/resume#experience), each internship gets its own year. In [Career Dig](/game), you can dig up the Goodreads internship before you find the investigations work, or the other way around. Each find has to make sense on its own.
 
-That way content changes and presentation changes happen in different places. Adding a publication shouldn't mean relearning the layout rules, and fixing a template shouldn't mean copying someone's career history into another project.
+I keep a separate record for each job in a private `resume.json` file. The game [turns each role into a discovery](https://github.com/aranlucas/lucasarango.space/blob/5e6a9f9f56b3179bed545c3bd2d60cbf87164c45/src/app/game/hunt.ts#L12-L35). The only place I need to combine the internships is in the code that lays out a sheet of paper.
 
-The private `resume-yani` repository uses that workflow for a CV. Its JSON content drives the generated documents, which a pre-commit hook and CI can both build. The longer document keeps its research and leadership sections and still gets the shared renderer.
+## When “Earlier Experience” is your current job
 
-`resume-carlos` is part of the same effort, but its inspected repository still keeps the older LaTeX source. I can describe the shared maintenance work without claiming every document already uses the JSON renderer.
+I missed something when I first put that layout rule in [Resume Template](https://github.com/aranlucas/resume-template), the LaTeX renderer I share across résumés and CVs. Both of my internships were over. I could pick out the jobs whose titles ended in `Intern`, take the earliest start year and the latest end year, and print the range.
 
-## Let each reader use a different interface
+Try that with someone applying for their first full-time job while they're still interning. There's no end date. The old code tried to take the first four characters of a missing value and crashed. Even if it had printed “Present,” it would have filed the person's current job under “Earlier Experience.”
 
-My private résumé repository keeps the full JSON source and builds an application PDF alongside public Markdown and JSON. The [public API](https://resume-api.aranlucas.workers.dev/resume.json) removes phone and email fields. Its build also checks the generated output for contact information before publishing it.
+[The fix](https://github.com/aranlucas/resume-template/commit/15ed7749d82b1e3310fbfac7582852b2f896f115) was to require both dates before grouping an internship. There's a [test for both document formats](https://github.com/aranlucas/resume-template/blob/473f778bd47c9afc22863ec186d0a63b53a643dc/test/render.test.mjs#L29-L40) that looks for an Engineering Intern with a date range of “Sep 2026 – Present.” I like that test because my own résumé could pass every time and never catch the bug.
 
-This site's résumé page consumes that public projection. A refresh hook can invalidate the cached copy after a résumé deployment. The application document and the website share facts while using different rules for what a reader should see.
+## What the assistant gets to read
 
-[Resume Chat](https://github.com/aranlucas/resume-chat) is another way in. A visitor can ask a question instead of reading the document top to bottom. It currently puts the whole résumé in the model's context, with no separate embedding and retrieval pipeline.
+Try asking this site's assistant, “What did Lucas work on at Amazon in 2014?” To answer that, it needs the dates I cut for space.
 
-That fits the size of the material. A résumé is short, and passing it in directly keeps the source of an answer inspectable. The same service publishes JSON for the experience timeline and Markdown for the assistant; the chat app does not maintain a second biography. The answer is only as good as its faithfulness to that source, though.
+My phone number and email address go on the PDF I send with an application. The build removes those fields from the public [JSON](https://resume-api.aranlucas.workers.dev/resume.json) and [Markdown](https://resume-api.aranlucas.workers.dev/resume.md). It also scans both finished files for contact details. Deleting a phone field wouldn't catch a number I accidentally pasted into a bullet.
 
-[This site](https://github.com/aranlucas/lucasarango.space) adds context a résumé usually can't hold. A project link shows where the code lives, and a post can explain why I started the work and what happened while I built or used it. The site's assistant can list and read published posts, and it links back to the writing behind an answer.
+The résumé is short enough to put the whole public Markdown file in [the assistant's instructions](https://github.com/aranlucas/lucasarango.space/blob/5e6a9f9f56b3179bed545c3bd2d60cbf87164c45/src/lib/ai/prompts.ts#L8-L24). That gives it both Amazon dates up front. If you want to know how my grocery software decides whether “cream” means whipping cream or sour cream, it can look up [the post where I walked through that example](/blog/from-meal-ideas-to-a-grocery-cart).
 
-So the writing becomes part of what's available about my work, while unfinished drafts stay out of the published set. A question such as “How does the grocery server avoid adding items twice?” needs the implementation story in a post, not just the project name in a résumé. Describing a project accurately helps both the person reading the post and an assistant answering a question about it later.
+## One more line
 
-[Repository Reels](https://github.com/aranlucas/repository-reels) explores another presentation: short, locally rendered films about repository work. Its production notes pin the source snapshot and keep rendered media separate from later changes. That is a useful constraint for a portfolio artifact. A film can show what was present at a particular revision without pretending to prove today's runtime behavior.
+While updating this post, I put the full title of [the Ask DoorDash article I wrote with Fabio Flores](https://careersatdoordash.com/blog/building-ask-doordash-part-four-a-platform-for-building_and_evolving_agents/) on my résumé. The PDF came out two pages long. The entire second page was my writing section.
 
-I end up with several connected presentations, each with its own job: structured data for the facts, templates for documents, a website for browsing, and chat for specific questions. I still check each output on its own, because a correct data file doesn't guarantee a good page break or a faithful answer.
+I kept the title. Further up the page, a bullet about DashMart's test framework ended with two words on a line by themselves.
 
-When an agent helps with this, the separation gives me concrete things to check. I can compare a proposed edit against the facts, look over a generated document, and follow an answer back to its source. Automation helps most when its output stays easy to check.
+“blocked regressions.”
 
-_Updated October 10, 2026. Implementation links reference the reviewed source revisions._
+I shortened the setup, kept those two words, and got the whole résumé back on one page.
+
+_Updated December 11, 2026._
