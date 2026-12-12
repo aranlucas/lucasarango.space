@@ -67,9 +67,10 @@ type Input = {
   panel: Panel | null;
   move: (dx: number, dy: number) => void;
   dig: (target: number) => void;
+  toggleHint: () => void;
 };
 
-function useKeys({ tile, panel, move, dig }: Input) {
+function useKeys({ tile, panel, move, dig, toggleHint }: Input) {
   const keydown = useEffectEvent((event: KeyboardEvent) => {
     if (panel !== null || event.altKey || event.metaKey || event.ctrlKey) {
       return;
@@ -85,6 +86,8 @@ function useKeys({ tile, panel, move, dig }: Input) {
       }
 
       move(...direction);
+    } else if (event.code === "KeyH" && !event.repeat) {
+      toggleHint();
     } else if (
       event.code === "Space" &&
       !(event.target instanceof HTMLElement && event.target.closest("button,a"))
@@ -214,14 +217,19 @@ export function useHunt(count: number) {
       return;
     }
 
-    setHint(false);
     strike(target);
     sound([123, 82]);
   }
 
-  useKeys({ tile, panel, move, dig });
+  function toggleHint() {
+    if (!digging && !board.complete) {
+      setHint(!board.hint);
+    }
+  }
 
-  return { ...board, digging, muted, toggle, dig, move };
+  useKeys({ tile, panel, move, dig, toggleHint });
+
+  return { ...board, digging, muted, toggle, dig, move, toggleHint };
 }
 
 export type Hunt = ReturnType<typeof useHunt>;

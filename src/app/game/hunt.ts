@@ -72,23 +72,30 @@ export function newMap() {
 
 export function clue(from: number, hidden: number[]) {
   if (hidden.length === 0) {
-    return "All finds collected!";
+    return { text: "All finds collected!", next: null };
   }
 
   const distance = (a: number) => Math.abs(column(a) - column(from)) + Math.abs(row(a) - row(from));
   const to = hidden.reduce((a, b) => (distance(a) <= distance(b) ? a : b));
 
   if (to === from) {
-    return "Dig here!";
+    return { text: "Dig here!", next: null };
   }
 
   const dx = column(to) - column(from);
   const dy = row(to) - row(from);
 
-  return [
-    dx === 0 ? "" : `${Math.abs(dx)} ${dx < 0 ? "left" : "right"}`,
-    dy === 0 ? "" : `${Math.abs(dy)} ${dy < 0 ? "up" : "down"}`,
-  ]
-    .filter(Boolean)
-    .join(", then ");
+  const horizontal = dx < 0 ? "left" : "right";
+  const vertical = dy < 0 ? "up" : "down";
+  const steps = [];
+
+  if (dx !== 0) {
+    steps.push(`${Math.abs(dx)} ${horizontal}`);
+  }
+
+  if (dy !== 0) {
+    steps.push(`${Math.abs(dy)} ${vertical}`);
+  }
+
+  return { text: steps.join(", then "), next: dx === 0 ? vertical : horizontal };
 }
