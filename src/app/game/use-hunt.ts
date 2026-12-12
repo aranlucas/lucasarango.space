@@ -145,8 +145,9 @@ function useBoard(count: number) {
   const [tile, setTile] = useState(START);
   const [hint, setHint] = useState(false);
   const [panel, setPanel] = useState<Panel | null>(null);
-  const buried = layout.slice(0, count);
-  const hidden = buried.filter((t) => !dug.includes(t));
+  // Reuse squares for longer feeds, keeping a single hint marker per square.
+  const buried = Array.from({ length: count }, (_, i) => layout[i % layout.length]);
+  const hidden = layout.slice(0, count).filter((t) => !dug.includes(t));
   const found = buried.flatMap((t, i) => (dug.includes(t) ? [i] : []));
 
   function restart() {

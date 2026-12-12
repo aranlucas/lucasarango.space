@@ -16,10 +16,12 @@ import styles from "./game.module.css";
 
 const icons = { Role: BriefcaseBusiness, Project: Code, Education: GraduationCap };
 
-type EntryProps = { item: Discovery };
+type EntryProps = { hunt: Hunt; panel: number; finds: Discovery[] };
 
-function Entry({ item }: EntryProps) {
+function Entry({ hunt, panel, finds }: EntryProps) {
+  const item = finds[panel];
   const Icon = icons[item.kind];
+  const nearby = hunt.found.filter((i) => i !== panel && hunt.buried[i] === hunt.buried[panel]);
 
   return (
     <>
@@ -42,6 +44,23 @@ function Entry({ item }: EntryProps) {
         <a className={styles.button} target="_blank" rel="noreferrer" href={item.url}>
           Visit project <ArrowUpRight />
         </a>
+      )}
+      {nearby.length > 0 && (
+        <ul>
+          {nearby.map((index) => (
+            <li key={index}>
+              <button
+                type="button"
+                onClick={() => {
+                  hunt.setPanel(index);
+                }}
+              >
+                <BookOpen />
+                Also here · {finds[index].name}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );
@@ -132,7 +151,7 @@ export function Journal({ hunt, panel, finds }: Props) {
       </button>
       {panel === "help" && <Guide />}
       {panel === "journal" && <Index hunt={hunt} finds={finds} />}
-      {panel !== "help" && panel !== "journal" && <Entry item={finds[panel]} />}
+      {panel !== "help" && panel !== "journal" && <Entry hunt={hunt} panel={panel} finds={finds} />}
       <div className={styles.actions}>
         {panel !== "help" && panel !== "journal" && (
           <button
