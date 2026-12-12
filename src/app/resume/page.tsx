@@ -1,4 +1,4 @@
-import { ExternalLink, Pickaxe } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Pickaxe } from "lucide-react";
 import Link from "next/link";
 
 import { PageTransition } from "@/components/page-transition";
@@ -118,23 +118,26 @@ function ResumeHeader({ resume }: ResumeHeaderProps) {
       <p className="receipt-sub">
         {resume.title} · {resume.location}
       </p>
-      <p className="resume-contact">
-        {resume.profiles.map((profile) => (
-          <TextLink key={profile.href} href={profile.href}>
-            {profile.label}
-          </TextLink>
-        ))}
-      </p>
-      <div className="mbs-6 flex flex-wrap justify-center gap-3 print:hidden">
-        <PrintButton />
-        <Link
-          href="/game"
-          prefetch={false}
-          className="receipt-button inline-flex items-center gap-2"
-        >
-          <Pickaxe size={16} aria-hidden="true" />
-          Play Career Dig
-        </Link>
+      <div className="resume-tools">
+        <p className="resume-contact">
+          {resume.profiles.map((profile) => (
+            <TextLink key={profile.href} href={profile.href}>
+              <span className="print:hidden">
+                {profile.network}
+                <ArrowUpRight aria-hidden="true" size={14} />
+              </span>
+              <span className="hidden print:inline">{profile.label}</span>
+            </TextLink>
+          ))}
+        </p>
+        <span className="line-leader print:hidden" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 print:hidden">
+          <PrintButton />
+          <Link href="/game" prefetch={false} className="game-link">
+            <Pickaxe size={16} aria-hidden="true" />
+            Play Career Dig
+          </Link>
+        </div>
       </div>
       <hr className="rule-double" />
     </header>

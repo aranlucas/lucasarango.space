@@ -7,23 +7,28 @@ import { TextLink } from "@/components/site-header";
 export function Intro() {
   return (
     <section className="receipt-head" aria-labelledby="intro-title">
-      <ReceiptArt />
-      <h1 id="intro-title">Hi, I’m Lucas.</h1>
-      <p className="receipt-sub">Software engineer · Seattle, WA</p>
+      <div className="intro-masthead">
+        <ReceiptArt />
+        <div>
+          <h1 id="intro-title">Hi, I’m Lucas.</h1>
+          <p className="receipt-sub">Software engineer · Seattle, WA</p>
+        </div>
+      </div>
       {/* Hiring visitors see availability and the résumé before they scroll. */}
-      <p className="receipt-sub receipt-sub-next">
-        Open to senior &amp; staff roles ·{" "}
-        <Link href="/resume" className="text-link">
+      <p className="intro-actions">
+        <span>Open to senior &amp; staff roles</span>
+        <span className="line-leader" aria-hidden="true" />
+        <Link
+          href="/resume"
+          className="receipt-button receipt-primary inline-flex items-center gap-2"
+        >
           Résumé
-          <ArrowRight aria-hidden="true" size={12} />
+          <ArrowRight aria-hidden="true" size={16} />
         </Link>
       </p>
-      <hr />
+
       <div className="receipt-message">
-        <p>
-          I’m a software engineer in Seattle. I like making useful things, especially AI tools that
-          help with everyday life.
-        </p>
+        <p>I like making useful things, especially AI tools that help with everyday life.</p>
         <p>
           Over the past ten years, I’ve built products at Amazon, AWS, and DoorDash. Most recently,
           I prototyped and led engineering for the grocery agent in{" "}

@@ -145,7 +145,11 @@ export async function getResume() {
     name: basics.name,
     title: basics.label,
     location: `${basics.location.city}, ${basics.location.region}`,
-    profiles: basics.profiles.map((p) => ({ label: displayUrl(p.url), href: p.url })),
+    profiles: basics.profiles.map((p) => ({
+      network: p.network,
+      label: displayUrl(p.url),
+      href: p.url,
+    })),
     summary: basics.summary,
     roles: work.map((role): ResumeRole => ({
       company: role.name,

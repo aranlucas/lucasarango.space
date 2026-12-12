@@ -7,7 +7,9 @@ const resume: Resume = {
   name: "Lucas Arango",
   title: "Software Engineer",
   location: "Seattle, WA",
-  profiles: [{ label: "github.com/aranlucas", href: "https://github.com/aranlucas" }],
+  profiles: [
+    { network: "GitHub", label: "github.com/aranlucas", href: "https://github.com/aranlucas" },
+  ],
   summary: "Builds agent platforms.",
   roles: [
     {

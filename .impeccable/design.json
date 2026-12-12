@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-02T17:31:54Z",
+  "generatedAt": "2026-12-12T01:11:43.390Z",
   "title": "Design System: Lucas Arango’s portfolio",
   "extensions": {
     "colorMeta": {
@@ -386,6 +386,14 @@
       "footer-link": {
         "displayName": "Footer Link",
         "purpose": "GitHub, LinkedIn and RSS."
+      },
+      "portfolio-section": {
+        "displayName": "Portfolio section",
+        "purpose": "Homepage and résumé section headings on screen."
+      },
+      "greeting": {
+        "displayName": "Greeting",
+        "purpose": "Homepage greeting alongside the Cascades landscape."
       }
     },
     "shadows": [
@@ -425,7 +433,7 @@
       "kind": "nav",
       "refersTo": "nav-tab",
       "description": "Centred bitmap tabs; the current tab is an inverted ink block.",
-      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">About</a><a class=\"ds-tab\" href=\"#\">Writing</a><a class=\"ds-tab\" href=\"#\">Resume</a><a class=\"ds-tab\" href=\"#\">Ask</a></nav>",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">About</a><a class=\"ds-tab\" href=\"#\">Writing</a><a class=\"ds-tab\" href=\"#\">Resume</a></nav>",
       "css": ".ds-tabs{display:flex;justify-content:center;font-family:'Pixelify Sans',monospace}.ds-tab{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:44px;padding:0 .7rem;color:var(--foreground,#111);text-decoration:none;font-size:1rem}.ds-tab[aria-current=page],.ds-tab:hover{color:var(--background,#f7f7f3)}.ds-tab[aria-current=page]::before,.ds-tab:hover::before{content:'';position:absolute;inset:.45rem 0;z-index:-1;border-radius:.375rem;background:var(--foreground,#111)}.ds-tab:focus-visible{outline:2px solid var(--foreground,#111);outline-offset:3px}"
     },
     {
@@ -441,7 +449,7 @@
       "kind": "custom",
       "refersTo": "line-item",
       "description": "Uppercase project name, leader, STORY quantity, then a muted note.",
-      "html": "<div><a class=\"ds-line\" href=\"#\"><span style=\"text-transform:uppercase\">Grocery shopping MCP</span><span class=\"ds-line-leader\"></span><span class=\"ds-line-qty\">Story &rarr;</span></a><p class=\"ds-note\">An agent for my weekly grocery run. <a class=\"ds-link\" href=\"#\">Source</a></p></div>",
+      "html": "<div><a class=\"ds-line\" href=\"#\"><span style=\"text-transform:uppercase;font-weight:600\">Grocery shopping MCP</span><span class=\"ds-line-leader\"></span><span class=\"ds-line-qty\">Story &rarr;</span></a><p class=\"ds-note\">An agent for my weekly grocery run.<br><a class=\"ds-link\" href=\"#\">Source</a></p></div>",
       "css": ".ds-line{display:flex;align-items:baseline;gap:.6rem;min-height:44px;padding:.55rem .45rem;border-radius:.25rem;color:var(--foreground,#111);text-decoration:none;font-family:'Martian Mono',monospace;font-size:.875rem}.ds-line-date{color:var(--muted-foreground,#5a5a56);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase}.ds-line-leader{flex:1;min-width:1.5rem;border-bottom:2px dotted var(--leader,#8e8e88);translate:0 -.3em}.ds-line-qty{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.ds-line:hover,.ds-line:focus-visible{background:var(--foreground,#111);color:var(--background,#f7f7f3)}.ds-line:hover .ds-line-date,.ds-line:focus-visible .ds-line-date{color:inherit}.ds-line:hover .ds-line-leader,.ds-line:focus-visible .ds-line-leader{border-color:currentColor}.ds-note{margin:0 0 .9rem;padding-left:2ch;font-family:'Martian Mono',monospace;font-size:.8125rem;line-height:1.7;color:var(--muted-foreground,#5a5a56)}.ds-link{color:var(--foreground,#111);text-decoration:underline;text-underline-offset:.2em}.ds-link:hover{background:var(--foreground,#111);color:var(--background,#f7f7f3);text-decoration:none}"
     },
     {
@@ -457,8 +465,8 @@
       "kind": "custom",
       "refersTo": "line-item",
       "description": "Bitmap heading with a flush-right uppercase tally.",
-      "html": "<div class=\"ds-sh\"><h2>Things I&rsquo;m building</h2><span>Qty 3</span></div>",
-      "css": ".ds-sh{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.ds-sh h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:1.3125rem;font-weight:600}.ds-sh span{font-family:'Martian Mono',monospace;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground,#5a5a56)}"
+      "html": "<div class=\"ds-sh\"><h2>Things I&rsquo;m building</h2><span>Qty 4</span></div>",
+      "css": ".ds-sh{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.ds-sh h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:1.625rem;font-weight:600}.ds-sh span{font-family:'Martian Mono',monospace;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground,#5a5a56)}"
     },
     {
       "name": "Receipt rules",
@@ -479,7 +487,7 @@
   ],
   "narrative": {
     "northStar": "One-bit receipt",
-    "overview": "The site is one long thermal till receipt from a Seattle engineer: a single narrow column of the things he has built and written, itemized. The greeting is printed under a dithered Cascades peak, the way a till prints its logo, and the receipt closes with \"Thank you for stopping by.\" It refuses the two-column hero, project cards and diagrams, and the cream-and-serif notebook the earlier iterations wore.\n\nThe world fuses two sources. The receipt supplies the structure: one column, dashed and double rules, dotted leaders between an item and its quantity, uppercase meta. HyperCard supplies the one-bit discipline: dithered artwork, bitmap headings, and a pressed state that inverts to solid ink. The interface follows the operating system's theme. Dark mode exchanges paper and ink rather than introducing a new palette.",
+    "overview": "The site is a thermal till receipt from a Seattle engineer: one narrow column of itemized work and writing. The receipt supplies dashed and double rules, dotted leaders, and uppercase metadata. HyperCard supplies dithered artwork, bitmap headings, and pressed states that invert to solid ink. The owner rejected earlier systems-atlas and cream-and-serif notebook directions as busy and over-designed; retain the single column and personal voice.\n\nUse ink and paper on reading surfaces. Express emphasis through inversion, weight, case, and rules. Dark mode exchanges paper and ink. Career Dig keeps its daylight palette. Uppercase belongs to metadata, while headings and prose use sentence case. Pixelify Sans supplies bitmap headings; condensed Martian Mono supplies the receipt’s printing. Token values and component metrics above support design tooling; runtime styles live in [theme.css](src/app/theme.css) and [globals.css](src/app/globals.css).\n\nMartian Mono Fallback uses metric-adjusted local Arial while the receipt font loads, minimizing layout shifts.",
     "keyCharacteristics": [
       "One column, about 34rem, centred; nothing sits beside anything else.",
       "Ink and paper only: no hue anywhere on the reading surfaces.",
@@ -500,7 +508,7 @@
       },
       {
         "name": "The Single Column Rule",
-        "body": "Nothing sits beside anything else. Leaders and flush-right quantities are the only horizontal structure.",
+        "body": "Keep one reading column. The greeting shares a line with the Cascades on wider screens.",
         "section": "layout"
       }
     ],
