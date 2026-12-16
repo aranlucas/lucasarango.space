@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: false,
   devIndicators: false,
   turbopack: {
-    resolveAlias: { "tailwind-merge": "cn", clsx: "cn" },
+    resolveAlias: { clsx: "cn" },
   },
   experimental: {
     turbopackRustReactCompiler: true,

@@ -1,7 +1,15 @@
-import { expect, test } from "vitest";
+import { Blob } from "node:buffer";
+import { afterAll, expect, test, vi } from "vitest";
 
 import { render } from "@testing-library/react";
 import { renderMarkdown } from "@/lib/render-markdown";
+
+// Shiki decompresses its WASM with Blob.stream(), which jsdom lacks.
+vi.stubGlobal("Blob", Blob);
+
+afterAll(() => {
+  vi.unstubAllGlobals();
+});
 
 test.each([
   ["system-design-entry", 720],

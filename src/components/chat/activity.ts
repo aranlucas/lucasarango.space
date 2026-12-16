@@ -57,6 +57,7 @@ function partActivity(part: MessagePart, messages: ChatMessage[]): string | null
     case "reasoning-file":
     case "source-document":
     case "source-url":
+    case "steering-message":
     case "step-start":
       break;
   }
