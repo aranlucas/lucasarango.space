@@ -9,8 +9,8 @@ afterEach(() => {
 });
 
 it("imports without AI credentials and returns the chat-unavailable response", async () => {
-  vi.stubEnv("FREELLMAPI_BASE_URL", "");
-  vi.stubEnv("FREELLMAPI_API_KEY", "");
+  vi.stubEnv("ZEROROUTER_BASE_URL", "");
+  vi.stubEnv("ZEROROUTER_API_KEY", "");
   vi.stubEnv("CI", "");
   vi.resetModules();
 
@@ -30,7 +30,7 @@ it("imports without AI credentials and returns the chat-unavailable response", a
 
   const body = errorResponseSchema.parse(await response.json());
   expect(body.code).toBe("offline:chat");
-  expect(body.message).toContain("FREELLMAPI_BASE_URL");
+  expect(body.message).toContain("ZEROROUTER_BASE_URL");
 });
 
 it("ends an answer while the function still has time to send the error", async () => {
