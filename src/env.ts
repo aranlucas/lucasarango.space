@@ -5,14 +5,14 @@ import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 
 export const env = createEnv({
   server: {
-    FREELLMAPI_BASE_URL: z.url().optional(),
-    FREELLMAPI_API_KEY: z.string().min(1).optional(),
-    FREELLMAPI_MODEL: z.string().min(1).default(DEFAULT_CHAT_MODEL),
+    ZEROROUTER_BASE_URL: z.url().optional(),
+    ZEROROUTER_API_KEY: z.string().min(1).optional(),
+    ZEROROUTER_MODEL: z.string().min(1).default(DEFAULT_CHAT_MODEL),
   },
   runtimeEnv: {
-    FREELLMAPI_BASE_URL: process.env.FREELLMAPI_BASE_URL,
-    FREELLMAPI_API_KEY: process.env.FREELLMAPI_API_KEY,
-    FREELLMAPI_MODEL: process.env.FREELLMAPI_MODEL,
+    ZEROROUTER_BASE_URL: process.env.ZEROROUTER_BASE_URL,
+    ZEROROUTER_API_KEY: process.env.ZEROROUTER_API_KEY,
+    ZEROROUTER_MODEL: process.env.ZEROROUTER_MODEL,
   },
   emptyStringAsUndefined: true,
 });

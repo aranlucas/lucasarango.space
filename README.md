@@ -38,13 +38,13 @@ From the repository root, run the checks and browser tests against the productio
 The site builds without AI credentials. To enable Ask locally, create `.env.local`:
 
 ```dotenv
-FREELLMAPI_BASE_URL=https://your-freellmapi-host.example/v1
-FREELLMAPI_API_KEY=...
+ZEROROUTER_BASE_URL=https://zerorouter.fly.dev/v1
+ZEROROUTER_API_KEY=...
 # Optional; defaults to auto
-FREELLMAPI_MODEL=auto
+ZEROROUTER_MODEL=auto
 ```
 
-The base URL must expose FreeLLMAPI's OpenAI-compatible Chat Completions API. Keep credentials server-side. Missing configuration leaves Ask unavailable; the rest of the site remains usable.
+The base URL must expose ZeroRouter's OpenAI-compatible Chat Completions API. Keep credentials server-side. Missing configuration leaves Ask unavailable; the rest of the site remains usable.
 
 Professional facts are maintained in the separate `aranlucas/resume` repository. This site fetches its public JSON and Markdown from `https://resume-api.aranlucas.workers.dev`, including during builds. Set `RESUME_API_URL` to another base URL for a local or alternate résumé service. The résumé repository calls `POST /api/revalidate` after deployment to mark the cached résumé stale; this endpoint intentionally needs no authentication because it only refreshes public data.
 
