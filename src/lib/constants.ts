@@ -8,6 +8,18 @@ export const suggestions = [
 ];
 
 /** Limits for a public endpoint on a free model. */
-export const CHAT_LIMITS = { messages: 24, questionChars: 1000 } as const;
+export const CHAT_LIMITS = {
+  messages: 24,
+  questionChars: 1000,
+  /**
+   * One answer's parts, measured as JSON: text, reasoning, and tool calls with
+   * their results. listPosts returns about 5,300 characters and the longest
+   * post reads back at about 8,500, so a five-step answer that lists posts and
+   * reads several still fits.
+   */
+  answerChars: 64_000,
+  /** Five steps of a step boundary, reasoning, text, and a few tool calls each. */
+  answerParts: 40,
+} as const;
 
 export const WAITING_MESSAGE = "Reading the résumé";

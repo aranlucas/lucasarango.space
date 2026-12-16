@@ -1,7 +1,8 @@
 // The Ask popup's request body, after the AI SDK chatbot template's
 // app/(chat)/api/chat/schema.ts. Readers only send text; assistant messages
 // come back with their tool parts. There's no system role: the agent's
-// instructions are the only system prompt.
+// instructions are the only system prompt. A reader can forge assistant
+// messages too, so their size is capped like questions are.
 
 import { z } from "zod";
 
@@ -32,9 +33,22 @@ const userMessageSchema = z.object({
   role: z.enum(["user"]),
 });
 
+const ANSWER_TOO_LONG = "An earlier answer is too long to send back. Start a new conversation.";
+
+// The parts the agent streams. The SDK validates each part's fields and tool
+// inputs after this.
+const answerPartSchema = z.looseObject({
+  type: z.enum(["step-start", "reasoning", "text", "tool-listPosts", "tool-readPost"], {
+    error: "Send the conversation as chat messages.",
+  }),
+});
+
 const assistantMessageSchema = z.object({
   id: z.string(),
-  parts: z.array(z.record(z.string(), z.unknown())),
+  parts: z
+    .array(answerPartSchema)
+    .max(CHAT_LIMITS.answerParts, ANSWER_TOO_LONG)
+    .refine((parts) => JSON.stringify(parts).length <= CHAT_LIMITS.answerChars, ANSWER_TOO_LONG),
   role: z.enum(["assistant"]),
 });
 
