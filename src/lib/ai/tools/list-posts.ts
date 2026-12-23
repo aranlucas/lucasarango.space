@@ -10,11 +10,10 @@ import { ListPostsInput } from "@/lib/site-agent-inputs";
 
 export const listPosts = tool({
   description:
-    "List every post on Lucas's blog, newest first, with its title, date, one-sentence summary, topics, url, and a Markdown link to copy into answers. Pass a topic to list only the posts filed under it. Call this before discussing or linking any of his writing.",
-  // The same topic the writing page, WebMCP list_posts and /blog/sitemap.md accept.
-  inputSchema: ListPostsInput.pick({ topic: true }),
-  execute: ({ topic }) =>
-    searchPosts(getAllPosts(), { topic }).posts.map((post) => ({
+    "Search Lucas's blog by question or keywords, most relevant first. Omit query to list posts newest first. Optionally filter by topic. Each result includes a title, date, summary, topics, URL and Markdown link to copy into answers.",
+  inputSchema: ListPostsInput.pick({ query: true, topic: true }),
+  execute: ({ query, topic }) =>
+    searchPosts(getAllPosts(), { query, topic }).posts.map((post) => ({
       title: post.title,
       date: post.date,
       summary: post.summary,

@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { MockLanguageModelV4 } from "ai/test";
 import { chatTools, createAskAgent } from "@/lib/ai/agent";
 
-const { languageModel } = (() => {
+function mockPostSearch(input: string) {
   let call = 0;
 
   return {
@@ -19,7 +19,7 @@ const { languageModel } = (() => {
                   type: "tool-call",
                   toolCallId: `call-${call}`,
                   toolName: "listPosts",
-                  input: "{}",
+                  input,
                 },
               ],
           finishReason: { unified: answering ? "stop" : "tool-calls", raw: undefined },
@@ -32,7 +32,9 @@ const { languageModel } = (() => {
       },
     }),
   };
-})();
+}
+
+const { languageModel } = mockPostSearch("{}");
 
 const askAgent = createAskAgent({
   model: languageModel,
@@ -52,4 +54,21 @@ it("answers on the last step when the model keeps requesting tools", async () =>
   expect(result.steps).toHaveLength(5);
   expect(result.finalStep.finishReason).toBe("stop");
   expect(languageModel.doGenerateCalls.at(-1)?.toolChoice).toEqual({ type: "none" });
+});
+
+it("keeps the model's question when validating a listPosts call", async () => {
+  const query = "What did Lucas write about whiteboards?";
+  const { languageModel: model } = mockPostSearch(JSON.stringify({ query }));
+
+  const agent = createAskAgent({
+    model,
+    loadInstructions: () => Promise.resolve("Answer from the available facts."),
+    tools: chatTools,
+  });
+
+  const result = await agent.generate({ prompt: query });
+  expect(result.steps[0]?.toolResults[0]).toMatchObject({
+    toolName: "listPosts",
+    input: { query },
+  });
 });
