@@ -190,6 +190,8 @@ describe("renderMarkdown", () => {
     const html = renderToStaticMarkup(await renderMarkdown("## Why\n\n```ts\nconst a = 1;\n```"));
     expect(html).toContain('<h2 id="why">');
     expect(html).toContain("data-rehype-pretty-code-figure");
+    expect(html).toContain("--shiki-light:");
+    expect(html).toContain("--shiki-dark:");
   });
 });
 
