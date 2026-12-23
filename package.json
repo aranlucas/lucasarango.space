@@ -41,7 +41,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "shadcn": "^4.24.1",
-    "shiki": "^4.7.0",
+    "shiki": "^4.8.0",
     "streamdown": "^2.8.3",
     "three": "^0.188.0",
     "unified": "^11.0.5",

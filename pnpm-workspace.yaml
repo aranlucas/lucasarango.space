@@ -1,14 +1,5 @@
 minimumReleaseAgeExclude:
-  - "@ai-sdk/gateway@4.0.111 || 4.0.121"
-  - "@ai-sdk/mcp@2.0.74 || 2.0.81"
-  - "@ai-sdk/openai-compatible@3.0.68 || 3.0.75"
-  - "@ai-sdk/provider-utils@5.0.59 || 5.0.65"
-  - "@ai-sdk/react@4.0.141 || 4.0.152"
-  - ai@7.0.138 || 7.0.148
-  - zod@4.6.7
   - "@aranlucas/*"
-  - "@oxlint/plugins@1.88.0"
-  - lucide-react@1.61.0
 overrides:
   "cross-spawn@>=7.0.0 <7.1.1": "^7.1.2"
   "postcss-selector-parser@<6.1.5": "^6.1.5"
