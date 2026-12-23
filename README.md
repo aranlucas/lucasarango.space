@@ -18,20 +18,7 @@ Development runs through [Portless](https://github.com/vercel-labs/portless); op
 
 `pnpm check` runs type checking, lint, formatting, and unit/component tests. To run the full CI suite locally, install Google Chrome Stable for your platform. On a fresh Ubuntu runner, install Google's `.deb` for the machine's architecture with `apt install ./google-chrome-stable_current_*.deb` so its system libraries are installed too.
 
-From the repository root, run the checks and browser tests against the production build with CI's local résumé fixtures:
-
-```bash
-(
-  set -e
-  export CI=1 RESUME_API_URL=http://127.0.0.1:3016
-  python3 -m http.server 3016 --bind 127.0.0.1 --directory test/fixtures/resume &
-  trap 'kill "$!"' EXIT
-  curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 "$RESUME_API_URL/resume.json" > /dev/null
-  pnpm check
-  pnpm build
-  pnpm test:e2e
-)
-```
+With Python 3 and Chrome installed, run `pnpm ci:local` for the full suite. It runs `pnpm check` and then `pnpm test:e2e`. Playwright serves the résumé fixtures on a free local port, builds the site, starts it on port 3014 and shuts down both servers after testing. No AI credentials are needed.
 
 ## Ask and résumé configuration
 
@@ -62,7 +49,7 @@ npx @gltf-transform/cli optimize /tmp/island.glb public/game/island.glb --compre
 
 WebMCP exposes four read-only tools: `list_posts`, `read_post`, `get_resume`, and `list_projects`. Unsupported browsers retain normal navigation. Search accepts questions or keywords and matches words rather than synonyms; for example, `/blog/sitemap.md?query=grocery%20MCP&sort=relevance&limit=3`. See [`src/lib/site-agent-inputs.ts`](src/lib/site-agent-inputs.ts) for input contracts.
 
-For manual local testing, enable `chrome://flags/#enable-webmcp-testing`. `pnpm build` followed by `pnpm test:e2e` exercises Chrome's native API with that feature enabled by the test configuration.
+For manual local testing, enable `chrome://flags/#enable-webmcp-testing`. `pnpm test:e2e` exercises Chrome's native API with that feature enabled by the test configuration.
 
 The public [origin-trial registration](https://developer.chrome.com/origintrials/#/registration/442038858738040833) is for `https://lucasarango.space` and expires **March 29, 2027** (2027-03-30 00:00 UTC). Renew before expiry, replace the default token in [`next.config.ts`](next.config.ts) or set `WEBMCP_ORIGIN_TRIAL_TOKEN` in the hosting build environment, then redeploy. An empty value omits the header. The token is public and enables only its registered origin, so localhost and preview deployments need their own testing setup.
 

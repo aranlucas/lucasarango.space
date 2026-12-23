@@ -27,10 +27,18 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    command: "pnpm start --hostname 127.0.0.1 --port 3014",
-    url: baseURL,
-    reuseExistingServer: false,
-    timeout: 30_000,
-  },
+  webServer: [
+    {
+      command: "python3 -u -m http.server 0 --bind 127.0.0.1 --directory test/fixtures/resume",
+      // Playwright exports named captures to subsequent servers, including the build.
+      wait: { stdout: /(?<RESUME_API_URL>http:\/\/127\.0\.0\.1:\d+)\//u },
+    },
+    {
+      command: "pnpm build && pnpm start --hostname 127.0.0.1 --port 3014",
+      url: baseURL,
+      reuseExistingServer: false,
+      stdout: "pipe",
+      timeout: 180_000,
+    },
+  ],
 });
