@@ -1,6 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 test("a discovery survives reopening the journal and only counts once", async ({ page }) => {
+  // Render on demand so software WebGL does not compete with journal interactions.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/resume");
   await page.getByRole("main").getByRole("link", { name: "Play Career Dig" }).click();
   await expect(page.locator("canvas")).toBeVisible();
@@ -36,7 +38,7 @@ test("a discovery survives reopening the journal and only counts once", async ({
   await page.getByRole("button", { name: /^Dig/u }).click();
   await expect(entry).toHaveText(name);
   await dialog.getByRole("button", { name: "Journal" }).click();
-  await expect(dialog).toContainText("1 of ");
+  await expect(dialog.getByText(`1 of ${remaining} discoveries`, { exact: true })).toBeVisible();
   await expect(dialog).toContainText(name);
 });
 
@@ -54,14 +56,18 @@ test("leaving the island restores navigation and releases game keys to Ask", asy
   await expect(question).toBeHidden();
 });
 
+async function openIsland(page: Page) {
+  await page.goto("/game");
+  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.getByText("Preparing the island…")).toHaveCount(0);
+}
+
 test.describe("short touch screens", () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } });
 
   test("a find survives rotation and reopening", async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/game");
-    await expect(page.locator("canvas")).toBeVisible();
-    await expect(page.getByText("Preparing the island…")).toHaveCount(0);
+    await openIsland(page);
     await page.getByRole("button", { name: "Move left" }).tap();
     await page.getByRole("button", { name: "Move left" }).tap();
     await page.getByRole("button", { name: "Move up" }).tap();
@@ -83,12 +89,8 @@ test.describe("short touch screens", () => {
     await expect(page.getByRole("status")).toContainText("Square B2");
   });
 
-  test("players can step across the island and toggle the same hint by touch or keyboard", async ({
-    page,
-  }) => {
-    await page.goto("/game");
-    await expect(page.locator("canvas")).toBeVisible();
-    await expect(page.getByText("Preparing the island…")).toHaveCount(0);
+  test("touch and keyboard share hints and movement before a dig", async ({ page }) => {
+    await openIsland(page);
     const status = page.getByRole("status");
     const hint = page.getByRole("button", { name: "Hint" });
     await hint.tap();
@@ -101,5 +103,11 @@ test.describe("short touch screens", () => {
     await page.keyboard.press("h");
     await expect(hint).toHaveAttribute("aria-pressed", "false");
     await expect(status).not.toContainText("to find");
+
+    // Exercise the full dig animation on the way to the first discovery at B2.
+    await page.getByRole("button", { name: "Move left" }).tap();
+    await expect(status).toContainText("Square B2");
+    await page.getByRole("button", { name: /^Dig/u }).tap();
+    await expect(page.getByRole("dialog").getByRole("heading")).toBeVisible();
   });
 });
