@@ -9,7 +9,7 @@ import type { ListPostsArgs, ReadPostArgs } from "@/lib/site-agent-inputs";
 interface ChromeModelContext extends WebMCP.ModelContext {
   // Chrome 154 takes JSON text; the current spec takes an object.
   executeTool(
-    tool: WebMCP.RegisteredTool,
+    tool: WebMCP.Tool,
     input: Parameters<WebMCP.ModelContext["executeTool"]>[1] | string,
   ): Promise<string>;
 }
