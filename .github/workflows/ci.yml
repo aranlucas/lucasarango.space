@@ -19,8 +19,6 @@ jobs:
     if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      RESUME_API_URL: http://127.0.0.1:3016
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,12 +38,6 @@ jobs:
           save-cache: ${{ github.ref == 'refs/heads/main' }}
           require-lockfile: true
 
-      - name: Serve controlled resume fixtures
-        run: python3 -m http.server 3016 --bind 127.0.0.1 --directory test/fixtures/resume > "$RUNNER_TEMP/resume-fixture.log" 2>&1 &
-
-      - name: Wait for resume fixtures
-        run: curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3016/resume.json > /dev/null
-
       - parallel:
           - name: Lint
             run: pnpm lint && pnpm fmt:check
@@ -53,15 +45,10 @@ jobs:
           - name: Typecheck
             run: pnpm typecheck
 
-          - name: Build
-            run: pnpm build
-
-      - parallel:
           - name: Test
             run: pnpm test
 
-          # Uses the runner's Chrome and the build above.
-          - name: Test in Chrome
+          - name: Build and test in Chrome
             run: pnpm test:e2e
 
       - name: Upload browser failure evidence

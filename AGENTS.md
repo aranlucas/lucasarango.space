@@ -41,6 +41,8 @@ Before hand-writing general-purpose code, use a well-maintained library: activel
 
 ## Tests
 
+Run `pnpm ci:local` with Node 26, Python 3 and Chrome Stable (about 40 seconds on macOS). It checks types, lint, formatting and Vitest, then builds and runs Playwright with local résumé fixtures. It skips live résumé and AI services and deployment checks.
+
 - Before adding a test, name the specific behavior, a credible mistake it catches, and an independently justified expected result.
 - Prefer small, fast, reliable tests whose failures identify the broken behavior. Use integration/E2E tests for interactions isolated tests cannot establish.
 - Do not reproduce implementation logic in assertions or mocks.
