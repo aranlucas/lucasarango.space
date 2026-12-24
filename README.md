@@ -20,7 +20,7 @@ With Python 3 and Google Chrome Stable installed, `pnpm ci:local` runs the full 
 
 ## Configuration
 
-To enable Ask, set these in `.env.local`. Keep credentials server-side.
+`pnpm dev` runs through `varlock`, which reads [`.env.schema`](.env.schema) and fills the values from the `/lucasarango-space` folder of our Infisical (`dev`). Without an Infisical login, set `NO_INFISICAL=true` and use `.env.local`. To enable Ask, set these. Keep credentials server-side.
 
 ```dotenv
 ZEROROUTER_BASE_URL=https://zerorouter.fly.dev/v1
