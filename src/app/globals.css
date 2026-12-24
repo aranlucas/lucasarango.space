@@ -827,6 +827,9 @@ hr.rule-double {
   margin: 0;
   padding: 0;
 }
+.prose + .line-items {
+  margin-block-start: 1rem;
+}
 .line-item {
   display: flex;
   align-items: baseline;
@@ -883,7 +886,7 @@ hr.rule-double {
   line-height: 1.7;
   color: var(--muted-foreground);
 }
-.project-lines .line-item > svg {
+.line-item > svg {
   shape-rendering: crispEdges;
 }
 .project-lines .line-note {

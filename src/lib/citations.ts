@@ -1,5 +1,5 @@
 import { PROJECTS } from "@/lib/projects";
-import { SITE } from "@/lib/site";
+import { projectUrl, SITE } from "@/lib/site";
 
 const RESUME_SECTIONS = ["summary", "experience", "projects", "writing", "skills", "education"];
 
@@ -22,9 +22,9 @@ export function citationUrl(href: string | undefined, postSources: readonly stri
     `${SITE.url}/resume`,
     ...RESUME_SECTIONS.map((section) => `${SITE.url}/resume#${section}`),
     ...PROJECTS.flatMap((project) => [
+      projectUrl(project.slug),
       project.source,
       ...(project.demo === undefined ? [] : [project.demo]),
-      ...(project.story === undefined ? [] : [`${SITE.url}${project.story}`]),
     ]),
     ...postSources,
   ]);

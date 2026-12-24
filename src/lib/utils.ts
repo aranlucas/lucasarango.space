@@ -1,13 +1,13 @@
 export { cn } from "cn";
 
-export function formatDate(date: string, style: "long" | "short" = "long"): string {
+export function formatDate(date: string, style: "long" | "medium" | "short" = "long"): string {
   const options: Intl.DateTimeFormatOptions = {
     timeZone: "UTC",
     month: style === "long" ? "long" : "short",
     day: "numeric",
   };
 
-  if (style === "long") {
+  if (style !== "short") {
     options.year = "numeric";
   }
 

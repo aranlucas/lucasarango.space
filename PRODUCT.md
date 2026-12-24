@@ -24,7 +24,7 @@ Personal character and readable résumé/writing take priority over studio brand
 
 ## Evidence on Hand
 
-Public `src/components/intro.tsx`, `src/lib/projects.ts`, `src/lib/site.ts`, `_posts/`, and the existing public résumé feed. These are the source of truth. No invented accomplishments, endorsements, private personal facts, or metrics.
+Public `src/components/intro.tsx`, `src/lib/projects.ts`, `src/lib/project-pages.ts`, `src/lib/site.ts`, `_posts/`, and the existing public résumé feed. These are the source of truth. No invented accomplishments, endorsements, private personal facts, or metrics.
 
 ## Accessibility & Inclusion
 

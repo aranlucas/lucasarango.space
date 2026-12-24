@@ -149,6 +149,8 @@ Martian Mono Fallback uses metric-adjusted local Arial while the receipt font lo
 - Homepage and résumé section headings use the larger portfolio-section size on screen. Print the full profile URLs in the résumé and use network names on screen.
 - Keep availability and a résumé link in the first viewport so hiring visitors can reach professional details without scrolling. Résumé section breaks should read larger than the space between roles; compact internships and selective Ask prompts keep experience readable.
 - Use linked line items for work and writing, with reverse-print hover and visible keyboard focus. Source links remain available beneath project descriptions.
+- A project page reads like an article: name, status, what it is, then its links as line items. Its current status carries the date it was last checked, because posts keep the day they were written.
+- A post’s foot prints Read next above Older and Newer: its project, then at most two related posts. Leave the section out when nothing is related.
 - Keep surfaces flat and square, with a small radius for inverted tabs and active rows. The Ask panel is a bordered sheet; avoid shadows, gradients, pill badges, and project cards.
 - On wider screens, place the Cascades landscape beside the greeting. Stack it above the greeting on phones. Keep the availability line and résumé action together between dashed rules.
 - Print one-bit artwork with crisp dither patterns. The peak’s stepped entrance must respect reduced motion.

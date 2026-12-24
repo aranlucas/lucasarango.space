@@ -8,11 +8,13 @@ import { formatDate } from "@/lib/utils";
 type PostListProps = {
   posts: PostSummary[];
   summaries?: boolean;
+  /** Off where another link on the page already morphs the same title. */
+  morph?: boolean;
   className?: string;
 };
 
 /** Posts as receipt lines: date, title, a dotted leader, and the read time as the quantity. */
-export function PostList({ posts, summaries = false, className }: PostListProps) {
+export function PostList({ posts, summaries = false, morph = true, className }: PostListProps) {
   return (
     <ul className={cn("line-items", className)}>
       {posts.map((post) => (
@@ -23,9 +25,13 @@ export function PostList({ posts, summaries = false, className }: PostListProps)
             </time>
             {/* The body flows as text, so a wrapped title keeps its leader and quantity on its last line. */}
             <span className="line-body">
-              <PostTitleTransition slug={post.slug}>
+              {morph ? (
+                <PostTitleTransition slug={post.slug}>
+                  <span className="line-title">{post.title}</span>
+                </PostTitleTransition>
+              ) : (
                 <span className="line-title">{post.title}</span>
-              </PostTitleTransition>
+              )}
               <span className="line-qty">{post.readingMinutes} min</span>
             </span>
           </Link>

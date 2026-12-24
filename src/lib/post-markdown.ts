@@ -1,7 +1,8 @@
 import type { Post } from "@/interfaces/post";
 import { searchPosts } from "@/lib/post-search";
+import { PROJECTS } from "@/lib/projects";
 import type { ListPostsArgs } from "@/lib/site-agent-inputs";
-import { markdownPath, SITE } from "@/lib/site";
+import { markdownPath, projectMarkdownPath, SITE } from "@/lib/site";
 import { TOPIC_LABELS, topicsIn } from "@/lib/topics";
 
 export const MARKDOWN_HEADERS = {
@@ -88,11 +89,20 @@ export function llmsTxt(posts: Post[]) {
     .map((post) => `- [${post.title}](${SITE.url}${markdownPath(post.slug)}): ${post.summary}`)
     .join("\n");
 
+  const projects = PROJECTS.map(
+    ({ name, slug, description }) =>
+      `- [${name}](${SITE.url}${projectMarkdownPath(slug)}): ${description}`,
+  ).join("\n");
+
   return `# ${SITE.name}
 
 > ${SITE.description}
 
-The home page, blog pages, and résumé return Markdown when requested with \`Accept: text/markdown\`. Each post is also available as Markdown by appending \`.md\` to its URL.
+The home page, blog pages, project pages, and résumé return Markdown when requested with \`Accept: text/markdown\`. Each post and project is also available as Markdown by appending \`.md\` to its URL.
+
+## Projects
+
+${projects}
 
 ## Writing
 
@@ -101,6 +111,7 @@ ${items}
 ## Elsewhere
 
 - [Blog index](${SITE.url}/blog/sitemap.md): every post with its summary
+- [Project index](${SITE.url}/projects.md): every project with its status, source, and posts
 - [Resume](${SITE.url}/resume.md): work history and skills
 - [RSS feed](${SITE.url}/feed.xml)
 - [GitHub](${SITE.github})

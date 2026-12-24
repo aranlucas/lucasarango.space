@@ -200,6 +200,7 @@ test("list_projects returns the home page's projects with shareable links", asyn
   expect(projects).toContain("Grocery shopping MCP");
   expect(projects).toContain("System Design Companion");
   expect(projects).toContain("Lucas Plugins");
-  expect(projects).toContain("https://github.com/aranlucas/ai-shopping-mcp");
+  expect(projects).toContain("https://lucasarango.space/projects/grocery-shopping-mcp)");
+  expect(projects).toContain("https://github.com/aranlucas/grocery-shopping-mcp)");
   expect(projects).toContain("https://lucasarango.space/blog/");
 });
