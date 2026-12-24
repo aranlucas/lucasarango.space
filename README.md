@@ -25,13 +25,11 @@ With Python 3 and Google Chrome Stable installed, `pnpm ci:local` runs the full 
 ```dotenv
 ZEROROUTER_BASE_URL=https://zerorouter.fly.dev/v1
 ZEROROUTER_API_KEY=...
-# Optional; defaults to auto
-ZEROROUTER_MODEL=auto
 ```
 
 Professional facts live in the separate `aranlucas/resume` repository and are fetched from `https://resume-api.aranlucas.workers.dev`, including during builds. Set `RESUME_API_URL` to use another service.
 
-The WebMCP [origin-trial token](https://developer.chrome.com/origintrials/#/registration/442038858738040833) expires **March 29, 2027**. Renew it, replace the default in [`next.config.ts`](next.config.ts) or set `WEBMCP_ORIGIN_TRIAL_TOKEN` in the hosting build environment, then redeploy. For manual local testing, enable `chrome://flags/#enable-webmcp-testing`.
+The WebMCP [origin-trial token](https://developer.chrome.com/origintrials/#/registration/442038858738040833) expires **March 29, 2027**. Renew it, update [`next.config.ts`](next.config.ts), then redeploy. For manual local testing, enable `chrome://flags/#enable-webmcp-testing`.
 
 ## Writing
 
