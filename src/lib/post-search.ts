@@ -30,7 +30,23 @@ function searchTerms(query: string) {
 
 export type IndexedPost = PostSummary & { scores: Record<string, number> };
 
+// Tokenizing the bodies is nearly all of a search's cost, so each post is scored once.
+const scored = new WeakMap<Post, Record<string, number>>();
+
 function postScores(post: Post): Record<string, number> {
+  const known = scored.get(post);
+
+  if (known !== undefined) {
+    return known;
+  }
+
+  const scores = scorePost(post);
+  scored.set(post, scores);
+
+  return scores;
+}
+
+function scorePost(post: Post): Record<string, number> {
   const scores = new Map<string, number>();
 
   for (const [text, weight] of [

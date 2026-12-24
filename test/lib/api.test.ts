@@ -2,7 +2,7 @@ import fs from "node:fs";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { getPostBySlug, parsePost } from "@/lib/api";
+import { getAllPosts, getPostBySlug, parsePost } from "@/lib/api";
 import { renderToStaticMarkup } from "react-dom/server";
 import { renderMarkdown } from "@/lib/render-markdown";
 import { formatDate } from "@/lib/utils";
@@ -182,6 +182,31 @@ describe("getPostBySlug", () => {
       post("title: Draft\ndate: 2026-09-25\nsummary: s\ndraft: true"),
     );
     expect(getPostBySlug("private-draft")).toMatchObject({ slug: "private-draft", draft: true });
+  });
+});
+
+describe("getAllPosts", () => {
+  it("reads the archive once in production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const first = getAllPosts();
+    const read = vi.spyOn(fs, "readFileSync");
+
+    // A caller reordering its list must not reorder the next caller's.
+    const expected = [...first];
+    first.reverse();
+
+    expect(getAllPosts()).toEqual(expected);
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it("picks up edits outside production", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    getAllPosts();
+    vi.spyOn(fs, "readFileSync").mockReturnValue(
+      post("title: Edited\ndate: 2026-09-25\nsummary: s"),
+    );
+
+    expect(getAllPosts()[0]?.title).toBe("Edited");
   });
 });
 
