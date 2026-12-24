@@ -160,4 +160,4 @@ Martian Mono Fallback uses metric-adjusted local Arial while the receipt font lo
 - A post read to the end prints one line at its foot and a line on the reader’s receipt at `/receipt`. The receipt stays in the reader’s browser, out of the navigation and out of search indexes.
 - Keep Ask outside the primary navigation and compact on narrow screens so it covers less of the reading column. Closing its sheet retains the conversation and draft and returns focus to the launcher; the transcript runtime stays lazy.
 
-[PRODUCT.md](../PRODUCT.md) defines content and accessibility constraints. [ROADMAP.md](../ROADMAP.md) defines proposed product work.
+[PRODUCT.md](../PRODUCT.md) defines content and accessibility constraints.

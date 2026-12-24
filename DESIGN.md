@@ -147,5 +147,4 @@ Components (7): Navigation tabs, Writing line item, Project line item, Text link
 Map: src/app/theme.css
 Map: src/app/globals.css
 Map: PRODUCT.md
-Map: ROADMAP.md
 Full: .impeccable/design-full.md (read a section when you need its detail)

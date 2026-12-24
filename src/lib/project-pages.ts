@@ -44,7 +44,7 @@ To connect a client, you sign in and link a Kroger account. The [README](https:/
 It can add to the diagram, rearrange it, point at parts of it, and review it. For solo practice, there’s also an interviewer in the sidebar that watches the drawing change and asks questions.`,
     now: `The hosted app needs an account I’ve set up. Share links used to let anyone draw on a board. They don’t grant access anymore: you and your agent both sign in as the board’s owner. The posts below were written before that change.
 
-The sidebar interviewer uses your own ChatGPT account. To run your own copy, follow the [setup guide](https://github.com/aranlucas/system-design-companion/blob/main/docs/setup.md).`,
+The sidebar interviewer uses your own ChatGPT account. To run your own copy, follow the [README](https://github.com/aranlucas/system-design-companion#readme).`,
     checked: "2026-12-23",
     posts: [
       "practicing-system-design-with-an-ai-on-the-whiteboard",
