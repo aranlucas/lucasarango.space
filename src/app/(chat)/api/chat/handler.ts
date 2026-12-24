@@ -5,6 +5,7 @@ import {
   type InferUIMessageChunk,
   safeValidateUIMessages,
   smoothStream,
+  type TextStreamPart,
   toUIMessageStream,
 } from "ai";
 
@@ -17,6 +18,35 @@ import { postRequestBodySchema } from "./schema";
 type AskAgent = ReturnType<typeof createAskAgent>;
 
 type ChatChunk = InferUIMessageChunk<ChatMessage>;
+
+type AnswerPart = TextStreamPart<typeof chatTools>;
+
+/** A reasoning delta in transit around `smoothStream`, which would otherwise pace it. */
+class UnpacedReasoning {
+  constructor(readonly part: AnswerPart) {}
+}
+
+const setReasoningAside = () =>
+  new TransformStream<AnswerPart, AnswerPart>({
+    transform(part, controller) {
+      controller.enqueue(
+        part.type === "reasoning-delta"
+          ? { type: "raw", rawValue: new UnpacedReasoning(part) }
+          : part,
+      );
+    },
+  });
+
+const restoreReasoning = () =>
+  new TransformStream<AnswerPart, AnswerPart>({
+    transform(part, controller) {
+      controller.enqueue(
+        part.type === "raw" && part.rawValue instanceof UnpacedReasoning
+          ? part.rawValue.part
+          : part,
+      );
+    },
+  });
 
 /**
  * The turn's time budget aborts the stream the same way the reader's Stop
@@ -65,8 +95,9 @@ function streamAnswer(req: Request, messages: ChatMessage[], agent: AskAgent) {
         }),
         abortSignal: req.signal,
         // Free providers send text in uneven bursts; re-chunk it into words so
-        // answers print at a steady pace.
-        experimental_transform: smoothStream(),
+        // answers print at a steady pace. Reasoning isn't printed, and pacing it
+        // would hold back the answer behind it by 10 ms or more a word.
+        experimental_transform: [setReasoningAside, smoothStream(), restoreReasoning],
       });
 
       writer.merge(

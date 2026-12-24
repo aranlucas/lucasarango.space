@@ -35,15 +35,27 @@ export const getPostBySlug = cache((slug: string): Post | undefined => {
   return post.draft && process.env.NODE_ENV !== "development" ? undefined : post;
 });
 
-export function getAllPosts(): Post[] {
-  const slugs = getPostSlugs();
+// React's `cache` only spans one page render, so without this every Ask search
+// and Markdown request parsed the whole archive again. A deployment's posts never
+// change; outside production, edits must show up on the next read.
+let published: readonly Post[] | undefined;
 
-  const posts = slugs
+/** Newest first. */
+export function getAllPosts(): Post[] {
+  if (process.env.NODE_ENV !== "production") {
+    return readAllPosts();
+  }
+
+  published ??= readAllPosts();
+
+  return [...published];
+}
+
+function readAllPosts(): Post[] {
+  return getPostSlugs()
     .map((slug) => getPostBySlug(slug))
     .filter((post) => post !== undefined)
     .toSorted((post1, post2) => post2.date.localeCompare(post1.date));
-
-  return posts;
 }
 
 const PostMetadata = z.object({
