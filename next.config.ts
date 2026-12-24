@@ -39,11 +39,12 @@ const nextConfig: NextConfig = {
   },
   // Origin-trial tokens are issued for the deployment's exact public origin.
   headers() {
-    const token = process.env.WEBMCP_ORIGIN_TRIAL_TOKEN ?? WEBMCP_ORIGIN_TRIAL_TOKEN;
-
-    return token === ""
-      ? []
-      : [{ source: "/:path*", headers: [{ key: "Origin-Trial", value: token }] }];
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "Origin-Trial", value: WEBMCP_ORIGIN_TRIAL_TOKEN }],
+      },
+    ];
   },
   redirects() {
     return [

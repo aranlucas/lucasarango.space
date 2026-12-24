@@ -1,6 +1,7 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 
 import { env } from "@/env";
+import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { ChatbotError } from "@/lib/errors";
 
 export function getLanguageModel() {
@@ -17,5 +18,5 @@ export function getLanguageModel() {
     apiKey: env.ZEROROUTER_API_KEY,
   });
 
-  return provider.chatModel(env.ZEROROUTER_MODEL);
+  return provider.chatModel(DEFAULT_CHAT_MODEL);
 }
