@@ -1,6 +1,7 @@
 import { PostBody } from "@/components/post-body";
 import { PostHeader } from "@/components/post-header";
 import { PostNav } from "@/components/post-nav-link";
+import { ReadNext } from "@/components/read-next";
 import { ReceiptStamp } from "@/components/receipt/receipt-stamp";
 import { getAllPosts } from "@/lib/api";
 
@@ -11,6 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 /** Published posts are static; render their content before the shell can paint. */
 export async function PostContent({ params }: Props) {
   const post = await getPost(params);
+  const posts = getAllPosts();
 
   return (
     <>
@@ -18,7 +20,8 @@ export async function PostContent({ params }: Props) {
       <PostBody markdown={post.content} />
       {/* Keyed so the next article starts unread instead of inheriting this one's foot. */}
       <ReceiptStamp key={post.slug} slug={post.slug} />
-      <PostNav post={post} posts={getAllPosts()} />
+      <ReadNext post={post} posts={posts} />
+      <PostNav post={post} posts={posts} />
     </>
   );
 }

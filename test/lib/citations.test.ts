@@ -11,12 +11,16 @@ describe("Ask citation sources", () => {
       "https://lucasarango.space/resume#experience",
     );
     expect(citationUrl(posts[0], posts)?.href).toBe(posts[0]);
-    expect(citationUrl("https://github.com/aranlucas/ikea-interior-design", posts)).toBeDefined();
+    expect(citationUrl("https://github.com/aranlucas/interior-design", posts)).toBeDefined();
+    expect(citationUrl("/projects/roomform", posts)?.href).toBe(
+      "https://lucasarango.space/projects/roomform",
+    );
   });
 
   it("rejects unlisted paths, lookalike hosts, and unsafe schemes", () => {
     for (const href of [
       "/blog/unpublished",
+      "/projects/invented",
       "/resume#invented",
       "//evil.example/resume#experience",
       "https://lucasarango.space.evil.example/resume#experience",

@@ -69,4 +69,10 @@ draft: true
 
 Metadata is validated during the build: titles and summaries must be nonblank, dates must be real `YYYY-MM-DD` dates, and `draft` must be a boolean rather than a quoted string. Omitted `draft` means published. `topics` is optional and files the post under the writing page's filters; each must be one of the names in [`src/lib/topics.ts`](src/lib/topics.ts). [Pages CMS](.pages.yml) edits posts and the repository drafts in `docs/editorial/repository-drafts/`, which the site never reads.
 
+### Projects
+
+[`src/lib/projects.ts`](src/lib/projects.ts) lists the featured projects as the home page shows them. [`src/lib/project-pages.ts`](src/lib/project-pages.ts) holds the text of each `/projects/<slug>` page and its posts in reading order. To link a post to a project, add its slug to that project's `posts`; the post then links back to the project and suggests the project's other posts first. A draft can be listed early and appears once published. The build fails if a listed post or project doesn't exist, if a project has no page, or if two projects claim one post.
+
+When a project changes, update its `status` and `now` from its README and set `checked` to that day.
+
 See [PRODUCT.md](PRODUCT.md) for editorial boundaries, [DESIGN.md](DESIGN.md) for visual rationale, and [ROADMAP.md](ROADMAP.md) for proposed visitor-facing work. [Font provenance](src/app/fonts/README.md) includes the license and reproduction commands; [docs/performance.md](docs/performance.md) lists the loading decisions to keep and how to measure.

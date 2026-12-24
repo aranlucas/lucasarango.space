@@ -25,6 +25,12 @@ export const postUrl = (slug: string) => `${SITE.url}/blog/${slug}`;
 
 export const postLink = (title: string, slug: string) => `[${title}](${postUrl(slug)})`;
 
+export const projectPath = (slug: string) => `/projects/${slug}`;
+
+export const projectMarkdownPath = (slug: string) => `${projectPath(slug)}.md`;
+
+export const projectUrl = (slug: string) => `${SITE.url}${projectPath(slug)}`;
+
 export function postSlug(post: string) {
   const path = URL.parse(post, SITE.url)?.pathname ?? post;
   const slug = /^\/blog\/([^/]+?)(?:\.md)?\/?$/u.exec(path)?.[1] ?? post.replace(/\.md$/u, "");

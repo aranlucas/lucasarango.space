@@ -4,7 +4,6 @@ import { useWebMCP } from "use-webmcp-tool";
 import { z } from "zod";
 
 import { fetchMarkdown, listPosts, readPost } from "@/lib/site-agent-tools";
-import { projectsMarkdown } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 import {
   EmptyInput,
@@ -43,7 +42,7 @@ const GET_RESUME = {
 
 const LIST_PROJECTS = {
   name: "list_projects",
-  description: `Lists ${SITE.name}'s featured public projects with descriptions, source repositories, and related blog posts. Use for questions about what he has built; read the linked post for details.`,
+  description: `Lists ${SITE.name}'s featured public projects with descriptions, current status, project pages, source repositories, and related blog posts. Use for questions about what he has built; link the project page, and read the linked posts for details.`,
   inputSchema: z.toJSONSchema(EmptyInput, { io: "input" }),
   annotations: { readOnlyHint: true },
 } as const;
@@ -66,7 +65,7 @@ export function SiteAgentTools() {
 
   useWebMCP({
     ...LIST_PROJECTS,
-    execute: () => projectsMarkdown(),
+    execute: (_, { signal }) => fetchMarkdown("/projects.md", signal),
   });
 
   return null;

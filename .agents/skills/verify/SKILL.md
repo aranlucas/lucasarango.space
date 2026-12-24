@@ -80,7 +80,7 @@ Ready at `200`. Ports 4406, 4416 and 4417 must be free. `$OUT/app.log` must say 
 4. The same URLs serve Markdown to agents. Expect `200 text/markdown` on every line; `/` serves `llms.txt`, so it says `text/plain`.
 
    ```sh
-   for p in / /blog /resume /blog/a-website-for-every-adventure; do curl -s -o /dev/null -w "%{http_code} %{content_type} $p\n" -H 'accept: text/markdown' http://127.0.0.1:4406$p; done
+   for p in / /blog /resume /blog/a-website-for-every-adventure /projects/roomform; do curl -s -o /dev/null -w "%{http_code} %{content_type} $p\n" -H 'accept: text/markdown' http://127.0.0.1:4406$p; done
    curl -s -o /dev/null -w '%{http_code} %{content_type} .md\n' http://127.0.0.1:4406/blog/a-website-for-every-adventure.md
    ```
 

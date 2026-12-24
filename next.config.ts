@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
     "/blog/md/[slug]": ["./_posts/**/*.md"],
     "/blog/sitemap.md": ["./_posts/**/*.md"],
     "/llms.txt": ["./_posts/**/*.md"],
+    "/projects.md": ["./_posts/**/*.md"],
+    "/projects/[slug]": ["./_posts/**/*.md"],
+    "/projects/md/[slug]": ["./_posts/**/*.md"],
   },
   // Origin-trial tokens are issued for the deployment's exact public origin.
   headers() {
@@ -43,7 +46,11 @@ const nextConfig: NextConfig = {
       : [{ source: "/:path*", headers: [{ key: "Origin-Trial", value: token }] }];
   },
   redirects() {
-    return [{ source: "/forest", destination: "/game", permanent: true }];
+    return [
+      { source: "/forest", destination: "/game", permanent: true },
+      // The home page lists the projects; this catches a visitor who trims a project's URL.
+      { source: "/projects", destination: "/#projects", permanent: false },
+    ];
   },
   // Serve agents Markdown from the same URLs people read, and from `.md` URLs
   // they can share. Slug patterns exclude dots so `/blog/sitemap.md` isn't
@@ -60,9 +67,17 @@ const nextConfig: NextConfig = {
           has: ACCEPTS_MARKDOWN,
           destination: "/blog/md/:slug",
         },
+        {
+          source: String.raw`/projects/:slug([\w-]+)`,
+          has: ACCEPTS_MARKDOWN,
+          destination: "/projects/md/:slug",
+        },
       ],
       // After files, so the `/blog/sitemap.md` route handler wins.
-      afterFiles: [{ source: String.raw`/blog/:slug([\w-]+).md`, destination: "/blog/md/:slug" }],
+      afterFiles: [
+        { source: String.raw`/blog/:slug([\w-]+).md`, destination: "/blog/md/:slug" },
+        { source: String.raw`/projects/:slug([\w-]+).md`, destination: "/projects/md/:slug" },
+      ],
       fallback: [],
     };
   },
