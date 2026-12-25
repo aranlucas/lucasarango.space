@@ -1,108 +1,126 @@
 ---
 name: verify
-description: Verify lucasarango.space by running the production build with résumé fixtures and a loopback model gateway, then driving the blog, Ask popup, Career Dig game, Markdown routes and WebMCP tools. Use before shipping a change to src/, _posts/ or next.config.ts; skip for docs-only or test-only changes.
+description: Verify lucasarango.space by driving the production build with résumé fixtures and a loopback model. Ask a question, search the writing, open projects and the résumé, play Career Dig, and read the Markdown routes and WebMCP tools as an agent. Use before shipping a change to src/, _posts/ or next.config.ts; skip for docs-only or test-only changes.
 ---
 
 # Verify lucasarango.space
 
-`pnpm ci:local` covers the suites, and its browser tests fake `/api/chat`. This also drives the real Ask agent, including a tool call, against a stand-in gateway. No secrets. Needs Python 3 and Google Chrome. Run everything from the repository root in one shell.
+`pnpm ci:local` covers the suites, and its browser tests fake `/api/chat`. This also drives the real Ask agent, with a tool call, against a stand-in model. No secrets. Needs Node, pnpm, `jq` and Google Chrome.
+
+Run everything from the repository root in one zsh or bash shell.
 
 ## Launch
 
+The run builds a copy of your working tree, without ignored files and `.env*`, in a clean environment with a temporary home folder. The checkout, your pnpm store and your settings stay untouched, and two runs can go side by side. The server runs through portless with a private proxy. `test/fixtures/standin.ts` is both the résumé API and the model, on a free loopback port. The browser can reach nothing but this site.
+
 ```sh
-OUT=$(mktemp -d)
-cat > $OUT/gateway.mjs <<'JS'
-// Speaks the Chat Completions stream: first call asks for listPosts, the next one answers.
-import { createServer } from "node:http";
-createServer(async (request, response) => {
-  let body = "";
-  for await (const part of request) body += part;
-  const { messages } = JSON.parse(body);
-  const last = messages.at(-1);
-  console.log(messages.map((message) => message.role).join(","), JSON.stringify(last.content).slice(0, 160));
-  if (body.includes("FAIL")) return response.writeHead(400, { "content-type": "application/json" }).end('{"error":{"message":"secret provider detail"}}');
-  const send = (delta, finish_reason = null) => response.write(`data: ${JSON.stringify({ id: "1", object: "chat.completion.chunk", created: 1, model: "stub", choices: [{ index: 0, delta, finish_reason }] })}\n\n`);
-  response.writeHead(200, { "content-type": "text/event-stream" });
-  if (last.role === "user") {
-    send({ role: "assistant", tool_calls: [{ index: 0, id: "call-1", type: "function", function: { name: "listPosts", arguments: '{"query":"Kroger"}' } }] });
-    send({}, "tool_calls");
-  } else {
-    send({ role: "assistant", content: `The tool returned ${last.content.length > 200 ? "posts" : "nothing"}. **Done.**` });
-    send({}, "stop");
-  }
-  response.end("data: [DONE]\n\n");
-}).listen(4417, "127.0.0.1");
-JS
-node $OUT/gateway.mjs > $OUT/gateway.log 2>&1 & GATEWAY=$!
-python3 -m http.server 4416 --bind 127.0.0.1 --directory test/fixtures/resume > $OUT/resume.log 2>&1 & RESUME=$!
-export RESUME_API_URL=http://127.0.0.1:4416 ZEROROUTER_BASE_URL=http://127.0.0.1:4417/v1 ZEROROUTER_API_KEY=stub
-pnpm install --frozen-lockfile && pnpm build
-pnpm exec next start --hostname 127.0.0.1 --port 4406 > $OUT/app.log 2>&1 & APP=$!
-curl -s -o /dev/null -w '%{http_code}\n' --retry 40 --retry-delay 1 --retry-connrefused http://127.0.0.1:4406/
-echo '{"browser":{"launchOptions":{"channel":"chrome","args":["--enable-features=WebMCP,WebMCPTesting"]}}}' > $OUT/pw.json
-pw() { (cd "$OUT" && npx -y @playwright/cli@latest -s=site "$@"); }
+REPO=$PWD NAME=verify.lucasarango-space APP= URL= CHECKED=
+RUN=$(mktemp -d) && RUN=$(cd "$RUN" && pwd -P) && : > "$RUN/procs" || RUN=
+EVIDENCE=${VERIFY_EVIDENCE:-$(mktemp -d)} && mkdir -p "$EVIDENCE" && EVIDENCE=$(cd "$EVIDENCE" && pwd -P) || EVIDENCE=
+COPY=$RUN/app
+ISO=(env -i PATH="$PATH" HOME="$RUN/home" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 CI=1 HUSKY=0 NEXT_TELEMETRY_DISABLED=1 PORTLESS_STATE_DIR="$RUN/portless" PORTLESS_HTTPS=0 PORTLESS_SYNC_HOSTS=0)
+iso() { "${ISO[@]}" "$@" < /dev/null; }
+proxy() { iso "$COPY/node_modules/.bin/portless" "$@"; }
+sources() { (cd "$REPO" && comm -23 <(git -c core.quotePath=false ls-files -co --exclude-standard | sort -u) <(git -c core.quotePath=false ls-files -d | sort -u) | awk '/\.env\.(schema|example)$/ || !/(^|\/)\.env[^\/]*$/'); }
+sums() { sources && sources | (cd "$1" && tr '\n' '\0' | xargs -0 shasum 2> /dev/null; true); }
+freeport() { node -e 'const s=require("net").createServer().listen(0,"127.0.0.1",()=>{console.log(s.address().port);s.close()})'; }
+kids() { local p; echo "$1"; for p in $(pgrep -P "$1"); do kids "$p"; done; }
+stamp() { LC_ALL=C TZ=UTC0 ps -o pid=,lstart= -p "$1"; }
+standin() {
+  "${ISO[@]}" node "$COPY/test/fixtures/standin.ts" "$RUN/standin.port" > "$EVIDENCE/standin.log" 2>&1 < /dev/null & STANDIN=$!
+  for i in $(seq 50); do [ -s "$RUN/standin.port" ] && break; sleep 0.2; done
+  stamp "$STANDIN" >> "$RUN/procs"; [ -s "$RUN/standin.port" ] || return 1
+  ISO+=(RESUME_API_URL="http://127.0.0.1:$(cat "$RUN/standin.port")" ZEROROUTER_BASE_URL="http://127.0.0.1:$(cat "$RUN/standin.port")/v1" ZEROROUTER_API_KEY=stub)
+}
+serve() { cd "$COPY" && exec "${ISO[@]}" node_modules/.bin/portless run --no-worktree --name "$NAME" node_modules/.bin/next start --hostname 127.0.0.1; }
+launch() {
+  [ -n "$RUN" ] && [ -n "$EVIDENCE" ] && mkdir "$RUN/home" "$RUN/browser" "$COPY" || return 1
+  sources | tar -C "$REPO" -cf "$RUN/copy.tar" -T - && tar -xf "$RUN/copy.tar" -C "$COPY" && sums "$COPY" > "$RUN/sums" || return 1
+  (cd "$COPY" && iso pnpm install --frozen-lockfile && iso npm install --silent --prefix "$RUN/cli" @playwright/cli@0.1.27) > "$EVIDENCE/build.log" 2>&1 && standin || return 1
+  (cd "$COPY" && iso pnpm build) >> "$EVIDENCE/build.log" 2>&1 || return 1
+  ISO+=(PORTLESS_PORT="$(freeport)")
+  serve > "$EVIDENCE/app.log" 2>&1 < /dev/null & APP=$!
+  URL=$(proxy get "$NAME" --no-worktree)
+  for i in $(seq 60); do
+    stamp "$(kids "$APP" | paste -sd, -)" >> "$RUN/procs"
+    curl -sf -m 10 -o /dev/null "$URL/" && return 0
+    kill -0 "$APP" 2> /dev/null || return 1
+    sleep 1
+  done
+  return 1
+}
+printf 'RUN=%q REPO=%q EVIDENCE=%q\n' "$RUN" "$REPO" "$EVIDENCE"; launch; echo "launch $?"
 ```
 
-Ready at `200`. Ports 4406, 4416 and 4417 must be free. `$OUT/app.log` must say `Ready`.
+`launch 0` means something answers; Doctor proves that it is this build. If not, read `build.log` and `app.log` in `$EVIDENCE`, clean up and stop. After an edit: Clean up, then Launch again.
+
+## Helpers
+
+```sh
+browser() { (cd "$RUN/browser" && iso "$RUN/cli/node_modules/.bin/playwright-cli" -s="${RUN##*.}" "$@"); }
+checked() { [ -n "$CHECKED" ] || { echo "STOP: Doctor has not passed" >&2; return 1; }; }
+web() { checked && curl -s -m 30 "$@"; }
+drive() { local out; checked && { out=$(browser --raw run-code "async page => { const url = '$URL'; $1 }") || { echo "$out" >&2; return 1; }; } && printf '%s' "$out" | jq -r 'if type == "string" then . else tojson end'; }
+want() { [ "$3" = "$2" ] && echo "ok $1: $3" || { echo "FAILED $1: got '$3', want '$2'"; return 1; }; }
+has() { case $3 in *"$2"*) echo "ok $1: $2" ;; *) echo "FAILED $1: got '$3', want '$2' in it"; return 1 ;; esac; }
+lacks() { case $3 in '' | *"$2"*) echo "FAILED $1: got '$3', want it without '$2'"; return 1 ;; *) echo "ok $1: no $2" ;; esac; }
+shot() { drive "await page.screenshot({ path: '$RUN/browser/$1.png', fullPage: ${2:-false} })" > /dev/null && mv "$RUN/browser/$1.png" "$EVIDENCE/$1.png" && echo "$EVIDENCE/$1.png"; }
+```
+
+`drive` runs Playwright code, with the site's address in `url`, and prints what it returns. `want LABEL EXPECTED ACTUAL` and `has` or `lacks LABEL PART ACTUAL` print `ok` or `FAILED`. Any `FAILED` line is a finding.
+
+## Doctor
+
+```sh
+FENCE='page.setDefaultTimeout(10000); await page.context().route(u => !u.hostname.endsWith(".localhost"), r => r.abort());'
+RULES='--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE *.localhost, EXCLUDE 127.0.0.1'
+checks() {
+  printf '{"browser":{"browserName":"chromium","launchOptions":{"channel":"chrome","args":["--enable-features=WebMCP,WebMCPTesting","%s"]}}}' "$RULES" > "$RUN/browser.json" &&
+    proxy doctor > "$EVIDENCE/portless.txt" && echo "proxy is ours" &&
+    [ "$(proxy list --json | jq -r '.routes[] | "\(.hostname) \(.pid)"')" = "$NAME.localhost $APP" ] && echo "route is ours" &&
+    [ "$(lsof -nP -a -p "$(kids "$APP" | paste -sd, -)" -iTCP -sTCP:LISTEN -Fn | grep '^n' | sed 's/:.*//' | sort -u)" = n127.0.0.1 ] && echo "server is loopback only" &&
+    [ -s "$RUN/sums" ] && [ "$(cat "$RUN/sums")" = "$(sums "$REPO")" ] && echo "build is current" &&
+    curl -sf -m 10 "$URL/" > "$RUN/page.html" && [ -s "$COPY/.next/BUILD_ID" ] && grep -qF -- "$(cat "$COPY/.next/BUILD_ID")" "$RUN/page.html" && echo "page is this build" &&
+    browser open about:blank --config "$RUN/browser.json" > /dev/null && browser run-code "async page => { $FENCE }" > /dev/null && browser goto "$URL/" > /dev/null &&
+    [ "$(browser --raw eval '() => location.origin + " " + document.title')" = "\"$URL Lucas Arango\"" ] && echo "browser shows it"
+}
+doctor() { CHECKED=; checks > "$EVIDENCE/doctor.txt" 2>&1 && CHECKED=1; cat "$EVIDENCE/doctor.txt"; checked; }
+doctor
+```
+
+Expect all six lines. The checks stop at the first that fails, and `web`, `drive` and `shot` refuse to run until all have passed.
 
 ## Drive
 
-1. Ask, through the real route and agent. Expect `The tool returned posts. Done.`, and gateway roles `system,user` then `system,user,assistant,tool`. A provider failure shows a generic message, never `secret provider detail`.
-
-   ```sh
-   ask() { pw fill "getByRole('textbox', { name: 'Your question' })" "$1" > /dev/null; pw click "getByRole('button', { name: 'Ask', exact: true })" > /dev/null; sleep 3; pw --raw run-code "async page => page.getByRole('dialog').innerText()"; }
-   pw open --config=pw.json http://127.0.0.1:4406/
-   pw click "getByRole('button', { name: 'Ask about my work', exact: true })"
-   ask "Did he build a grocery tool?"; cat $OUT/gateway.log
-   pw screenshot --filename=ask.png
-   pw click "getByRole('button', { name: 'New conversation' })"; ask "FAIL please"
-   curl -s -w ' %{http_code}\n' -d '{"messages":[{"id":"1","role":"system","parts":[]}]}' http://127.0.0.1:4406/api/chat
-   ```
-
-2. Browser-agent tools, natively in Chrome. Expect four tools and one post, then two `isError` results (exit 1) naming the bad field and the missing post.
-
-   ```sh
-   pw goto http://127.0.0.1:4406/; pw webmcp-list
-   pw webmcp-call list_posts --params '{"query":"Kroger","limit":1}'
-   pw webmcp-call list_posts --params '{"query":42}'
-   pw webmcp-call read_post --params '{"post":"nope"}'
-   ```
-
-3. Writing: search the archive, miss, then a 404. Expect a result count above 0, `No posts matched`, and `404`.
-
-   ```sh
-   pw goto http://127.0.0.1:4406/blog
-   pw fill "getByLabel('Search writing')" Kroger; pw --raw eval "document.querySelectorAll('main a[href^=\"/blog/\"]').length"
-   pw fill "getByLabel('Search writing')" zzzxq; pw find "No posts matched"
-   curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4406/blog/no-such-post
-   ```
-
-4. The same URLs serve Markdown to agents. Expect `200 text/markdown` on every line; `/` serves `llms.txt`, so it says `text/plain`.
-
-   ```sh
-   for p in / /blog /resume /blog/a-website-for-every-adventure /projects/roomform; do curl -s -o /dev/null -w "%{http_code} %{content_type} $p\n" -H 'accept: text/markdown' http://127.0.0.1:4406$p; done
-   curl -s -o /dev/null -w '%{http_code} %{content_type} .md\n' http://127.0.0.1:4406/blog/a-website-for-every-adventure.md
-   ```
-
-5. Career Dig at phone width. Dig and move with the keyboard; the status text must change. Look at the picture: an island and a miner, not a blank canvas. The only console errors allowed are the two `/_vercel/` scripts, which exist only on Vercel.
-
-   ```sh
-   pw resize 320 844; pw set-reduced-motion reduce; pw goto http://127.0.0.1:4406/forest
-   pw --raw run-code "async page => { await page.locator('canvas').waitFor(); await page.waitForTimeout(3000); const s = page.getByRole('status'); const out = [page.url(), await s.innerText()]; await page.keyboard.press('ArrowRight'); await page.keyboard.press('Space'); await page.waitForTimeout(500); return [...out, await s.innerText()] }"
-   pw screenshot --filename=game.png
-   pw console error
-   ```
-
-For a new post, also open its page and check `/feed.xml`, `/sitemap.xml` and `/llms.txt` list it; a `draft: true` post must be in none of them. Answer quality needs a real `ZEROROUTER_API_KEY`, so ask the user.
+[features/README.md](features/README.md) lists each feature. Run the files your change touches, or all of them for a change to shared code, styles or the build.
 
 ## Clean up
 
+In a new shell, first paste the `RUN=` line that Launch printed.
+
 ```sh
-pw close; kill $APP $RESUME $GATEWAY; unset RESUME_API_URL ZEROROUTER_BASE_URL ZEROROUTER_API_KEY
+stamp() { LC_ALL=C TZ=UTC0 ps -o pid=,lstart= -p "$1"; }
+alive() { stamp "$(awk '{ print $1 }' "$RUN/procs" | sort -u | paste -sd, -)" 2> /dev/null | grep -Fxf "$RUN/procs" | while read -r p _; do case $(ps -o stat= -p "$p") in '' | Z*) ;; *) echo "$p" ;; esac; done; }
+strays() {
+  local p=$$ mine=" $$ "
+  while [ "${p:-1}" -gt 1 ]; do p=$(ps -o ppid= -p "$p" | tr -d ' '); mine="$mine$p "; done
+  { ps -axww -o pid=,command= | grep -F "$RUN/"; lsof -a -u "$(id -u)" -d cwd -Fpn 2> /dev/null | awk -v run="$RUN/" '/^p/ { p = substr($0, 2) } /^n/ && index(substr($0, 2) "/", run) == 1 { print p }'; } |
+    awk -v mine="$mine" 'index(mine, " " $1 " ") == 0 { print $1 }' | sort -u | while read -r p; do stamp "$p"; done >> "$RUN/procs"
+}
+cleanup() {
+  [ -n "$RUN" ] && [ -f "$RUN/procs" ] || { echo "STOP: no run to clean up; paste the RUN= line first"; return 1; }
+  strays; alive | xargs kill 2> /dev/null
+  for i in $(seq 20); do [ -z "$(alive)" ] && break; sleep 0.5; done
+  strays; alive | xargs kill -9 2> /dev/null; sleep 0.5
+  [ -z "$(alive)" ] || { echo "STOP: still running: $(alive | paste -sd' ' -)"; return 1; }
+  echo "all processes stopped"; rm -rf "${RUN:?}"; [ ! -e "$RUN" ] && echo "scratch removed"
+  CHECKED= APP=; ls "$EVIDENCE"; echo "evidence: $EVIDENCE"; git -C "$REPO" --no-optional-locks status --short
+}
+cleanup
 ```
 
-Screenshots stay in `$OUT`.
+Expect `all processes stopped` and `scratch removed`. This also works after a crash or Ctrl-C. Keep `$EVIDENCE`. The checkout must show only your own changes.
 
 ## Report
 
-List the journeys driven, the values printed, and the screenshot paths. Say that the model gateway and résumé were fixtures. If the build or start failed, quote the error from the terminal or `$OUT/app.log`.
+Give each `want` line, the pictures you opened, console errors and the evidence path. Say that the model and the résumé were stand-ins and that answer quality, the live résumé, the deployed site and browsers other than Chrome were not covered. If the build or start failed, quote the error from the logs.
