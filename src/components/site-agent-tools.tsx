@@ -55,7 +55,7 @@ export function SiteAgentTools() {
 
   useWebMCP<ReadPostArgs>({
     ...READ_POST,
-    execute: ({ post }, { signal }) => readPost(post, signal),
+    execute: (input, { signal }) => readPost(input, signal),
   });
 
   useWebMCP({

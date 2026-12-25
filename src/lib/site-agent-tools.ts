@@ -1,5 +1,12 @@
+import type { ZodType } from "zod";
+
 import { markdownPath, postSlug } from "@/lib/site";
-import { ListPostsInput, type ListPostsArgs } from "@/lib/site-agent-inputs";
+import {
+  ListPostsInput,
+  type ListPostsArgs,
+  type ReadPostArgs,
+  ReadPostInput,
+} from "@/lib/site-agent-inputs";
 
 export async function fetchMarkdown(
   path: string,
@@ -19,7 +26,23 @@ export async function fetchMarkdown(
   return response.text();
 }
 
-export function readPost(post: string | undefined, signal: AbortSignal) {
+/** Agents can send input that breaks the schema; the message names the field to correct. */
+function parseInput<T>(name: string, schema: ZodType<T>, input: T) {
+  const parsed = schema.safeParse(input);
+
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    throw new Error(
+      `Invalid ${name} input: ${issue?.path.join(".") || "arguments"} ${issue?.message}`,
+    );
+  }
+
+  return parsed.data;
+}
+
+export function readPost(input: ReadPostArgs, signal: AbortSignal) {
+  const { post } = parseInput("read_post", ReadPostInput, input);
+
   if (post === undefined) {
     const current = postSlug(location.pathname);
 
@@ -41,16 +64,7 @@ export function readPost(post: string | undefined, signal: AbortSignal) {
 }
 
 export function listPosts(input: ListPostsArgs, signal: AbortSignal) {
-  const parsed = ListPostsInput.safeParse(input);
-
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    throw new Error(
-      `Invalid list_posts input: ${issue?.path.join(".") || "arguments"} ${issue?.message}`,
-    );
-  }
-
-  const { query, topic, sort, limit } = parsed.data;
+  const { query, topic, sort, limit } = parseInput("list_posts", ListPostsInput, input);
   const search = query?.trim() ?? "";
   const params = new URLSearchParams();
 

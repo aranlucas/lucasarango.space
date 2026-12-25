@@ -168,7 +168,9 @@ export async function getResume() {
     skills: skills.map((skill) => ({ category: skill.name, items: skill.keywords })),
     education: education.map((school) => ({
       school: school.institution,
-      degree: [school.studyType, school.area, school.score].join(", "),
+      degree: [school.studyType, school.area, school.score]
+        .filter((part) => part !== "")
+        .join(", "),
       location: school.location,
       dates: formatMonth(school.endDate),
     })),
