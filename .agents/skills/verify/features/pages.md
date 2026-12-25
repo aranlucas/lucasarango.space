@@ -19,6 +19,7 @@ Preconditions: baseline.
 ```sh
 want 'projects' '["/projects/grocery-shopping-mcp","/projects/system-design-companion","/projects/lucas-plugins","/projects/roomform"]' "$(drive 'await page.goto(url); return [...new Set(await page.locator("main a[href^=\"/projects/\"]").evaluateAll(links => links.map(link => link.getAttribute("href"))))]')"
 want 'open a project' '/projects/roomform Roomform' "$(drive 'await page.locator("main a[href=\"/projects/roomform\"]").first().click(); await page.waitForURL("**/projects/roomform"); return new URL(page.url()).pathname + " " + await page.getByRole("heading", { level: 1 }).innerText()')"
+has 'project text' 'measure the room before buying anything' "$(drive 'return (await page.getByRole("article").innerText()).replace(/\s+/g, " ")')"
 RESUME=$(drive 'await page.goto(url + "/resume"); return (await page.getByRole("main").innerText()).replace(/\s+/g, " ")')
 has 'role from the API' 'Built reliable software.' "$RESUME"
 has 'degree' 'BS, Computer Science, Seattle' "$RESUME"

@@ -20,6 +20,7 @@ Preconditions: baseline.
 find_posts() { drive "await page.goto(url + '/blog'); await page.waitForLoadState('networkidle'); await page.getByLabel('Search writing').fill('$1'); const results = page.getByRole('region', { name: 'Search results' }); await results.waitFor(); return [await results.locator('a[href^=\"/blog/\"]').count(), (await results.innerText()).includes('No posts matched')]"; }
 want 'search' '[4,false]' "$(find_posts Kroger)"
 want 'no match' '[0,true]' "$(find_posts zzzxq)"
+want 'topic' '[2,true]' "$(drive 'await page.goto(url + "/blog"); await page.waitForLoadState("networkidle"); await page.getByRole("button", { name: "Travel", exact: true }).click(); const posts = page.getByRole("main").locator("a[href^=\"/blog/\"]"); return [await posts.count(), (await posts.allInnerTexts()).join().includes("A website for every adventure")]')"
 want 'unknown post' '404' "$(web -o /dev/null -w '%{http_code}' "$URL/blog/no-such-post")"
 ```
 
@@ -27,7 +28,8 @@ Read a post to the end. It must then be on the receipt, also after a reload.
 
 ```sh
 want 'empty receipt' 'true' "$(drive 'await page.goto(url + "/receipt"); await page.evaluate(() => localStorage.clear()); await page.reload(); await page.getByText("Nothing rung up yet").waitFor(); return true')"
-drive 'await page.goto(url + "/blog/a-website-for-every-adventure"); await page.waitForLoadState("networkidle"); for (let y = 0; y < 40; y++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(50); }' > /dev/null
+want 'opened, not read' '0' "$(drive 'await page.goto(url + "/blog/a-website-for-every-adventure"); await page.waitForLoadState("networkidle"); return page.getByText("On your receipt").count()')"
+drive 'for (let y = 0; y < 40; y++) { await page.mouse.wheel(0, 400); await page.waitForTimeout(50); }' > /dev/null
 RECEIPT=$(drive 'await page.goto(url + "/receipt"); await page.reload(); await page.waitForLoadState("networkidle"); return (await page.getByRole("main").innerText()).replace(/\s+/g, " ")'); echo "$RECEIPT"
 has 'post on the receipt' 'A website for every adventure' "${RECEIPT%%Still on the shelf*}"
 shot receipt true

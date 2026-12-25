@@ -7,7 +7,7 @@ description: Verify lucasarango.space by driving the production build with résu
 
 `pnpm ci:local` covers the suites, and its browser tests fake `/api/chat`. This also drives the real Ask agent, with a tool call, against a stand-in model. No secrets. Needs Node, pnpm, `jq` and Google Chrome.
 
-Run everything from the repository root in one zsh or bash shell.
+Run everything from the repository root in one zsh or bash shell. macOS's own bash (3.2) loses parts of a long paste: there, copy a block and run `eval "$(pbpaste)"`.
 
 ## Launch
 
@@ -75,7 +75,7 @@ shot() { drive "await page.screenshot({ path: '$RUN/browser/$1.png', fullPage: $
 FENCE='page.setDefaultTimeout(10000); await page.context().route(u => !u.hostname.endsWith(".localhost"), r => r.abort());'
 RULES='--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE *.localhost, EXCLUDE 127.0.0.1'
 checks() {
-  printf '{"browser":{"browserName":"chromium","launchOptions":{"channel":"chrome","args":["--enable-features=WebMCP,WebMCPTesting","%s"]}}}' "$RULES" > "$RUN/browser.json" &&
+  printf '{"browser":{"browserName":"chromium","isolated":false,"userDataDir":"%s","launchOptions":{"channel":"chrome","args":["--enable-features=WebMCP,WebMCPTesting","%s"]}}}' "$RUN/profile" "$RULES" > "$RUN/browser.json" &&
     proxy doctor > "$EVIDENCE/portless.txt" && echo "proxy is ours" &&
     [ "$(proxy list --json | jq -r '.routes[] | "\(.hostname) \(.pid)"')" = "$NAME.localhost $APP" ] && echo "route is ours" &&
     [ "$(lsof -nP -a -p "$(kids "$APP" | paste -sd, -)" -iTCP -sTCP:LISTEN -Fn | grep '^n' | sed 's/:.*//' | sort -u)" = n127.0.0.1 ] && echo "server is loopback only" &&
@@ -109,6 +109,7 @@ strays() {
 }
 cleanup() {
   [ -n "$RUN" ] && [ -f "$RUN/procs" ] || { echo "STOP: no run to clean up; paste the RUN= line first"; return 1; }
+  ps -o pid= -p $$ > /dev/null && lsof -a -p $$ -d cwd -Fp > /dev/null 2>&1 || { echo "STOP: ps or lsof does not work here; nothing was stopped or removed"; return 1; }
   strays; alive | xargs kill 2> /dev/null
   for i in $(seq 20); do [ -z "$(alive)" ] && break; sleep 0.5; done
   strays; alive | xargs kill -9 2> /dev/null; sleep 0.5
