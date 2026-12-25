@@ -137,9 +137,11 @@ test("read_post reads the post open in the tab, and rejects a missing one", asyn
 test("get_resume returns the résumé as Markdown", async ({ page }) => {
   await open(page, "/");
 
-  expect(await text(page, "get_resume")).toMatch(
-    /^---\ntitle: ".+ résumé"\n[\s\S]*\n## Experience\n/u,
-  );
+  const resume = await text(page, "get_resume");
+
+  expect(resume).toMatch(/^---\ntitle: ".+ résumé"\n[\s\S]*\n## Experience\n/u);
+  // The fixture's degree has an empty score, which must not leave ", ,".
+  expect(resume).toContain("\nBS, Computer Science, Seattle ·");
 });
 
 test("list_posts searches body text, returns excerpts, and handles no matches", async ({

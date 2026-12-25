@@ -98,6 +98,11 @@ test("read_post reads a named post, or the post open in this tab", async () => {
 test("read_post reports missing posts as errors the agent can act on", async () => {
   await mount();
 
+  // An agent can ignore the schema; it must learn which field to correct.
+  // @ts-expect-error -- deliberately malformed agent input
+  expect(await call("read_post", { post: 42 })).toEqual(
+    error("Invalid read_post input: post Invalid input: expected string, received number"),
+  );
   expect(await call("read_post", { post: "nope" })).toEqual(
     error('No post at "nope". Call list_posts for valid posts.'),
   );
