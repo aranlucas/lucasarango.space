@@ -10,11 +10,11 @@ draft: false
 
 System design interviews are hard to practice alone. You can read about consistent hashing and fan-out on write all day, but the interview itself happens at a whiteboard: you draw, someone pokes at the drawing, and you defend it or change it. A chat window can't stand in for that, because the diagram you're arguing about lives somewhere the model can't see.
 
-I wanted to practice on a diagram the agent could see and respond to while I worked, so I built [System Design Companion](https://system-design-companion.aranlucas.workers.dev/) ([source](https://github.com/aranlucas/system-design-companion)), a shared whiteboard where my AI agent draws alongside me.
+I wanted to practice on a diagram the agent could see and respond to while I worked, so I built [System Design Companion](https://design.lucasarango.space/) ([source](https://github.com/aranlucas/system-design-companion)), a shared whiteboard where my AI agent draws alongside me.
 
 ## What it is
 
-It's a multiplayer [Excalidraw](https://excalidraw.com/) canvas with an MCP server attached. I open a diagram in the browser, tell Claude Code (or Codex) to join with the share link, and from then on we're both working on the same board. An interviewer can join from the same link, and everyone sees each other's cursors and selections. GitHub sign-in creates diagrams and manages the private library; collaborators can draw through the shared link. Agent connections authenticate through OAuth and still need the board link.
+It's a shared [Excalidraw](https://excalidraw.com/) canvas with an MCP server attached. I open a diagram in the browser, tell Claude Code or Codex to join with the diagram URL, and watch the edits on the same board. When I wrote this, an interviewer could also join by link. Today the browser and agent both need to sign in as the board's owner.
 
 The agent reads the diagram as components and connections instead of pixels, so it knows that one box is a cache and that an arrow runs from the API service to the queue. It edits at that level too, with operations like adding a component, connecting two of them or grouping several into a frame. Its changes show up in violet, so I can always tell who drew what.
 
@@ -54,14 +54,14 @@ That adds a different practice mode: I can ask for feedback as I work, while kee
 
 ![The System Design Companion entry screen, with sign-in and the option to join a shared canvas.](/case-studies/system-design-entry.webp)
 
-_The hosted app's entry screen: sign in to create a diagram, or open an existing share link._
+_The original entry screen, when share links still granted access._
 
-The [hosted version](https://system-design-companion.aranlucas.workers.dev/) uses capability links: anyone holding a board link can see and edit it. Sign in with GitHub to create a board, then share its link with the people joining the session. To run your own instance, follow the [setup guide](https://github.com/aranlucas/system-design-companion/blob/48f99a5f3b278858e705bdd1b73b01e860a8b4bd/docs/setup.md), including the Cloudflare resources and GitHub OAuth app. Connect Claude Code to its MCP endpoint with:
+The [hosted version](https://design.lucasarango.space/) requires an account. Sign in, create a diagram, and use the same account to authorize your MCP client. Here’s the command for Claude Code.
 
 ```sh
-claude mcp add --transport http system-design https://<your-worker>.workers.dev/mcp
+claude mcp add --transport http system-design https://design.lucasarango.space/mcp
 ```
 
-After that, open a diagram, tell your agent to join, and start drawing.
+Open your diagram and ask the agent to join using its URL. For your own deployment, follow the [current setup instructions](https://github.com/aranlucas/system-design-companion#configuration) and substitute your own host.
 
-_Updated October 30, 2026. Implementation links reference the reviewed source revisions._
+_Connection instructions updated December 26, 2026. Implementation links reference the reviewed source revisions._

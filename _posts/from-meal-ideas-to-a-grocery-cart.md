@@ -24,7 +24,7 @@ Saving a recipe is supposed to keep my work. If a failed save loses my correctio
 
 The cookbook also has a useful shortcut: a page containing a complete schema.org recipe can be parsed without AI. Keyword search is written when the recipe is saved, independently of optional embeddings. Collecting a recipe and finding it again can keep working without adding a generation or embedding dependency to every step.
 
-Picking products needs a similar checkpoint. [ai-shopping-mcp](https://github.com/aranlucas/ai-shopping-mcp) returns up to five eligible Kroger candidates per requested ingredient. The calling assistant chooses an exact UPC using the conversation's requirements. Searching makes no list or cart changes.
+Picking products needs a similar checkpoint. [ai-shopping-mcp](https://github.com/aranlucas/grocery-shopping-mcp) returns up to five eligible Kroger candidates per requested ingredient. The calling assistant chooses an exact UPC using the conversation's requirements. Searching makes no list or cart changes.
 
 Take a request for cream. Whipping cream, sour cream, and cream cheese are all plausible search results, but the recipe decides which one belongs in the meal. A catalog match gives the agent evidence; it still needs to resolve the ingredient. I cover the selector experiments and cart recovery in [the grocery server post](/blog/the-first-ask-doordash-prototype-was-an-mcp-server).
 

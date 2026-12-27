@@ -33,7 +33,7 @@ Try that with someone applying for their first full-time job while they're still
 
 Try asking this site's assistant, “What did Lucas work on at Amazon in 2014?” To answer that, it needs the dates I cut for space.
 
-My phone number and email address go on the PDF I send with an application. The build removes those fields from the public [JSON](https://resume-api.aranlucas.workers.dev/resume.json) and [Markdown](https://resume-api.aranlucas.workers.dev/resume.md). It also scans both finished files for contact details. Deleting a phone field wouldn't catch a number I accidentally pasted into a bullet.
+My phone number and email address go on the PDF I send with an application. The build removes those fields from the public [JSON](https://resume-api.lucasarango.space/resume.json) and [Markdown](https://resume-api.lucasarango.space/resume.md). It also scans both finished files for contact details. Deleting a phone field wouldn't catch a number I accidentally pasted into a bullet.
 
 The résumé is short enough to put the whole public Markdown file in [the assistant's instructions](https://github.com/aranlucas/lucasarango.space/blob/5e6a9f9f56b3179bed545c3bd2d60cbf87164c45/src/lib/ai/prompts.ts#L8-L24). That gives it both Amazon dates up front. If you want to know how my grocery software decides whether “cream” means whipping cream or sour cream, it can look up [the post where I walked through that example](/blog/from-meal-ideas-to-a-grocery-cart).
 
