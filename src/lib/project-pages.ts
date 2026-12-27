@@ -31,7 +31,7 @@ Searching never changes anything. The assistant finds a few options for each ing
     now: `The server covers stores, products, weekly deals, my pantry, shopping lists, and the cart. Saved meal plans are newer than the posts below.
 
 To connect a client, you sign in and link a Kroger account. The [README](https://github.com/aranlucas/grocery-shopping-mcp#connect-a-client) has the endpoint. Prices are estimates, so confirm them in Kroger before checkout.`,
-    checked: "2026-12-23",
+    checked: "2026-12-26",
     posts: [
       "the-first-ask-doordash-prototype-was-an-mcp-server",
       "from-meal-ideas-to-a-grocery-cart",
@@ -44,8 +44,8 @@ To connect a client, you sign in and link a Kroger account. The [README](https:/
 It can add to the diagram, rearrange it, point at parts of it, and review it. For solo practice, there’s also an interviewer in the sidebar that watches the drawing change and asks questions.`,
     now: `The hosted app needs an account I’ve set up. Share links used to let anyone draw on a board. They don’t grant access anymore: you and your agent both sign in as the board’s owner. The posts below were written before that change.
 
-The sidebar interviewer uses your own ChatGPT account. To run your own copy, follow the [README](https://github.com/aranlucas/system-design-companion#readme).`,
-    checked: "2026-12-23",
+The voice interviewer uses GPT-Live. Starting a session shares your microphone audio and a summary of the canvas with the interviewer. To run your own copy, follow the [README](https://github.com/aranlucas/system-design-companion#readme).`,
+    checked: "2026-12-26",
     posts: [
       "practicing-system-design-with-an-ai-on-the-whiteboard",
       "building-my-own-interview-practice-environment",
@@ -58,7 +58,7 @@ I edit one portable set of files, and a script generates the Claude Code and Cur
     now: `There are five plugins: groceries, workset, Shipshape, travel, and System Design Companion. The [README](https://github.com/aranlucas/lucas-plugins#install) has the install steps. The services run elsewhere and ask you to sign in, and Shipshape and travel only work for my account.
 
 The post below says nothing checks a plugin’s instructions against its server’s real tools. Now a plugin can list the tools its instructions may name, and the checks fail when they name any other.`,
-    checked: "2026-12-23",
+    checked: "2026-12-26",
     posts: ["one-plugin-repo-for-all-my-mcp-servers"],
   },
   roomform: {
@@ -70,7 +70,7 @@ _A local session with example dimensions and a sample photo; no design was gener
 
 A 3D guide can come from matching details across overlapping photos, or from a model’s estimate of the layout. The first leaves gaps and has no real-world scale, and the second is a guess, so measure the room before buying anything.`,
     now: `The hosted copy only lets in accounts on my list, so the source is the way to look around. The [README](https://github.com/aranlucas/interior-design#development) covers starting a local studio without secrets or a login. Generating images needs your own AI access.`,
-    checked: "2026-12-23",
+    checked: "2026-12-26",
     posts: ["building-roomform-from-photos-to-a-design"],
   },
 } satisfies Record<string, ProjectPage>;

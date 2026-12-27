@@ -1,5 +1,5 @@
 // The resume is a JSON Resume (https://jsonresume.org/schema) published from
-// github.com/aranlucas/resume. It is fetched at build time and cached for 30
+// github.com/sidequest-labs/resume. It is fetched at build time and cached for 30
 // days; the resume repo's deploy calls /api/revalidate to refresh it sooner.
 
 import { cacheLife, cacheTag } from "next/cache";
@@ -11,7 +11,7 @@ export const LOOKING_FOR =
   "I’m interested in senior and staff engineering roles where I can help shape a product, build it, and make it dependable.";
 
 export const RESUME_API = (
-  process.env.RESUME_API_URL ?? "https://resume-api.aranlucas.workers.dev"
+  process.env.RESUME_API_URL ?? "https://resume-api.lucasarango.space"
 ).replace(/\/$/u, "");
 
 const RESUME_URL = `${RESUME_API}/resume.json`;

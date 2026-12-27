@@ -2,7 +2,9 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/aranlucas/lucasarango.space/ci.yml?branch=main&label=CI)](https://github.com/aranlucas/lucasarango.space/actions/workflows/ci.yml)
 
-[lucasarango.space](https://lucasarango.space) is Lucas Arango’s portfolio, résumé, and blog. The Ask popup answers questions about his work; browser agents can read the same public content through WebMCP and Markdown routes.
+[Lucas Arango’s portfolio](https://lucasarango.space/) brings together project notes, a résumé and a technical blog. Visitors can ask about the same public material through the Ask panel. Browser agents can use WebMCP and the Markdown routes.
+
+![Seattle and Mount Rainier above a ferry crossing Elliott Bay, printed in black pixels.](docs/images/seattle.jpg)
 
 ## Local development
 
@@ -23,11 +25,11 @@ With Python 3 and Google Chrome Stable installed, `pnpm ci:local` runs the full 
 `pnpm dev` runs through `varlock`, which reads [`.env.schema`](.env.schema) and fills the values from the `/lucasarango-space` folder of our Infisical (`dev`). Without an Infisical login, set `NO_INFISICAL=true` and use `.env.local`. To enable Ask, set these. Keep credentials server-side.
 
 ```dotenv
-ZEROROUTER_BASE_URL=https://zerorouter.fly.dev/v1
+ZEROROUTER_BASE_URL=https://router.lucasarango.space/v1
 ZEROROUTER_API_KEY=...
 ```
 
-Professional facts live in the separate `aranlucas/resume` repository and are fetched from `https://resume-api.aranlucas.workers.dev`, including during builds. Set `RESUME_API_URL` to use another service.
+Professional facts live in the separate `sidequest-labs/resume` repository and are fetched from `https://resume-api.lucasarango.space`, including during builds. Set `RESUME_API_URL` to use another service.
 
 The WebMCP [origin-trial token](https://developer.chrome.com/origintrials/#/registration/442038858738040833) expires **March 29, 2027**. Renew it, update [`next.config.ts`](next.config.ts), then redeploy. For manual local testing, enable `chrome://flags/#enable-webmcp-testing`.
 

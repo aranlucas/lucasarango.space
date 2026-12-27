@@ -19,7 +19,7 @@ The two months since have been less dramatic. Two of the games were rebuilt on R
 
 ## Every level ships with a witness
 
-In [Elsewhere, by Post](https://elsewhere-by-post.aranlucas.workers.dev) you turn and swap postcards so their roads meet, then send a courier who has to collect every stamp. Echo doors link two distant cards, but only when the cards face the same way, and each pair can be crossed once.
+In [Elsewhere, by Post](https://post.lucasarango.space) you turn and swap postcards so their roads meet, then send a courier who has to collect every stamp. Echo doors link two distant cards, but only when the cards face the same way, and each pair can be crossed once.
 
 That last rule is why a simple check isn't enough. Whether the destination is reachable depends on which stamps the courier holds and which doors are already used. The [solver](https://github.com/aranlucas/elsewhere-by-post/blob/5ceba440bf1f98b3c5f876b2660f90def0619b9d/src/engine.ts) searches over all three, with a comment explaining that graph reachability alone cannot prove one legal journey exists.
 

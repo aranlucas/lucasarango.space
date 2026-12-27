@@ -33,7 +33,7 @@ In Cursor, you import the repo as a marketplace from the plugin settings and tur
 
 ## The instructions can drift even when the manifests pass
 
-The grocery plugin gives me a concrete example. Its [skill](https://github.com/aranlucas/lucas-plugins/blob/ad878d3de66db166afa644aebff94c231fe398cd/plugins/groceries/skills/shopping-assistant/SKILL.md) still describes `shop_for_items` as a search-and-list operation returning a `listId`. The [current server contract](https://github.com/aranlucas/ai-shopping-mcp#kroger-product-search) returns product candidates and leaves selection and list creation to the caller. The skill also names tools that have since been consolidated.
+The grocery plugin gives me a concrete example. Its [skill](https://github.com/aranlucas/lucas-plugins/blob/ad878d3de66db166afa644aebff94c231fe398cd/plugins/groceries/skills/shopping-assistant/SKILL.md) still describes `shop_for_items` as a search-and-list operation returning a `listId`. The [current server contract](https://github.com/aranlucas/grocery-shopping-mcp#kroger-product-search) returns product candidates and leaves selection and list creation to the caller. The skill also names tools that have since been consolidated.
 
 The marketplace's schema and generated-file checks cannot establish that the prose matches a remote server. The next useful check is a contract review: which tools exist, what each returns, and what the agent should do after an unresolved result. That is one more reason to keep the skill near the connection definition: I have a definite place to update the workflow when the server changes.
 

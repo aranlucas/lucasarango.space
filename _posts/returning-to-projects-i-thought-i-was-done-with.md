@@ -39,13 +39,13 @@ A recent [Spring Todo API change](https://github.com/aranlucas/spring-todo-api/c
 
 Solution syncing now has a more direct place in the LeetCode monorepo. Website and extension code share path validation and upload behavior; repeated identical code produces no new commit, and a conflict stops the write. Those are observable maintenance behaviors, beyond updating the runtime that executes a workflow.
 
-[Reminder](https://github.com/aranlucas/reminder) has a more specific repair now: Composer-managed PHPMailer replaces the old bundled entrypoint, SMTP settings come from the environment, and the delivery contract distinguishes complete acceptance, partial acceptance, and total failure. Its offline tests use fake delivery outcomes. That can establish the application's handling of a failed send without establishing that a legacy carrier gateway still delivers to a phone.
+[Reminder, now Email to SMS](https://github.com/aranlucas/email-to-sms-form) has a more specific repair now: Composer-managed PHPMailer replaces the old bundled entrypoint, SMTP settings come from the environment, and the delivery contract distinguishes complete acceptance, partial acceptance, and total failure. Its offline tests use fake delivery outcomes. That can establish the application's handling of a failed send without establishing that a legacy carrier gateway still delivers to a phone.
 
 The private Raspberry Pi `software-eng` project still needs its database and physical setup checked. A local server command and cleaner configuration are useful maintenance, but they do not establish a working sensor deployment.
 
 ## Reconstruct the experiment and audit its data
 
-The private `machine-learning` repository has moved beyond workflow maintenance. It reconstructs my 2014 shelf-change experiment as a Python CLI, an OpenCV detector, reproducible benchmarks, and a [static comparison gallery](https://scene-change-gallery.aranlucas.workers.dev/).
+The private `machine-learning` repository has moved beyond workflow maintenance. It reconstructs my 2014 shelf-change experiment as a Python CLI, an OpenCV detector, reproducible benchmarks, and a [static comparison gallery](https://gallery.lucasarango.space/).
 
 The method chooses its comparison path from image correspondences. A stationary-camera pair uses exposure correction and color differences; a moving-camera pair needs local normalization and forward/backward dense correspondence. That distinction matters because glare, parallax, and a small missing object can all produce different-looking changes in the pixels.
 

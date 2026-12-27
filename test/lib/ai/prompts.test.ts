@@ -15,7 +15,7 @@ it("gives Ask each project's page, with only links the transcript will render", 
     expect.arrayContaining([
       "https://lucasarango.space/projects/system-design-companion",
       "https://github.com/aranlucas/system-design-companion",
-      "https://system-design-companion.aranlucas.workers.dev/",
+      "https://design.lucasarango.space/",
       "https://lucasarango.space/blog/practicing-system-design-with-an-ai-on-the-whiteboard",
     ]),
   );

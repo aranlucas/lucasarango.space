@@ -30,7 +30,7 @@ export const PROJECTS: readonly Project[] = [
       "A whiteboard for thinking through system designs with an AI drawing alongside me. We share the same canvas, and version history makes it easy to try an idea and undo it.",
     status: "Hosted app · Sign-in required",
     source: "https://github.com/aranlucas/system-design-companion",
-    demo: "https://system-design-companion.aranlucas.workers.dev/",
+    demo: "https://design.lucasarango.space/",
   },
   {
     slug: "lucas-plugins",
