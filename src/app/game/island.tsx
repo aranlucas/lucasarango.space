@@ -1,5 +1,5 @@
 import { Canvas, type ThreeEvent, useLoader, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { Suspense, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { type Camera, OrthographicCamera } from "three";
 
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -153,26 +153,24 @@ function Landscape({ hunt, onReady, still }: LandscapeProps) {
   );
 }
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+
+  return () => {
+    query.removeEventListener("change", onChange);
+  };
+}
+
 export default function Island({ hunt }: Props) {
   const [ready, setReady] = useState(false);
 
-  const [still, setStill] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const still = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
   );
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const update = () => {
-      setStill(mq.matches);
-    };
-
-    mq.addEventListener("change", update);
-
-    return () => {
-      mq.removeEventListener("change", update);
-    };
-  }, []);
 
   return (
     <SceneSurface ready={ready} hunt={hunt}>

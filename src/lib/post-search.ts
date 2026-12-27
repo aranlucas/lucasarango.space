@@ -24,6 +24,17 @@ function words(text: string) {
   return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).map((word) => normalize(word));
 }
 
+/** Index of the first whole word in `text` that matches a search term as `searchPosts` does, or -1. */
+export function indexOfTerm(text: string, terms: string[]) {
+  for (const match of text.toLowerCase().matchAll(/[\p{L}\p{N}]+/gu)) {
+    if (terms.includes(normalize(match[0]))) {
+      return match.index;
+    }
+  }
+
+  return -1;
+}
+
 function searchTerms(query: string) {
   return [...new Set(words(query).filter((word) => !STOP_WORDS.has(word)))];
 }
@@ -62,17 +73,21 @@ function scorePost(post: Post): Record<string, number> {
   return Object.fromEntries(scores);
 }
 
-/** Build on the server so the archive never ships full Markdown bodies to the browser. */
-export function indexPosts(posts: Post[]): IndexedPost[] {
-  return posts.map((post) => ({
+/** The fields a list prints, without the body or draft flag, so Markdown never reaches the browser. */
+export function summarizePost(post: Post): PostSummary {
+  return {
     slug: post.slug,
     title: post.title,
     date: post.date,
     summary: post.summary,
     topics: post.topics,
     readingMinutes: post.readingMinutes,
-    scores: postScores(post),
-  }));
+  };
+}
+
+/** Build on the server so the archive never ships full Markdown bodies to the browser. */
+export function indexPosts(posts: Post[]): IndexedPost[] {
+  return posts.map((post) => ({ ...summarizePost(post), scores: postScores(post) }));
 }
 
 /** Rank subject matches above incidental mentions; query wording need not match verbatim. */

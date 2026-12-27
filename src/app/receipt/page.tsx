@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/page-transition";
 import { ReadingReceipt } from "@/components/receipt/reading-receipt";
 import { getAllPosts } from "@/lib/api";
+import { summarizePost } from "@/lib/post-search";
 
 // Each visitor's receipt is their own, so there is nothing here to index.
 export const metadata: Metadata = {
@@ -14,14 +15,7 @@ export const metadata: Metadata = {
 
 export default function ReceiptPage() {
   // Only what a line prints goes to the browser, never the post bodies.
-  const posts = getAllPosts().map(({ slug, title, date, summary, topics, readingMinutes }) => ({
-    slug,
-    title,
-    date,
-    summary,
-    topics,
-    readingMinutes,
-  }));
+  const posts = getAllPosts().map((post) => summarizePost(post));
 
   return (
     <PageTransition>

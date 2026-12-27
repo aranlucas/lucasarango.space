@@ -18,7 +18,7 @@ type ActiveChatContextValue = {
   input: string;
   setInput: (input: string) => void;
   /** Sends a question unless it's empty or the chat is busy or full; false when it didn't. */
-  send: (text: string) => boolean;
+  send: (text: string, options?: { clearInput?: boolean }) => boolean;
 };
 
 export const ActiveChatContext = createContext<ActiveChatContextValue | null>(null);

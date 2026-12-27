@@ -1,6 +1,5 @@
 import {
   parseJsonEventStream,
-  simulateReadableStream,
   type TimeoutConfiguration,
   type UIMessageChunk,
   uiMessageChunkSchema,
@@ -12,32 +11,11 @@ import { chatTools, createAskAgent } from "@/lib/ai/agent";
 
 import { createChatHandler } from "@/app/(chat)/api/chat/handler";
 
+import { answering, question, request, type StreamResult } from "../../../../fixtures/chat-route";
+
 type DoStream = MockLanguageModelV4["doStream"];
 
-type StreamResult = Awaited<ReturnType<DoStream>>;
-
 type StreamPart = StreamResult["stream"] extends ReadableStream<infer Part> ? Part : never;
-
-/** A model that answers with these text deltas, the way a provider streams them. */
-function answering(texts: string[]): StreamResult {
-  return {
-    stream: simulateReadableStream({
-      chunks: [
-        { type: "text-start", id: "answer" },
-        ...texts.map((delta) => ({ type: "text-delta" as const, id: "answer", delta })),
-        { type: "text-end", id: "answer" },
-        {
-          type: "finish",
-          finishReason: { unified: "stop", raw: undefined },
-          usage: {
-            inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined },
-            outputTokens: { total: 1, text: 1, reasoning: undefined },
-          },
-        },
-      ],
-    }),
-  };
-}
 
 /** Calls `fail` with the abort reason once the provider call is aborted, as fetch does. */
 function onAbort(signal: AbortSignal | undefined, fail: (reason: Error) => void) {
@@ -93,21 +71,6 @@ function serve(doStream: DoStream, timeout?: TimeoutConfiguration<typeof chatToo
       timeout,
     }),
   );
-}
-
-const question = (text: string) => ({
-  id: "question",
-  role: "user",
-  parts: [{ type: "text", text }],
-});
-
-function request(messages: unknown[], signal?: AbortSignal) {
-  return new Request("http://localhost/api/chat", {
-    method: "POST",
-    body: JSON.stringify({ messages }),
-    headers: { "Content-Type": "application/json" },
-    signal,
-  });
 }
 
 /** The chunks the reader's browser receives. */

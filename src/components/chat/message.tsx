@@ -31,23 +31,12 @@ type MessagePart = ChatMessage["parts"][number];
 
 /** Whether a part has anything to show yet. Reasoning only ever shows in the status row. */
 function hasContent(part: MessagePart): boolean {
-  switch (part.type) {
-    case "text":
-      return part.text.trim() !== "";
-    case "tool-listPosts":
-    case "tool-readPost":
-      return finishedToolLabel(part) !== null;
-    // Parts this agent doesn't produce, or that the popup doesn't show.
-    case "reasoning":
-    case "custom":
-    case "dynamic-tool":
-    case "file":
-    case "reasoning-file":
-    case "source-document":
-    case "source-url":
-    case "steering-message":
-    case "step-start":
-      break;
+  if (part.type === "text") {
+    return part.text.trim() !== "";
+  }
+
+  if (part.type === "tool-listPosts" || part.type === "tool-readPost") {
+    return finishedToolLabel(part) !== null;
   }
 
   return false;

@@ -9,8 +9,6 @@ type PostNavLinkProps = { post: Post; direction: "older" | "newer" };
 type PostNavProps = { post: Post; posts: Post[] };
 
 export function PostNavLink({ post, direction }: PostNavLinkProps) {
-  const Arrow = direction === "newer" ? ArrowRight : ArrowLeft;
-
   return (
     <Link
       href={`/blog/${post.slug}`}
@@ -20,9 +18,9 @@ export function PostNavLink({ post, direction }: PostNavLinkProps) {
       }
     >
       <span className="post-nav-direction">
-        {direction === "older" && <Arrow aria-hidden="true" size={14} />}
+        {direction === "older" && <ArrowLeft aria-hidden="true" size={14} />}
         {direction === "newer" ? "Newer" : "Older"}
-        {direction === "newer" && <Arrow aria-hidden="true" size={14} />}
+        {direction === "newer" && <ArrowRight aria-hidden="true" size={14} />}
       </span>
       <PostTitleTransition slug={post.slug}>
         <span className="post-nav-title">{post.title}</span>
@@ -35,16 +33,12 @@ export function PostNavLink({ post, direction }: PostNavLinkProps) {
 export function PostNav({ post, posts }: PostNavProps) {
   const index = posts.findIndex((p) => p.slug === post.slug);
 
-  if (index === -1) {
+  if (index === -1 || posts.length < 2) {
     return null;
   }
 
   const newer: Post | undefined = posts[index - 1];
   const older: Post | undefined = posts[index + 1];
-
-  if (newer === undefined && older === undefined) {
-    return null;
-  }
 
   return (
     <>

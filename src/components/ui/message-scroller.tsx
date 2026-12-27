@@ -7,11 +7,7 @@ import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { ArrowDownIcon } from "lucide-react";
 
-function MessageScrollerProvider(
-  props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,
-) {
-  return <MessageScrollerPrimitive.Provider {...props} />;
-}
+const MessageScrollerProvider = MessageScrollerPrimitive.Provider;
 
 function MessageScroller({
   className,
@@ -78,8 +74,8 @@ function MessageScrollerButton({
   className,
   children,
   render,
-  variant = "secondary",
-  size = "icon-sm",
+  variant = "outline",
+  size = "icon",
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {

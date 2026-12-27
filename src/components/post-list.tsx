@@ -1,4 +1,3 @@
-import { cn } from "cn";
 import Link from "next/link";
 
 import { PostTitleTransition } from "@/components/page-transition";
@@ -10,13 +9,12 @@ type PostListProps = {
   summaries?: boolean;
   /** Off where another link on the page already morphs the same title. */
   morph?: boolean;
-  className?: string;
 };
 
 /** Posts as receipt lines: date, title, a dotted leader, and the read time as the quantity. */
-export function PostList({ posts, summaries = false, morph = true, className }: PostListProps) {
+export function PostList({ posts, summaries = false, morph = true }: PostListProps) {
   return (
-    <ul className={cn("line-items", className)}>
+    <ul className="line-items">
       {posts.map((post) => (
         <li key={post.slug}>
           <Link href={`/blog/${post.slug}`} className="line-item line-link">

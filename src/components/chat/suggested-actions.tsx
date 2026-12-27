@@ -15,7 +15,7 @@ export function SuggestedActions() {
           <Button
             variant="ghost"
             onClick={() => {
-              send(question);
+              send(question, { clearInput: false });
             }}
             className="-mx-2 h-auto min-h-11 w-full justify-start px-2 py-3 text-start text-sm/snug font-semibold text-pretty whitespace-normal hover:bg-transparent hover:text-primary"
           >

@@ -23,11 +23,6 @@ export function answerActivity(messages: ChatMessage[]): string | null {
 
   for (let index = answer.parts.length - 1; index >= 0; index -= 1) {
     const part = answer.parts[index];
-
-    if (part === undefined) {
-      continue;
-    }
-
     const activity = partActivity(part, messages);
 
     if (activity !== undefined) {

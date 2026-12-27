@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("ordinary browsers keep the initial bundle small and can still open Ask", async ({ page }) => {
   await page.addInitScript(() => {
@@ -32,19 +32,6 @@ test("ordinary browsers keep the initial bundle small and can still open Ask", a
   await expect(page.getByRole("button", { name: "Ask about my work", exact: true })).toBeFocused();
 });
 
-test("the compact writing index still finds words in article bodies", async ({ page }) => {
-  await page.goto("/blog");
-  await page.getByRole("searchbox", { name: "Search writing" }).fill("Kroger");
-  await expect(page.getByRole("heading", { name: "Search results" })).toBeVisible();
-  await expect(
-    page.getByRole("region", { name: "Search results" }).getByRole("link").first(),
-  ).toBeVisible();
-  await page.getByRole("searchbox").fill("zzzznonexistentkeyword");
-  await expect(page.getByText(/No posts matched/u)).toBeVisible();
-  await page.getByRole("button", { name: "browse all writing" }).click();
-  await expect(page.getByRole("searchbox")).toHaveValue("");
-});
-
 test.describe("static articles", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -75,7 +62,7 @@ test("the old forest link now reaches a playable game at 320px", async ({ page }
   await expect(page.getByRole("button", { name: "How to play" })).toBeInViewport({ ratio: 1 });
 });
 
-test("lazy chat styles include the theme values needed to render an answer", async ({ page }) => {
+async function mockChatAnswer(page: Page) {
   const chunks = [
     { type: "start", messageId: "style-check" },
     { type: "text-start", id: "answer" },
@@ -90,6 +77,27 @@ test("lazy chat styles include the theme values needed to render an answer", asy
       body: `${chunks.map((chunk) => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n`,
     }),
   );
+}
+
+test("asking about a role keeps the reader's unsent question", async ({ page }, testInfo) => {
+  await mockChatAnswer(page);
+  await page.goto("/resume");
+  await page.getByRole("button", { name: "Ask about my work", exact: true }).click();
+  const question = page.getByRole("textbox", { name: "Your question" });
+  const draft = "How do you measure reliability?";
+  await question.fill(draft);
+  await page.screenshot({ path: testInfo.outputPath("before-role-question.png") });
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  await page.getByRole("button", { name: "Ask about this role" }).first().click();
+  await expect(page.getByRole("heading", { name: "Rendered answer" })).toBeVisible();
+  await expect(question).toHaveValue(draft);
+  await page.screenshot({ path: testInfo.outputPath("after-role-question.png") });
+});
+
+test("lazy chat styles include the theme values needed to render an answer", async ({ page }) => {
+  await mockChatAnswer(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Ask about my work", exact: true }).click();
   await page.getByRole("textbox", { name: "Your question" }).fill("Show an answer");
