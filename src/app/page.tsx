@@ -6,7 +6,6 @@ import { PageTransition } from "@/components/page-transition";
 import { PostList } from "@/components/post-list";
 import { ProjectsSection } from "@/components/project-list";
 import { SectionHeading } from "@/components/section-heading";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { getAllPosts } from "@/lib/api";
 import { markdownAlternate } from "@/lib/site";
 
@@ -29,26 +28,15 @@ export default function Home() {
         <SectionHeading
           id="writing"
           aside={
-            posts.length > 0 && (
-              <Link href="/blog" className="tally text-link">
-                All writing
-                <ArrowRight aria-hidden="true" className="inline" size={13} />
-              </Link>
-            )
+            <Link href="/blog" className="tally text-link">
+              All writing
+              <ArrowRight aria-hidden="true" className="inline" size={13} />
+            </Link>
           }
         >
           Recent writing
         </SectionHeading>
-        {posts.length > 0 ? (
-          <PostList posts={posts} />
-        ) : (
-          <Empty className="border border-dashed">
-            <EmptyHeader>
-              <EmptyTitle>No posts yet</EmptyTitle>
-              <EmptyDescription>The first one is on its way.</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        )}
+        <PostList posts={posts} />
       </section>
     </PageTransition>
   );

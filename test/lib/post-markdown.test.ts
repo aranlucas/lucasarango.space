@@ -62,6 +62,25 @@ describe("post search", () => {
     expect(excerpt?.length).toBeLessThanOrEqual(242);
   });
 
+  it("centres the excerpt on the matching word, including its inflected form and whole words only", () => {
+    const filler = "padding ".repeat(60);
+
+    const plural = blogIndexMarkdown(
+      [{ ...post, content: `${filler}my groceries list ${filler}` }],
+      "grocery",
+    );
+
+    expect(plural.split("Excerpt: ")[1]).toContain("groceries");
+
+    // "AI" must not match inside "maintain", which comes first in the body.
+    const short = blogIndexMarkdown(
+      [{ ...post, content: `maintain ${filler}${filler}AI agents ${filler}` }],
+      "AI",
+    );
+
+    expect(short.split("Excerpt: ")[1]).toContain("AI agents");
+  });
+
   it("lists one topic's posts, counts only those, and names the topics an agent can ask for", () => {
     const index = blogIndexMarkdown(
       [

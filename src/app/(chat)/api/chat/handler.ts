@@ -113,7 +113,7 @@ function streamAnswer(req: Request, messages: ChatMessage[], agent: AskAgent) {
   });
 }
 
-/** Tests pass an Ask agent on a mock model. A missing provider key surfaces as a stream error. */
+/** Tests pass an Ask agent on a mock model. */
 export function createChatHandler(agent: AskAgent) {
   return async function POST(req: Request) {
     const request = postRequestBodySchema.safeParse(await req.json().catch(() => null));

@@ -21,6 +21,9 @@ const ToolResult = z.object({
 
 type ToolArgs = ListPostsArgs & ReadPostArgs;
 
+/** A query of the wrong type, which the typed arguments cannot express. */
+type MalformedArgs = { query: number };
+
 const TOOLS = ["get_resume", "list_posts", "list_projects", "read_post"];
 
 /** Opens `path` and waits for the site's tools to register. */
@@ -54,7 +57,7 @@ async function open(page: Page, path: string) {
   }, TOOLS.length);
 }
 
-async function call(page: Page, name: string, args: ToolArgs = {}) {
+async function call(page: Page, name: string, args: ToolArgs | MalformedArgs = {}) {
   const raw = await page.evaluate(
     async ({ tool: toolName, input }) => {
       const context: ChromeModelContext | undefined = document.modelContext;
@@ -176,20 +179,7 @@ test("list_posts ranks a project question and honors result limits", async ({ pa
 test("list_posts rejects malformed agent input with a field-specific error", async ({ page }) => {
   await open(page, "/");
 
-  const raw = await page.evaluate(async () => {
-    const context: ChromeModelContext | undefined = document.modelContext;
-    const tool = (await context?.getTools())?.find((candidate) => candidate.name === "list_posts");
-
-    if (context === undefined || tool === undefined) {
-      throw new Error("list_posts is missing");
-    }
-
-    return context
-      .executeTool(tool, { query: 42 })
-      .catch(() => context.executeTool(tool, JSON.stringify({ query: 42 })));
-  });
-
-  const result = ToolResult.parse(JSON.parse(raw ?? "null"));
+  const result = await call(page, "list_posts", { query: 42 });
 
   expect(result.isError).toBe(true);
   expect(result.content[0]?.text).toContain("Invalid list_posts input: query");

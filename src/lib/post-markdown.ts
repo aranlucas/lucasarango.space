@@ -1,5 +1,5 @@
 import type { Post } from "@/interfaces/post";
-import { searchPosts } from "@/lib/post-search";
+import { indexOfTerm, searchPosts } from "@/lib/post-search";
 import { PROJECTS } from "@/lib/projects";
 import type { ListPostsArgs } from "@/lib/site-agent-inputs";
 import { markdownPath, projectMarkdownPath, SITE } from "@/lib/site";
@@ -71,13 +71,9 @@ export function blogIndexMarkdown(
 function postExcerpt(content: string, terms: string[]) {
   const body = content.trim().replaceAll(/\s+/gu, " ");
 
-  const firstMatch = terms
-    .values()
-    .map((term) => body.toLowerCase().indexOf(term))
-    .filter((index) => index >= 0)
-    .toArray();
+  const match = indexOfTerm(body, terms);
 
-  const start = Math.max(0, (firstMatch.length > 0 ? Math.min(...firstMatch) : 0) - 80);
+  const start = Math.max(0, Math.max(match, 0) - 80);
   const excerpt = body.slice(start, start + 240);
 
   return `${start ? "…" : ""}${excerpt}${start + 240 < body.length ? "…" : ""}`;

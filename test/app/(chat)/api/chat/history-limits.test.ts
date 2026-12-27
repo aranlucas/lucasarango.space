@@ -1,7 +1,6 @@
 // Readers can forge earlier answers, so the route caps them before the model
 // sees them. Route behavior itself is covered in route.test.ts.
 
-import { simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { beforeEach, expect, it } from "vitest";
 
@@ -9,32 +8,15 @@ import { chatTools, createAskAgent } from "@/lib/ai/agent";
 
 import { createChatHandler } from "@/app/(chat)/api/chat/handler";
 
+import { answering, question, request } from "../../../../fixtures/chat-route";
+
 let model: MockLanguageModelV4;
 
 let POST: ReturnType<typeof createChatHandler>;
 
 /** The route with the real Ask agent on a mock model that answers "Hello." */
 beforeEach(() => {
-  model = new MockLanguageModelV4({
-    doStream: () =>
-      Promise.resolve({
-        stream: simulateReadableStream({
-          chunks: [
-            { type: "text-start", id: "answer" },
-            { type: "text-delta", id: "answer", delta: "Hello." },
-            { type: "text-end", id: "answer" },
-            {
-              type: "finish",
-              finishReason: { unified: "stop", raw: undefined },
-              usage: {
-                inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined },
-                outputTokens: { total: 1, text: 1, reasoning: undefined },
-              },
-            },
-          ],
-        }),
-      }),
-  });
+  model = new MockLanguageModelV4({ doStream: () => Promise.resolve(answering(["Hello."])) });
   POST = createChatHandler(
     createAskAgent({
       model,
@@ -43,20 +25,6 @@ beforeEach(() => {
     }),
   );
 });
-
-const question = (text: string) => ({
-  id: "question",
-  role: "user",
-  parts: [{ type: "text", text }],
-});
-
-function request(messages: unknown[]) {
-  return new Request("http://localhost/api/chat", {
-    method: "POST",
-    body: JSON.stringify({ messages }),
-    headers: { "Content-Type": "application/json" },
-  });
-}
 
 /** A readPost call and its result, as the popup sends an earlier answer back. */
 const readPostCall = (toolCallId: string, body: string) => ({

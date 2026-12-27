@@ -40,17 +40,6 @@
   }
 }
 
-/* Rows fade up as they scroll into view. Skipped for reduced motion and print. */
-@utility reveal {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
-  }
-}
-
 /* The Ask glyph's loading state: the peak prints row by row, then feeds again.
    Reduced motion holds the finished sprite and lets the label speak. */
 @utility glyph-printing {
@@ -195,13 +184,9 @@
   html {
     @apply font-sans;
     font-variation-settings: "wdth" 87;
-    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-background text-foreground antialiased;
-  }
-  :where(em, i, cite) {
-    font-style: italic;
   }
   /* Selection reverse-prints, like every active thing on the receipt. */
   ::selection {
@@ -249,10 +234,6 @@
   font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: 0;
-}
-
-.prose :where(hr) {
-  border-top: 1.5px dashed var(--foreground);
 }
 
 .prose :where(:not(pre) > code) {
@@ -406,7 +387,6 @@
   animation: none;
 }
 
-/* The Ask popup floats above page transitions, like the header. */
 /* The Ask surface is the open panel or, when closed, the floating bar (see
    components/chat/ask-popup.tsx). Above the page, it holds still while open
    and morphs back to the bar when a link in an answer closes it. */
@@ -476,13 +456,6 @@
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 1rem;
-  }
-}
-
 @keyframes vt-fade {
   from {
     opacity: 0;
@@ -529,10 +502,6 @@ h3 {
 p {
   text-wrap: pretty;
 }
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
 button {
   cursor: pointer;
 }
@@ -578,14 +547,10 @@ hr.rule-double {
   min-height: 44px;
   height: 44px;
   padding-inline: 0.7rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
   color: var(--foreground);
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 400;
-  text-decoration: none;
 }
 .site-nav-link[aria-current="page"] {
   color: var(--background);
@@ -601,7 +566,6 @@ hr.rule-double {
 }
 .site-nav-link:hover {
   color: var(--background);
-  background: transparent;
 }
 
 /* Ask sits on its own paper strip. The sheet opens above the same anchor. */
@@ -737,7 +701,6 @@ hr.rule-double {
   text-align: center;
 }
 .receipt-art {
-  display: block;
   width: 100%;
   max-width: 24rem;
   height: auto;
@@ -822,11 +785,6 @@ hr.rule-double {
 }
 
 /* Line items: name, dotted leader, quantity. Columns never move. */
-.line-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
 .prose + .line-items {
   margin-block-start: 1rem;
 }
@@ -838,8 +796,6 @@ hr.rule-double {
   padding: 0.55rem 0.45rem;
   margin-inline: -0.45rem;
   border-radius: 0.25rem;
-  color: inherit;
-  text-decoration: none;
 }
 .line-date {
   flex-shrink: 0;
@@ -933,9 +889,7 @@ hr.rule-double {
   border-bottom: 2px dotted var(--leader);
 }
 .line-link:hover .line-body > *,
-.line-link:focus-visible .line-body > *,
-.line-link:hover .line-body .line-title,
-.line-link:focus-visible .line-body .line-title {
+.line-link:focus-visible .line-body > * {
   background: var(--foreground);
 }
 .line-link:hover .line-body::after,
@@ -972,11 +926,9 @@ hr.rule-double {
   min-height: 44px;
   padding: 0.5rem;
   border: 1px solid var(--foreground);
-  background: transparent;
 }
 .writing-search input::placeholder {
   color: var(--muted-foreground);
-  opacity: 1;
 }
 .writing-search input::-webkit-search-cancel-button {
   display: none;
@@ -1110,8 +1062,6 @@ hr.rule-double {
   padding: 0.55rem 0.45rem;
   margin-inline: -0.45rem;
   border-radius: 0.25rem;
-  color: inherit;
-  text-decoration: none;
 }
 .post-nav-older {
   grid-column: 1;
@@ -1221,8 +1171,7 @@ hr.rule-double {
 .resume-article {
   padding-block: 0 2rem;
 }
-.reading-index section + section,
-.resume-article section {
+.reading-index section + section {
   margin-top: 2.5rem;
 }
 /* On screen the résumé divides its sections with dashed rules, as the home page
@@ -1298,8 +1247,6 @@ hr.rule-double {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 1.25rem;
-  list-style: none;
-  padding: 0;
   margin: 0.25rem 0 0;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -1315,7 +1262,6 @@ hr.rule-double {
 .scan-code {
   --scan-paper: var(--background);
   --scan-ink: var(--foreground);
-  display: block;
   width: 7.5rem;
   height: 7.5rem;
   margin: 0.25rem auto 0;
@@ -1338,8 +1284,6 @@ hr.rule-double {
   padding-inline: 0.5rem;
   font-family: var(--font-heading);
   font-size: 1rem;
-  color: inherit;
-  text-decoration: none;
 }
 .game-link:hover,
 .game-link:focus-visible {
@@ -1417,7 +1361,6 @@ hr.rule-double {
 @media print {
   .site-shell {
     width: 100%;
-    max-width: none;
     font-size: 13px;
   }
   .site-header,
@@ -1427,7 +1370,6 @@ hr.rule-double {
     display: none;
   }
   .resume-article {
-    max-width: none;
     padding: 0;
   }
 }

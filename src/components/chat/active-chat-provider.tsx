@@ -17,12 +17,16 @@ function createChat(transport: ChatTransport<ChatMessage>) {
   return new Chat<ChatMessage>({ transport });
 }
 
-function useQueuedQuestions(send: (text: string) => boolean, setInput: (text: string) => void) {
+function useQueuedQuestions(
+  send: (text: string, options?: SendOptions) => boolean,
+  setInput: (update: (draft: string) => string) => void,
+) {
   const { subscribe } = useAsk();
 
   const receiveQuestion = useEffectEvent((text: string) => {
-    if (!send(text)) {
-      setInput(text);
+    // A question from the page is not the reader's draft: keep a typed draft either way.
+    if (!send(text, { clearInput: false })) {
+      setInput((draft) => (draft.trim() === "" ? text : draft));
     }
   });
 
@@ -34,6 +38,11 @@ function useQueuedQuestions(send: (text: string) => boolean, setInput: (text: st
     [subscribe],
   );
 }
+
+type SendOptions = {
+  /** Clear the question box after a successful send. Defaults to true. */
+  clearInput?: boolean;
+};
 
 type ProviderProps = {
   children: React.ReactNode;
@@ -52,7 +61,7 @@ export function ActiveChatProvider({ children, transport = askTransport() }: Pro
     setChat(createChat(transport));
   };
 
-  const send = (text: string) => {
+  const send = (text: string, { clearInput = true }: SendOptions = {}) => {
     const question = text.trim();
 
     if (
@@ -74,7 +83,10 @@ export function ActiveChatProvider({ children, transport = askTransport() }: Pro
           sending.current = null;
         }
       });
-    setInput("");
+
+    if (clearInput) {
+      setInput("");
+    }
 
     return true;
   };

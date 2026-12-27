@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 
+import { PostNav } from "@/components/post-nav-link";
 import { WritingArchive } from "@/components/writing-archive";
 import type { Post } from "@/interfaces/post";
 import { indexPosts } from "@/lib/post-search";
@@ -98,4 +99,15 @@ test("a search stays inside the chosen topic until the reader browses all writin
   fireEvent.click(screen.getByRole("button", { name: "browse all writing" }));
   expect(topic("All").getAttribute("aria-pressed")).toBe("true");
   expect(screen.getByRole("link", { name: /Presenting work/u })).toBeDefined();
+});
+
+test("the archive never links to an unrelated article when the current post is absent", () => {
+  const { rerender } = render(<PostNav post={posts[0]} posts={posts.slice(1)} />);
+
+  expect(screen.queryByRole("navigation", { name: "More writing" })).toBeNull();
+  rerender(<PostNav post={posts[0]} posts={[posts[0]]} />);
+  expect(screen.queryByRole("navigation", { name: "More writing" })).toBeNull();
+  rerender(<PostNav post={posts[1]} posts={posts} />);
+  expect(screen.getByRole("link", { name: /Older/u }).getAttribute("href")).toBe("/blog/resume");
+  expect(screen.getByRole("link", { name: /Newer/u }).getAttribute("href")).toBe("/blog/groceries");
 });

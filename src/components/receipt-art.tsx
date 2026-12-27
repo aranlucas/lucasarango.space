@@ -1,17 +1,11 @@
-import { cn } from "cn";
 import { encodeQR } from "qr";
 
 import { FOREGROUND_PATH, PEAK_PATH, SNOW_PATH } from "@/lib/receipt-geometry";
 import { SITE } from "@/lib/site";
 
-type ReceiptArtProps = { className?: string };
-
-type ScanCodeProps = { className?: string };
-
 // One-bit fills, the way a thermal printer shades a logo: ordered dither
 // patterns in ink on the paper, no greys.
 const DITHER = [
-  { id: "dither-12", size: 4, dots: [[0, 0]] },
   {
     id: "dither-25",
     size: 4,
@@ -91,10 +85,10 @@ function LakeShore() {
 }
 
 /** A dithered Cascades peak above a line of firs, printed like a receipt header. */
-export function ReceiptArt({ className }: ReceiptArtProps) {
+export function ReceiptArt() {
   return (
     <svg
-      className={cn("receipt-art", className)}
+      className="receipt-art"
       viewBox="0 0 320 120"
       aria-hidden="true"
       focusable="false"
@@ -126,9 +120,8 @@ export function ReceiptArt({ className }: ReceiptArtProps) {
   );
 }
 
-// A real code, where the decorative barcode used to be. A QR reader expects
-// dark modules on a light ground inside a quiet margin, so the margin is part
-// of the artwork.
+// A QR reader expects dark modules on a light ground inside a quiet margin, so
+// the margin is part of the artwork.
 const QUIET_MODULES = 4;
 
 const MODULES = encodeQR(SITE.url, "raw", { ecc: "medium", border: QUIET_MODULES });
@@ -145,10 +138,10 @@ const MODULE_PATH = MODULES.map((row, y) =>
 ).join("");
 
 /** The footer's code: scanning it opens the site, so a reader at a desk can carry it off. */
-export function ScanCode({ className }: ScanCodeProps) {
+export function ScanCode() {
   return (
     <svg
-      className={cn("scan-code", className)}
+      className="scan-code"
       viewBox={`0 0 ${MODULES.length} ${MODULES.length}`}
       role="img"
       aria-label={`QR code for ${SITE.url}`}

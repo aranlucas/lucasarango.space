@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Suspense } from "react";
 
 import { clue, type Discovery, label } from "./hunt";
 import { type Hunt, useHunt } from "./use-hunt";
@@ -206,9 +205,7 @@ function Expedition({ name, finds }: GameProps) {
         <p>Unearth {name}’s résumé</p>
       </div>
       <div className={styles.scene}>
-        <Suspense fallback={<Loading />}>
-          <Island hunt={hunt} />
-        </Suspense>
+        <Island hunt={hunt} />
       </div>
       <Controls hunt={hunt} />
       {hunt.panel !== null && (
