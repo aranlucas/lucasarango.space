@@ -34,7 +34,9 @@ export function safeCitationMarkdown(markdown: string, postSources: readonly str
       edits.push({
         start,
         end,
-        replacement: label === node.url ? "[Unverified link]" : label,
+        // A label can hold an image with its own destination, so it's cleaned too.
+        replacement:
+          label === node.url ? "[Unverified link]" : safeCitationMarkdown(label, postSources),
       });
 
       return;

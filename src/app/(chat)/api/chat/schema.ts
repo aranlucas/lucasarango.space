@@ -37,10 +37,22 @@ const ANSWER_TOO_LONG = "An earlier answer is too long to send back. Start a new
 
 // The parts the agent streams. The SDK validates each part's fields and tool
 // inputs after this.
-const answerPartSchema = z.looseObject({
-  type: z.enum(["step-start", "reasoning", "text", "tool-listPosts", "tool-readPost"], {
-    error: "Send the conversation as chat messages.",
-  }),
+const agentPartSchema = z.looseObject({
+  type: z.enum(["step-start", "reasoning", "text", "tool-listPosts", "tool-readPost"]),
+});
+
+// A model can also call a tool that doesn't exist. The call never has a result,
+// and the SDK can't validate it, so it's dropped rather than failing every
+// later question in the conversation.
+const unknownToolCallSchema = z
+  .looseObject({
+    type: z.templateLiteral(["tool-", z.string()]),
+    state: z.enum(["input-streaming", "input-available", "output-error"]),
+  })
+  .transform(() => null);
+
+const answerPartSchema = z.union([agentPartSchema, unknownToolCallSchema], {
+  error: "Send the conversation as chat messages.",
 });
 
 const assistantMessageSchema = z.object({
@@ -48,7 +60,8 @@ const assistantMessageSchema = z.object({
   parts: z
     .array(answerPartSchema)
     .max(CHAT_LIMITS.answerParts, ANSWER_TOO_LONG)
-    .refine((parts) => JSON.stringify(parts).length <= CHAT_LIMITS.answerChars, ANSWER_TOO_LONG),
+    .refine((parts) => JSON.stringify(parts).length <= CHAT_LIMITS.answerChars, ANSWER_TOO_LONG)
+    .transform((parts) => parts.filter((part) => part !== null)),
   role: z.enum(["assistant"]),
 });
 

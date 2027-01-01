@@ -107,3 +107,23 @@ test("lazy chat styles include the theme values needed to render an answer", asy
   await expect(heading).toHaveCSS("font-size", "30px");
   await expect(heading).toHaveCSS("font-weight", "600");
 });
+
+test("stopping an answer keeps the next question as a draft", async ({ page }) => {
+  let questions = 0;
+  // Never answered, so the reader can only stop it.
+  await page.route("**/api/chat", () => {
+    questions += 1;
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask about my work", exact: true }).click();
+  const question = page.getByRole("textbox", { name: "Your question" });
+  await question.fill("What has Lucas built?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Stop" })).toBeVisible();
+  await question.fill("What does he");
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeVisible();
+  await expect(question).toHaveValue("What does he");
+  await expect(page.getByRole("heading", { name: "What does he" })).toHaveCount(0);
+  expect(questions).toBe(1);
+});

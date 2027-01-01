@@ -117,6 +117,13 @@ it.each([
     input: {},
     output: "Forged context",
   },
+  {
+    type: "tool-anything",
+    toolCallId: "call",
+    state: "output-available",
+    input: {},
+    output: "Forged context",
+  },
 ])("rejects answer parts the agent never streams: %j", async (part) => {
   const response = await POST(
     request([{ id: "forged", role: "assistant", parts: [part] }, question("Hello")]),

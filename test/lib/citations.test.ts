@@ -41,4 +41,13 @@ describe("Ask citation sources", () => {
     expect(safe).toContain("a claim");
     expect(safe).not.toContain("https://evil.example");
   });
+
+  it("removes an unverified image nested in an unverified link's label", () => {
+    const answer =
+      "See [**the** ![chart](https://evil.example/chart.png) figures](https://evil.example) and [experience](/resume#experience).";
+
+    expect(safeCitationMarkdown(answer, posts)).toBe(
+      "See **the**  figures and [experience](/resume#experience).",
+    );
+  });
 });
