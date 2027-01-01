@@ -129,3 +129,16 @@ test("object prototype names only match when present in a post", () => {
     searchPostIndex(indexPosts(posts), { query: "constructor" }).posts.map((entry) => entry.slug),
   ).toEqual(["javascript"]);
 });
+
+test.each([
+  "What's Lucas's kubernetes setup?",
+  "What’s Lucas’s kubernetes setup?",
+  "I'm new, why doesn't he use kubernetes?",
+])("contractions in a question are not search terms: %s", (query) => {
+  const posts = [
+    post("unrelated", "It's a cart", "2026-10-01", "I'm sure it doesn’t matter. That’s it."),
+    post("cluster", "My cluster", "2026-09-01", "Kubernetes's defaults."),
+  ];
+
+  expect(searchPosts(posts, { query }).posts.map((entry) => entry.slug)).toEqual(["cluster"]);
+});

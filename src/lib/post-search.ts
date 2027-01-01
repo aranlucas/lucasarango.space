@@ -8,7 +8,12 @@ const STOP_WORDS = new Set(
     .map((word) => normalize(word)),
 );
 
-function normalize(word: string) {
+// A contraction stays one word, so "Lucas's" never searches for a stray "s".
+const WORD = /[\p{L}\p{N}]+(?:['’](?:s|t|m|d|re|ve|ll)(?![\p{L}\p{N}]))?/gu;
+
+function normalize(text: string) {
+  const word = text.replace(/['’](?:s|m|d|re|ve|ll)$/u, "");
+
   if (word.length > 4 && word.endsWith("ies")) {
     return `${word.slice(0, -3)}y`;
   }
@@ -21,12 +26,12 @@ function normalize(word: string) {
 }
 
 function words(text: string) {
-  return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).map((word) => normalize(word));
+  return (text.toLowerCase().match(WORD) ?? []).map((word) => normalize(word));
 }
 
 /** Index of the first whole word in `text` that matches a search term as `searchPosts` does, or -1. */
 export function indexOfTerm(text: string, terms: string[]) {
-  for (const match of text.toLowerCase().matchAll(/[\p{L}\p{N}]+/gu)) {
+  for (const match of text.toLowerCase().matchAll(WORD)) {
     if (terms.includes(normalize(match[0]))) {
       return match.index;
     }
@@ -36,7 +41,9 @@ export function indexOfTerm(text: string, terms: string[]) {
 }
 
 function searchTerms(query: string) {
-  return [...new Set(words(query).filter((word) => !STOP_WORDS.has(word)))];
+  return [
+    ...new Set(words(query).filter((word) => !STOP_WORDS.has(word) && !/n['’]t$/u.test(word))),
+  ];
 }
 
 export type IndexedPost = PostSummary & { scores: Record<string, number> };

@@ -71,7 +71,10 @@ function SubmitButton({ input }: SubmitButtonProps) {
         variant="outline"
         size="sm"
         className="min-h-11"
-        onClick={() => {
+        onClick={(event) => {
+          // Stopping turns this same button into Ask before the browser's default
+          // action runs, which would then submit the reader's draft.
+          event.preventDefault();
           stop().catch(() => null);
         }}
       >
